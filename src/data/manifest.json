@@ -1241,7 +1241,8 @@
    "device": "xyz",
    "design": "aurora",
    "axes": {
-    "colour": "original"
+    "colour": "original",
+    "orientation": "horizontal"
    },
    "file": "AuroraHUD.vmax",
    "video": "/previews/xyz/AuroraHUD.mp4",
@@ -1255,7 +1256,8 @@
    "device": "xyz",
    "design": "aurora",
    "axes": {
-    "colour": "neon"
+    "colour": "neon",
+    "orientation": "horizontal"
    },
    "file": "AuroraNeon.vmax",
    "video": "/previews/xyz/AuroraNeon.mp4",
@@ -1264,6 +1266,36 @@
    "bytes": 9330360,
    "sha256": "1c6959d552c62de9d2deabc12ae5d619e81ed999d385ff2e3fad306cb5ac4311",
    "release": "v1.7.1"
+  },
+  {
+   "device": "xyz",
+   "design": "aurora",
+   "axes": {
+    "colour": "original",
+    "orientation": "vertical"
+   },
+   "file": "AuroraHUDV.vmax",
+   "video": "/previews/xyz/AuroraHUDV.mp4",
+   "poster": "/previews/xyz/AuroraHUDV.webp",
+   "seconds": 10.0,
+   "bytes": 9298519,
+   "sha256": "e895aeed18f340790d14d2e41c3f45e1cc2ac484201627721182db105de561c1",
+   "release": "v1.9.0"
+  },
+  {
+   "device": "xyz",
+   "design": "aurora",
+   "axes": {
+    "colour": "neon",
+    "orientation": "vertical"
+   },
+   "file": "AuroraNeonV.vmax",
+   "video": "/previews/xyz/AuroraNeonV.mp4",
+   "poster": "/previews/xyz/AuroraNeonV.webp",
+   "seconds": 10.0,
+   "bytes": 9458983,
+   "sha256": "fa4662c0b6c8ef8eb12806445855f45e5025c628a600a3c57c9c0c2d39aec554",
+   "release": "v1.9.0"
   },
   {
    "device": "xyz",

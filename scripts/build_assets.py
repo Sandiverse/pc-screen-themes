@@ -63,6 +63,8 @@ XYZ_THEMES = {
     'CockpitV': dict(gen='cockpit', variant='v', design='cockpit', colour='cockpit', vertical=True),
     'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
     'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
+    'AuroraHUDV': dict(gen='aurora-v', variant='hud', design='aurora', colour='original', vertical=True),
+    'AuroraNeonV': dict(gen='aurora-v', variant='neon', design='aurora', colour='neon', vertical=True),
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),
     'Copperline': dict(gen='copperline', design='copperline', colour='copperline'),
     'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),

@@ -124,8 +124,8 @@ const DEFS: DesignDef[] = [
              es: 'Una cabina de cristal: tu CPU y GPU como motores en el EICAS, un horizonte artificial que se inclina y cabecea, y una pantalla de navegación con la hora y tu red como enlace de datos.' },
     fields: ALL, values: { colour: { cockpit: { label: { en: 'Glass cockpit', es: 'Cabina de cristal' }, swatches: ['#2e343c', '#2470ce', '#48e670', '#ec60de'] } } } },
   { id: 'aurora', device: 'xyz', name: { en: 'Aurora HUD', es: 'Aurora HUD' },
-    blurb: { en: 'Four glass panels for the clock, CPU, GPU and RAM + network, over a drifting aurora.',
-             es: 'Cuatro paneles de vidrio para la hora, CPU, GPU y RAM + red, sobre una aurora en movimiento.' },
+    blurb: { en: 'Four glass panels for the clock, CPU, GPU and RAM + network, over a drifting aurora. Stood up, the panels stack down the screen.',
+             es: 'Cuatro paneles de vidrio para la hora, CPU, GPU y RAM + red, sobre una aurora en movimiento. En vertical, los paneles se apilan a lo alto de la pantalla.' },
     fields: ALL,
     values: { colour: {
       original: { label: { en: 'Original', es: 'Original' }, swatches: ['#2ee6ff', '#b278ff', '#40f5b0'] },
