@@ -10,6 +10,7 @@
     "assets": "python -I scripts/build_assets.py"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "astro": "7.5.3"
   }
 }

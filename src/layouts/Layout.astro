@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { LANGS, LANG_NAMES, href, otherLang, t, type Lang } from '../i18n';
 
 interface Props {
@@ -34,6 +35,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={abs(image)} />
     <meta name="theme-color" content="#07060c" />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'skip')}</a>
