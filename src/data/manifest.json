@@ -1301,7 +1301,8 @@
    "device": "xyz",
    "design": "broadsheet",
    "axes": {
-    "colour": "broadsheet"
+    "colour": "broadsheet",
+    "orientation": "horizontal"
    },
    "file": "Broadsheet.vmax",
    "video": "/previews/xyz/Broadsheet.mp4",
@@ -1310,6 +1311,21 @@
    "bytes": 9620654,
    "sha256": "d9dd3bc8227ae992100639f4735872d338866833625653dfe7f71aaba38422b1",
    "release": "v1.7.1"
+  },
+  {
+   "device": "xyz",
+   "design": "broadsheet",
+   "axes": {
+    "colour": "broadsheet",
+    "orientation": "vertical"
+   },
+   "file": "BroadsheetV.vmax",
+   "video": "/previews/xyz/BroadsheetV.mp4",
+   "poster": "/previews/xyz/BroadsheetV.webp",
+   "seconds": 10.0,
+   "bytes": 8956419,
+   "sha256": "6cf667d9ef8ddc87a469beeb52fe64b4d9fc9965870a807bdf264c4b78dfa486",
+   "release": "v1.10.0"
   },
   {
    "device": "xyz",
