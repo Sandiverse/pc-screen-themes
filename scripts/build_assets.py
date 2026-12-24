@@ -59,6 +59,8 @@ XYZ_THEMES = {
     'DeepSeaV': dict(gen='deep-sea', variant='v', design='deepsea', colour='deepsea', vertical=True),
     'DepartureBoard': dict(gen='departure-board', variant='h', design='departures', colour='departures'),
     'DepartureBoardV': dict(gen='departure-board', variant='v', design='departures', colour='departures', vertical=True),
+    'Cockpit': dict(gen='cockpit', variant='h', design='cockpit', colour='cockpit'),
+    'CockpitV': dict(gen='cockpit', variant='v', design='cockpit', colour='cockpit', vertical=True),
     'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
     'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),

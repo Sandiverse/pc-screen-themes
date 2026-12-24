@@ -1209,6 +1209,36 @@
   },
   {
    "device": "xyz",
+   "design": "cockpit",
+   "axes": {
+    "colour": "cockpit",
+    "orientation": "horizontal"
+   },
+   "file": "Cockpit.vmax",
+   "video": "/previews/xyz/Cockpit.mp4",
+   "poster": "/previews/xyz/Cockpit.webp",
+   "seconds": 12.0,
+   "bytes": 6748334,
+   "sha256": "c09caae09b8e70e4655e53abf1aaa54cca5a719ea3a9df55930c52a84bf222ca",
+   "release": "v1.7.0"
+  },
+  {
+   "device": "xyz",
+   "design": "cockpit",
+   "axes": {
+    "colour": "cockpit",
+    "orientation": "vertical"
+   },
+   "file": "CockpitV.vmax",
+   "video": "/previews/xyz/CockpitV.mp4",
+   "poster": "/previews/xyz/CockpitV.webp",
+   "seconds": 12.0,
+   "bytes": 6676951,
+   "sha256": "ed0db6ff5a12bdbb53da24e86325870ec1cdba2608e1a90dbbec65ab9c757f68",
+   "release": "v1.7.0"
+  },
+  {
+   "device": "xyz",
    "design": "aurora",
    "axes": {
     "colour": "original"
