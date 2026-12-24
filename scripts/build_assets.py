@@ -51,6 +51,8 @@ XYZ_THEMES = {
     'JarvisNeon': dict(gen='jarvis', variant='morado-verde', design='jarvis', colour='morado-verde'),
     'JarvisV': dict(gen='jarvis', variant='morado-v', design='jarvis', colour='morado', vertical=True),
     'JarvisNeonV': dict(gen='jarvis', variant='morado-verde-v', design='jarvis', colour='morado-verde', vertical=True),
+    'Cosmos': dict(gen='cosmos', variant='h', design='cosmos', colour='cosmos'),
+    'CosmosV': dict(gen='cosmos', variant='v', design='cosmos', colour='cosmos', vertical=True),
     'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
     'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),

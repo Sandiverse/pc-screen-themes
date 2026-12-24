@@ -1089,6 +1089,36 @@
   },
   {
    "device": "xyz",
+   "design": "cosmos",
+   "axes": {
+    "colour": "cosmos",
+    "orientation": "horizontal"
+   },
+   "file": "Cosmos.vmax",
+   "video": "/previews/xyz/Cosmos.mp4",
+   "poster": "/previews/xyz/Cosmos.webp",
+   "seconds": 20.0,
+   "bytes": 8960733,
+   "sha256": "b0dbdc7daa0319879feb6029ab03af80bd0bc41dcb5aa614f119c206bdb37f7d",
+   "release": "v1.3.0"
+  },
+  {
+   "device": "xyz",
+   "design": "cosmos",
+   "axes": {
+    "colour": "cosmos",
+    "orientation": "vertical"
+   },
+   "file": "CosmosV.vmax",
+   "video": "/previews/xyz/CosmosV.mp4",
+   "poster": "/previews/xyz/CosmosV.webp",
+   "seconds": 20.0,
+   "bytes": 8942440,
+   "sha256": "721878eb5b28c2986cdc58fbbb1fc6c076fb3af6a1524d370e02ee99f57b3c2f",
+   "release": "v1.3.0"
+  },
+  {
+   "device": "xyz",
    "design": "aurora",
    "axes": {
     "colour": "original"
