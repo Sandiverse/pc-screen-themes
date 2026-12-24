@@ -47,7 +47,7 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
   {DEVICES.map((device) => (
     <section id={device.id} class="device wrap">
       <header class="device-head">
-        <p class="kicker">{device.kicker}</p>
+        <p class="kicker">{device.vendor} · {device.resolution}</p>
         <h2>{device.name}</h2>
         <p class="muted">{t(lang, device.intro)}</p>
       </header>

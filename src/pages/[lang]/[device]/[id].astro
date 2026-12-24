@@ -26,7 +26,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
   <article class="wrap page">
     <a class="back mono" href={href(lang) + `#${device.id}`}>← {t(lang, 'allThemes')}</a>
     <header>
-      <p class="kicker">{device.name}</p>
+      <p class="kicker">{device.name} · {device.resolution}</p>
       <h1>{name}</h1>
       <p class="muted lead">{design.blurb[lang]}</p>
       {group && <span class={`tag ${group.tagClass ?? ''}`}>{t(lang, group.tag)}</span>}

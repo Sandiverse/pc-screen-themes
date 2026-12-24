@@ -16,7 +16,8 @@ export interface Device {
   id: DeviceId; // URL segment and the manifest's `device`
   name: string; // full name
   short: string; // navigation label
-  kicker: string; // small line above the section title
+  vendor: string; // brand shown before the resolution
+  resolution: string; // screen resolution, shown with the name on the home page and every design page
   shape: 'round' | 'strip'; // how previews are framed
   intro: UiKey;
   groups?: Group[]; // optional sections inside the device (designs name their group)
@@ -29,7 +30,8 @@ export const DEVICES: Device[] = [
     id: 'kraken',
     name: 'NZXT Kraken Elite 360',
     short: 'Kraken Elite 360',
-    kicker: 'NZXT · 640×640',
+    vendor: 'NZXT',
+    resolution: '640×640',
     shape: 'round',
     intro: 'krakenText',
     groups: [
@@ -43,7 +45,8 @@ export const DEVICES: Device[] = [
     id: 'xyz',
     name: 'XYZ VIEW PRO MSD901',
     short: 'XYZ ViewPro MSD901',
-    kicker: 'XYZ · 1920×462',
+    vendor: 'XYZ',
+    resolution: '1920×462',
     shape: 'strip',
     intro: 'xyzText',
     download: 'downloadVmax',
