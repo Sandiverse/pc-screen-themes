@@ -1119,6 +1119,36 @@
   },
   {
    "device": "xyz",
+   "design": "tapedeck",
+   "axes": {
+    "colour": "tapedeck",
+    "orientation": "horizontal"
+   },
+   "file": "TapeDeck.vmax",
+   "video": "/previews/xyz/TapeDeck.mp4",
+   "poster": "/previews/xyz/TapeDeck.webp",
+   "seconds": 10.0,
+   "bytes": 7580061,
+   "sha256": "6237b40ec842d2c6283cada84341bce177e22759fce27b4e21c2761c944ae3df",
+   "release": "v1.4.0"
+  },
+  {
+   "device": "xyz",
+   "design": "tapedeck",
+   "axes": {
+    "colour": "tapedeck",
+    "orientation": "vertical"
+   },
+   "file": "TapeDeckV.vmax",
+   "video": "/previews/xyz/TapeDeckV.mp4",
+   "poster": "/previews/xyz/TapeDeckV.webp",
+   "seconds": 10.0,
+   "bytes": 7529272,
+   "sha256": "2d303cf2930e5a3396867767222132b3b6792b9b9b2adf9dfa423823ed5913ef",
+   "release": "v1.4.0"
+  },
+  {
+   "device": "xyz",
    "design": "aurora",
    "axes": {
     "colour": "original"
