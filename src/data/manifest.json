@@ -1247,9 +1247,9 @@
    "video": "/previews/xyz/AuroraHUD.mp4",
    "poster": "/previews/xyz/AuroraHUD.webp",
    "seconds": 10.0,
-   "bytes": 9182593,
-   "sha256": "6d04ca8047690b4680cc623e2c9e9f56ade9ac0035954d5d34ac7885f3db6d0e",
-   "release": "v1.0.0"
+   "bytes": 9182713,
+   "sha256": "3db6b21756c250427db61c9490e9b4fe20e0a91953731b84e5e92a58e24d91f9",
+   "release": "v1.7.1"
   },
   {
    "device": "xyz",
@@ -1261,9 +1261,9 @@
    "video": "/previews/xyz/AuroraNeon.mp4",
    "poster": "/previews/xyz/AuroraNeon.webp",
    "seconds": 10.0,
-   "bytes": 9330228,
-   "sha256": "ffb3e098ad21917d263419aff4c2118bc94b22325bdd19c2f5fbc332a746fd6c",
-   "release": "v1.0.0"
+   "bytes": 9330360,
+   "sha256": "1c6959d552c62de9d2deabc12ae5d619e81ed999d385ff2e3fad306cb5ac4311",
+   "release": "v1.7.1"
   },
   {
    "device": "xyz",
@@ -1275,9 +1275,9 @@
    "video": "/previews/xyz/Broadsheet.mp4",
    "poster": "/previews/xyz/Broadsheet.webp",
    "seconds": 10.0,
-   "bytes": 9620522,
-   "sha256": "03da8e6614e725ebb7bc45ba0d7c60dce11d6649c3d94c2c523719496e35b4b2",
-   "release": "v1.0.0"
+   "bytes": 9620654,
+   "sha256": "d9dd3bc8227ae992100639f4735872d338866833625653dfe7f71aaba38422b1",
+   "release": "v1.7.1"
   },
   {
    "device": "xyz",
@@ -1289,9 +1289,9 @@
    "video": "/previews/xyz/Copperline.mp4",
    "poster": "/previews/xyz/Copperline.webp",
    "seconds": 10.0,
-   "bytes": 8338999,
-   "sha256": "13be75d7671e0185cb7bff4b4717ade88adcf0b9d134dd5e385538c19fb20c71",
-   "release": "v1.0.0"
+   "bytes": 8339131,
+   "sha256": "d02f0ffb599b6a525bfbfac23650eaa039273b14d2925bd2eb672791926f619f",
+   "release": "v1.7.1"
   },
   {
    "device": "xyz",
@@ -1303,9 +1303,9 @@
    "video": "/previews/xyz/Lowtide.mp4",
    "poster": "/previews/xyz/Lowtide.webp",
    "seconds": 10.0,
-   "bytes": 9348768,
-   "sha256": "501acf5131cb4c7aed948c3f8320313af48d39cef99958af87c1627659412471",
-   "release": "v1.0.0"
+   "bytes": 9348864,
+   "sha256": "1738a8a81570f879d0fcb90daa822fae69a233a3c9ffb8988f57c7a5a8107b46",
+   "release": "v1.7.1"
   },
   {
    "device": "xyz",
@@ -1317,9 +1317,9 @@
    "video": "/previews/xyz/Walnut.mp4",
    "poster": "/previews/xyz/Walnut.webp",
    "seconds": 10.0,
-   "bytes": 7847796,
-   "sha256": "bb93a8b254a2410cadf323a177caca79eb9425ee1cf174cec9fcbdd9e788ea11",
-   "release": "v1.0.0"
+   "bytes": 7847880,
+   "sha256": "8e6fa1e6b2f6a028018229d40d5852ca317cac6416594242d78f4e667307a809",
+   "release": "v1.7.1"
   }
  ]
 }

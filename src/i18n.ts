@@ -118,8 +118,8 @@ export const ui = {
     es: 'En XYZ Nexus Software ve a Devices → Device Theme y haz clic en “Theme import”.',
   },
   xyzStep3: {
-    en: 'Font fix, needed with XYZ Nexus Software 2.1.6.1 (the app shows its version at the top right): open the theme’s folder, create a folder named font and copy Alibaba-PuHuiTi-Bold.otf into it. The file is already in the theme’s folder. Without this, the numbers show in a thin fallback font.',
-    es: 'Arreglo de la fuente, necesario con XYZ Nexus Software 2.1.6.1 (la app muestra su versión arriba a la derecha): abre la carpeta del tema, crea una carpeta llamada font y copia ahí Alibaba-PuHuiTi-Bold.otf. El archivo ya está en la carpeta del tema. Sin esto, los números salen con una fuente delgada de reemplazo.',
+    en: 'Check the font: the theme’s folder should have a font folder with Alibaba-PuHuiTi-Bold.otf inside. The import creates it. If it’s missing (an older download), create a folder named font there and copy Alibaba-PuHuiTi-Bold.otf into it from the theme’s folder. Without it, XYZ Nexus Software 2.1.6.1 shows the numbers in a thin fallback font.',
+    es: 'Revisa la fuente: la carpeta del tema debe tener una carpeta font con Alibaba-PuHuiTi-Bold.otf adentro. La importación la crea. Si no está (una descarga anterior), crea ahí una carpeta llamada font y copia en ella Alibaba-PuHuiTi-Bold.otf, que está en la carpeta del tema. Sin ella, XYZ Nexus Software 2.1.6.1 muestra los números con una fuente delgada de reemplazo.',
   },
   xyzStep4: {
     en: 'Close the app completely, including its tray icon, open it again and pick the theme under Skin Selection.',

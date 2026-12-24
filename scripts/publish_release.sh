@@ -4,6 +4,7 @@
 #   scripts/publish_release.sh <tag> check     verify the account only
 #   scripts/publish_release.sh <tag>           create a DRAFT release with release/* (or upload missing files)
 #   scripts/publish_release.sh <tag> publish   publish the draft, only if its files match release/ exactly
+#   scripts/publish_release.sh <tag> notes     replace an existing release's notes with release-notes/<tag>.md
 #
 # Notes come from release-notes/<tag>.md. Auth: GH_TOKEN if set, else the Sandiverse login stored in
 # Git Credential Manager (never printed). It refuses to run as any account other than Sandiverse.
@@ -22,6 +23,13 @@ LOGIN=$(gh api user --jq .login)
 [ "$LOGIN" = "Sandiverse" ] || { echo "token belongs to '$LOGIN', not Sandiverse: stopping"; exit 1; }
 echo "authenticated as $LOGIN"
 [ "$MODE" = check ] && exit 0
+
+if [ "$MODE" = notes ]; then
+  [ -f "$NOTES" ] || { echo "missing $NOTES"; exit 1; }
+  gh release edit "$TAG" --repo "$REPO" --notes-file "$NOTES" >/dev/null
+  echo "notes updated: $TAG"
+  exit 0
+fi
 
 if [ "$MODE" = publish ]; then
   remote=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort)
