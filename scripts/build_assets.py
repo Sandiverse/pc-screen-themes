@@ -72,6 +72,7 @@ XYZ_THEMES = {
     'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),
     'LowtideV': dict(gen='lowtide-v', design='lowtide', colour='lowtide', vertical=True),
     'Walnut': dict(gen='walnut', design='walnut', colour='walnut'),
+    'WalnutV': dict(gen='walnut-v', design='walnut', colour='walnut', vertical=True),
 }
 XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 308x1280)
 KRAKEN_PX = 480

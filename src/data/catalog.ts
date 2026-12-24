@@ -144,8 +144,8 @@ const DEFS: DesignDef[] = [
              es: 'Un mar a la luz de la luna con un faro: los datos flotan en el cielo y las barras descansan en el horizonte. En vertical se convierte en una escena nocturna alta: la hora bajo la luna, los datos en el cielo, un faro sobre un acantilado y el reflejo de la luna en el agua.' },
     fields: ALL.filter((f) => f !== 'fieldNames'), values: { colour: { lowtide: { label: { en: 'Moonlight', es: 'Luz de luna' }, swatches: ['#1b2a4a', '#e8e4d0'] } } } },
   { id: 'walnut', device: 'xyz', name: { en: 'Walnut', es: 'Walnut' },
-    blurb: { en: 'A 70s hi-fi receiver: walnut sides, a teal VFD clock and amber tuning dials.',
-             es: 'Un receptor hi-fi de los 70: laterales de nogal, un reloj VFD verde azulado y diales ámbar.' },
+    blurb: { en: 'A 70s hi-fi receiver: walnut sides, a teal VFD clock and amber tuning dials. Stood up, it becomes an upright receiver with amber meters, an FM / AM dial whose pointer hunts for stations, knobs, selector keys and a speaker grille.',
+             es: 'Un receptor hi-fi de los 70: laterales de nogal, un reloj VFD verde azulado y diales ámbar. En vertical se convierte en un receptor de pie con medidores ámbar, un dial FM / AM cuya aguja busca estaciones, perillas, teclas de selección y la rejilla del parlante.' },
     fields: ALL, values: { colour: { walnut: { label: { en: 'Walnut', es: 'Nogal' }, swatches: ['#6b3e1f', '#3fe0d0', '#ffb000'] } } } },
 ];
 

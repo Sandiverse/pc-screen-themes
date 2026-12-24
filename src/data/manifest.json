@@ -1391,7 +1391,8 @@
    "device": "xyz",
    "design": "walnut",
    "axes": {
-    "colour": "walnut"
+    "colour": "walnut",
+    "orientation": "horizontal"
    },
    "file": "Walnut.vmax",
    "video": "/previews/xyz/Walnut.mp4",
@@ -1400,6 +1401,21 @@
    "bytes": 7847880,
    "sha256": "8e6fa1e6b2f6a028018229d40d5852ca317cac6416594242d78f4e667307a809",
    "release": "v1.7.1"
+  },
+  {
+   "device": "xyz",
+   "design": "walnut",
+   "axes": {
+    "colour": "walnut",
+    "orientation": "vertical"
+   },
+   "file": "WalnutV.vmax",
+   "video": "/previews/xyz/WalnutV.mp4",
+   "poster": "/previews/xyz/WalnutV.webp",
+   "seconds": 10.0,
+   "bytes": 8293133,
+   "sha256": "a7cf544b2d046ad6f57b0ce06235f74adbb95116176ccec59fec4894b2299ad9",
+   "release": "v1.12.0"
   }
  ]
 }
