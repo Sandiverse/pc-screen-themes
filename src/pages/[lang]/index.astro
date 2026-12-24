@@ -13,7 +13,10 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.variants[0];
-const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants.at(-1);
+// the horizontal purple + green J.A.R.V.I.S. (the design also has vertical variants, which don't fit this frame)
+const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants
+  .filter((v) => v.axes.orientation !== 'vertical')
+  .find((v) => v.axes.colour === 'morado-verde');
 const stat = (id: (typeof DEVICES)[number]['id']) => {
   const c = counts(id);
   return t(lang, id === 'kraken' ? 'statKraken' : 'statXyz', { designs: c.designs, files: c.files });
