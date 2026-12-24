@@ -1331,7 +1331,8 @@
    "device": "xyz",
    "design": "copperline",
    "axes": {
-    "colour": "copperline"
+    "colour": "copperline",
+    "orientation": "horizontal"
    },
    "file": "Copperline.vmax",
    "video": "/previews/xyz/Copperline.mp4",
@@ -1340,6 +1341,21 @@
    "bytes": 8339131,
    "sha256": "d02f0ffb599b6a525bfbfac23650eaa039273b14d2925bd2eb672791926f619f",
    "release": "v1.7.1"
+  },
+  {
+   "device": "xyz",
+   "design": "copperline",
+   "axes": {
+    "colour": "copperline",
+    "orientation": "vertical"
+   },
+   "file": "CopperlineV.vmax",
+   "video": "/previews/xyz/CopperlineV.mp4",
+   "poster": "/previews/xyz/CopperlineV.webp",
+   "seconds": 10.0,
+   "bytes": 8272986,
+   "sha256": "8f81fddc20935e443fe713bb0621ec436bdd75ca2fb2306872fa25111b8a12c7",
+   "release": "v1.11.0"
   },
   {
    "device": "xyz",

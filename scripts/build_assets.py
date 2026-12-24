@@ -68,6 +68,7 @@ XYZ_THEMES = {
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),
     'BroadsheetV': dict(gen='broadsheet-v', design='broadsheet', colour='broadsheet', vertical=True),
     'Copperline': dict(gen='copperline', design='copperline', colour='copperline'),
+    'CopperlineV': dict(gen='copperline-v', design='copperline', colour='copperline', vertical=True),
     'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),
     'LowtideV': dict(gen='lowtide-v', design='lowtide', colour='lowtide', vertical=True),
     'Walnut': dict(gen='walnut', design='walnut', colour='walnut'),
