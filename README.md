@@ -18,18 +18,32 @@ npm run preview    # serve dist/
 
 Node 22.23 or newer (Astro 7).
 
-## Downloads
+## Downloads and versions
 
-The site only hosts light previews (`public/previews/`, ~18 MB). The downloads (~650 MB of GIFs and `.vmax`)
-live elsewhere, and every button points to `PUBLIC_DOWNLOAD_BASE` + `/` + the file name:
+The site only hosts light previews (`public/previews/`, ~18 MB). The downloads (GIFs and `.vmax`) are assets of
+this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/releases), and each button links to
+`releases/download/<release>/<file>`, where `<release>` is the release that holds that file's newest copy
+(recorded in `src/data/manifest.json` together with the file's SHA-256).
+
+- `v1.0.0` holds all 41 files.
+- A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
+  points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
+- Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
+- File names never change: XYZ Nexus Software uses the `.vmax` file name as the theme name. Two versions of a theme
+  that should coexist are two themes with different names.
+
+Publishing a new release:
 
 ```sh
-# .env, or the hosting provider's environment variables
-PUBLIC_DOWNLOAD_BASE=https://github.com/<user>/<repo>/releases/download/v1
+npm run assets -- --release v1.1.0 --stage      # previews + manifest; release/ = only the new or changed files
+# write release-notes/v1.1.0.md
+scripts/publish_release.sh v1.1.0               # draft release with release/*
+scripts/publish_release.sh v1.1.0 publish       # publish once the draft matches release/
+git add -A && git commit -m "v1.1.0" && git push   # the site redeploys with the new links
 ```
 
-Without it, the buttons say "Downloads coming soon". Keep the file names as they are: XYZ Nexus Software uses
-the `.vmax` file name as the theme name.
+`PUBLIC_DOWNLOAD_BASE` overrides the default base (`https://github.com/Sandiverse/pc-screen-themes/releases/download`)
+if the files ever move elsewhere.
 
 ## Previews and manifest
 
@@ -38,8 +52,9 @@ the `.vmax` file name as the theme name.
 so in a copy of the site without it, treat them as committed files.
 
 ```sh
-npm run assets                 # previews + manifest
-npm run assets -- --stage      # also copies every download into release/ (gitignored), ready to upload
+npm run assets -- --release vX.Y.Z          # previews + manifest (new or changed files go to vX.Y.Z)
+npm run assets -- --retag                   # manifest hashes/releases only, no previews
+npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files into release/ (gitignored)
 ```
 
 - Kraken: a 480×480 mp4 and a webp poster per GIF.
@@ -51,4 +66,4 @@ Names and descriptions live in `src/data/catalog.ts`; interface text in `src/i18
 ## Deploy
 
 Any static host works. On Vercel or Netlify: build command `npm run build`, output directory `dist`, and set
-`PUBLIC_DOWNLOAD_BASE` (and `SITE_URL`, the final address, for canonical links).
+`SITE_URL` to the final address (used for canonical links).

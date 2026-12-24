@@ -34,6 +34,16 @@ export interface Variant {
   bytes: number;
   video: string;
   poster: string;
+  release: string; // GitHub release tag that holds this file's newest copy
+}
+
+interface ManifestFile {
+  file: string;
+  bytes: number;
+  video: string;
+  poster: string;
+  sha256: string;
+  release: string;
 }
 
 // ---------------------------------------------------------------- Kraken Elite 360
@@ -109,7 +119,7 @@ export interface KrakenDesign extends KrakenDef {
   variants: Variant[];
 }
 
-const krakenFiles = manifest.kraken as Record<string, { theme: string; file: string; bytes: number; video: string; poster: string }[]>;
+const krakenFiles = manifest.kraken as Record<string, (ManifestFile & { theme: string })[]>;
 
 export const KRAKEN: KrakenDesign[] = KRAKEN_DEFS.filter((d) => krakenFiles[d.id]).map((d) => ({
   ...d,
@@ -121,6 +131,7 @@ export const KRAKEN: KrakenDesign[] = KRAKEN_DEFS.filter((d) => krakenFiles[d.id
     bytes: v.bytes,
     video: v.video,
     poster: v.poster,
+    release: v.release,
   })),
 }));
 
@@ -180,16 +191,15 @@ export interface XyzDesign extends Omit<XyzDef, 'themes'> {
   variants: (Variant & { seconds: number })[];
 }
 
-const xyzFiles = manifest.xyz as Record<string, { file: string; bytes: number; video: string; poster: string; seconds: number }>;
+const xyzFiles = manifest.xyz as Record<string, ManifestFile & { seconds: number }>;
 
 export const XYZ: XyzDesign[] = XYZ_DEFS.map(({ themes, ...d }) => ({
   ...d,
-  variants: themes.filter((t) => xyzFiles[t.name]).map((t) => ({
-    key: t.name,
-    label: t.label,
-    swatches: t.swatches,
-    ...xyzFiles[t.name],
-  })),
+  variants: themes.filter((t) => xyzFiles[t.name]).map((t) => {
+    const f = xyzFiles[t.name];
+    return { key: t.name, label: t.label, swatches: t.swatches, file: f.file, bytes: f.bytes, video: f.video,
+             poster: f.poster, release: f.release, seconds: f.seconds };
+  }),
 })).filter((d) => d.variants.length > 0);
 
 export const COUNTS = {

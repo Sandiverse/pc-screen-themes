@@ -1,7 +1,14 @@
 """Builds the gallery's web previews and manifest from the renders in this workspace.
 
-  python -I scripts/build_assets.py            previews + src/data/manifest.json
-  python -I scripts/build_assets.py --stage    also copies every download into release/ (gitignored)
+  python -I scripts/build_assets.py [--release vX.Y.Z] [--stage]   previews + src/data/manifest.json
+  python -I scripts/build_assets.py --retag [--release vX.Y.Z]     manifest release tags only, no previews
+  python -I scripts/build_assets.py --stage-only --release vX.Y.Z  copy that release's files into release/
+
+Releases: every download is a GitHub release asset, and the manifest records each file's SHA-256 and the
+release that holds its newest copy. A file whose hash matches the previous manifest keeps its release; a new
+or changed file is assigned to --release (required when anything changed). --stage / --stage-only copy only
+the files assigned to --release into release/ (gitignored): that folder is exactly what the new release
+needs, so publishing one changed theme uploads one file, not the whole collection.
 
 Kraken Elite 360: each kraken-elite-360/out/<design>/<design>-<theme>.gif gets a 480x480 mp4 preview
 (from its preview-*.mp4) and a webp poster.
@@ -11,6 +18,7 @@ the theme's own sample values on top. The values layer comes from the generator 
 preview mode with overlay_values() wrapped to also draw on a transparent canvas. Nothing under themes/ or
 dist/ is written; AuroraHUD's frozen script only gets its dead vendor font path redirected in memory.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -182,21 +190,90 @@ def xyz():
     return themes
 
 
-def main():
-    stage = '--stage' in sys.argv
-    data = {'kraken': kraken(), 'xyz': xyz()}
-    sources = [it.pop('source') for items in data['kraken'].values() for it in items]
-    sources += [t.pop('source') for t in data['xyz'].values()]
+# ---------------------------------------------------------------- releases
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def entries(data):
+    """(manifest entry, source file) for every download."""
+    for design, items in data['kraken'].items():
+        for it in items:
+            yield it, KRAKEN_OUT / design / it['file']
+    for t in data['xyz'].values():
+        yield t, XYZ / 'dist' / t['file']
+
+
+def assign_releases(data, release):
+    """Unchanged files keep their release; new or changed ones go to `release`. Returns the changed names."""
+    old = {}
+    if MANIFEST.exists():
+        prev = json.loads(MANIFEST.read_text(encoding='utf-8'))
+        old = {e['file']: e for e, _ in entries(prev) if 'sha256' in e and 'release' in e}
+    changed = []
+    for e, src in entries(data):
+        digest = sha256(src)
+        e['bytes'] = src.stat().st_size
+        before = old.get(e['file'])
+        if before and before['sha256'] == digest:
+            e['sha256'], e['release'] = digest, before['release']
+            continue
+        if not release:
+            raise SystemExit(f'{e["file"]} is new or changed: pass --release vX.Y.Z for the release that will hold it')
+        e['sha256'], e['release'] = digest, release
+        changed.append(e['file'])
+    return changed
+
+
+def stage(data, release):
+    """release/ = exactly the files assigned to `release` (what that GitHub release must contain)."""
+    files = [src for e, src in entries(data) if e['release'] == release]
+    missing = [str(f) for f in files if not f.is_file()]
+    if missing:
+        raise SystemExit('missing downloads:\n  ' + '\n  '.join(missing))
+    if RELEASE.exists():
+        shutil.rmtree(RELEASE)
+    RELEASE.mkdir()
+    for f in files:
+        shutil.copy2(f, RELEASE / f.name)
+    size = sum(f.stat().st_size for f in files)
+    print(f'staged {len(files)} files for {release} in release/ ({size / 1048576:.1f} MB)')
+
+
+def write_manifest(data):
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
-    total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
-    print(f'manifest: {MANIFEST.relative_to(GALLERY)}; previews: {total / 1048576:.1f} MB')
-    if stage:
-        RELEASE.mkdir(exist_ok=True)
-        for s in sources:
-            shutil.copy2(s, RELEASE / Path(s).name)
-        size = sum(Path(s).stat().st_size for s in sources)
-        print(f'staged {len(sources)} downloads in release/ ({size / 1048576:.0f} MB)')
+
+
+def main():
+    argv = sys.argv[1:]
+    release = argv[argv.index('--release') + 1] if '--release' in argv else None
+    if '--stage-only' in argv:
+        if not release:
+            raise SystemExit('--stage-only needs --release vX.Y.Z')
+        stage(json.loads(MANIFEST.read_text(encoding='utf-8')), release)
+        return
+    if '--retag' in argv:
+        data = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    else:
+        data = {'kraken': kraken(), 'xyz': xyz()}
+        for e, _ in entries(data):
+            e.pop('source', None)
+        total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
+        print(f'previews: {total / 1048576:.1f} MB')
+    changed = assign_releases(data, release)
+    write_manifest(data)
+    print(f'manifest: {MANIFEST.relative_to(GALLERY)}; '
+          + (f'{len(changed)} new or changed files -> {release}' if changed else 'no downloads changed'))
+    if '--stage' in argv:
+        if not release:
+            raise SystemExit('--stage needs --release vX.Y.Z')
+        stage(data, release)
 
 
 if __name__ == '__main__':

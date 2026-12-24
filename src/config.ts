@@ -1,12 +1,11 @@
-// Where the downloads (.vmax and GIFs) live. The site only hosts the light previews.
-// Set PUBLIC_DOWNLOAD_BASE when building, e.g. in .env or the host's settings:
-//   GitHub Releases: https://github.com/<user>/<repo>/releases/download/v1
-//   Cloudflare R2:   https://<bucket-domain>
-// Empty = the download buttons say "coming soon". `npm run assets -- --stage` gathers the files in release/.
-export const DOWNLOAD_BASE: string = (import.meta.env.PUBLIC_DOWNLOAD_BASE ?? '').replace(/\/+$/, '');
+// The downloads (.vmax and GIFs) are GitHub release assets; the site only hosts the light previews.
+// Each file is linked to the release that holds its newest copy (`release` in src/data/manifest.json),
+// so a release only needs the files that changed. PUBLIC_DOWNLOAD_BASE overrides the base if they move.
+const DEFAULT_BASE = 'https://github.com/Sandiverse/pc-screen-themes/releases/download';
+export const DOWNLOAD_BASE: string = (import.meta.env.PUBLIC_DOWNLOAD_BASE || DEFAULT_BASE).replace(/\/+$/, '');
 
-export function downloadUrl(file: string): string | null {
-  return DOWNLOAD_BASE ? `${DOWNLOAD_BASE}/${encodeURIComponent(file)}` : null;
+export function downloadUrl(file: string, release?: string): string | null {
+  return DOWNLOAD_BASE && release ? `${DOWNLOAD_BASE}/${release}/${encodeURIComponent(file)}` : null;
 }
 
 // Where each screen's own app comes from (linked from the install steps).

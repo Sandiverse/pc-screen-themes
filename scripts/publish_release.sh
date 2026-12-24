@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Publishes release/ (made by `npm run assets -- --release <tag> --stage`) as GitHub release <tag>.
+#
+#   scripts/publish_release.sh <tag> check     verify the account only
+#   scripts/publish_release.sh <tag>           create a DRAFT release with release/* (or upload missing files)
+#   scripts/publish_release.sh <tag> publish   publish the draft, only if its files match release/ exactly
+#
+# Notes come from release-notes/<tag>.md. Auth: GH_TOKEN if set, else the Sandiverse login stored in
+# Git Credential Manager (never printed). It refuses to run as any account other than Sandiverse.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+TAG=${1:?usage: publish_release.sh <tag> [check|publish]}; MODE=${2:-upload}
+REPO=Sandiverse/pc-screen-themes; NOTES=release-notes/$TAG.md; DIR=release
+if [ -z "${GH_TOKEN:-}" ]; then
+  export GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0
+  GH_TOKEN=$(printf 'protocol=https\nhost=github.com\nusername=Sandiverse\npath=%s.git\n\n' "$REPO" \
+    | git credential fill 2>/dev/null | sed -n 's/^password=//p')
+fi
+[ -n "$GH_TOKEN" ] || { echo "no Sandiverse credential found"; exit 1; }
+export GH_TOKEN
+LOGIN=$(gh api user --jq .login)
+[ "$LOGIN" = "Sandiverse" ] || { echo "token belongs to '$LOGIN', not Sandiverse: stopping"; exit 1; }
+echo "authenticated as $LOGIN"
+[ "$MODE" = check ] && exit 0
+
+if [ "$MODE" = publish ]; then
+  remote=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort)
+  local_=$(cd "$DIR" && for f in *; do echo "$f $(stat -c %s "$f")"; done | sort)
+  if [ "$remote" != "$local_" ]; then
+    echo "draft assets differ from $DIR/:"; diff <(echo "$local_") <(echo "$remote") | head; exit 1
+  fi
+  echo "all $(echo "$remote" | wc -l) assets match $DIR/ by name and size"
+  gh release edit "$TAG" --repo "$REPO" --draft=false --latest >/dev/null
+  gh release view "$TAG" --repo "$REPO" --json url --jq '"published: \(.url)"'
+  exit 0
+fi
+
+[ -f "$NOTES" ] || { echo "missing $NOTES"; exit 1; }
+if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+  gh release upload "$TAG" "$DIR"/* --repo "$REPO" --clobber
+else
+  gh release create "$TAG" "$DIR"/* --repo "$REPO" --draft --target main --title "$TAG" --notes-file "$NOTES"
+fi
+gh release view "$TAG" --repo "$REPO" --json isDraft,assets --jq '"draft=\(.isDraft) assets=\(.assets | length)"'

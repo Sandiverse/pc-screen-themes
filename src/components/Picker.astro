@@ -18,7 +18,7 @@ interface Props {
 }
 const { lang, name, shape, variants, pickLabel, downloadLabel, cam = false } = Astro.props;
 const first = variants[0];
-const url = downloadUrl(first.file);
+const url = downloadUrl(first.file, first.release);
 ---
 <div class={`picker ${shape}-picker`} data-picker>
   <div class={shape}>
@@ -42,7 +42,7 @@ const url = downloadUrl(first.file);
         {variants.map((v, i) => (
           <button type="button" class="choice" aria-pressed={i === 0 ? 'true' : 'false'} data-key={v.key}
                   data-video={v.video} data-poster={v.poster} data-file={v.file} data-size={formatSize(v.bytes)}
-                  data-url={downloadUrl(v.file) ?? ''} data-cam={camColor(v.swatches)}>
+                  data-url={downloadUrl(v.file, v.release) ?? ''} data-cam={camColor(v.swatches)}>
             <Swatches colors={v.swatches} size={13} />
             <span>{v.label[lang]}</span>
           </button>
