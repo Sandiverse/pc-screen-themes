@@ -55,6 +55,8 @@ XYZ_THEMES = {
     'CosmosV': dict(gen='cosmos', variant='v', design='cosmos', colour='cosmos', vertical=True),
     'TapeDeck': dict(gen='tape-deck', variant='h', design='tapedeck', colour='tapedeck'),
     'TapeDeckV': dict(gen='tape-deck', variant='v', design='tapedeck', colour='tapedeck', vertical=True),
+    'DeepSea': dict(gen='deep-sea', variant='h', design='deepsea', colour='deepsea'),
+    'DeepSeaV': dict(gen='deep-sea', variant='v', design='deepsea', colour='deepsea', vertical=True),
     'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
     'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),

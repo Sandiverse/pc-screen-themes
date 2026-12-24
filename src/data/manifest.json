@@ -1149,6 +1149,36 @@
   },
   {
    "device": "xyz",
+   "design": "deepsea",
+   "axes": {
+    "colour": "deepsea",
+    "orientation": "horizontal"
+   },
+   "file": "DeepSea.vmax",
+   "video": "/previews/xyz/DeepSea.mp4",
+   "poster": "/previews/xyz/DeepSea.webp",
+   "seconds": 12.0,
+   "bytes": 8330919,
+   "sha256": "99b6d179989639520d04a13e806762dd9a19709f48ee083e4136d43deccca39b",
+   "release": "v1.5.0"
+  },
+  {
+   "device": "xyz",
+   "design": "deepsea",
+   "axes": {
+    "colour": "deepsea",
+    "orientation": "vertical"
+   },
+   "file": "DeepSeaV.vmax",
+   "video": "/previews/xyz/DeepSeaV.mp4",
+   "poster": "/previews/xyz/DeepSeaV.webp",
+   "seconds": 12.0,
+   "bytes": 7930328,
+   "sha256": "9d5d1994c308cf90f952e8a57dcc452f80a4dc5d33f44153e4842dd039e3f33c",
+   "release": "v1.5.0"
+  },
+  {
+   "device": "xyz",
    "design": "aurora",
    "axes": {
     "colour": "original"
