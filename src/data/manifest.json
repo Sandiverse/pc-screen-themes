@@ -1179,6 +1179,36 @@
   },
   {
    "device": "xyz",
+   "design": "departures",
+   "axes": {
+    "colour": "departures",
+    "orientation": "horizontal"
+   },
+   "file": "DepartureBoard.vmax",
+   "video": "/previews/xyz/DepartureBoard.mp4",
+   "poster": "/previews/xyz/DepartureBoard.webp",
+   "seconds": 10.0,
+   "bytes": 6064836,
+   "sha256": "6bab7555f16645b4de10cd73f3705ae4d7dcbf97976d25aab5121fdf267b3e03",
+   "release": "v1.6.0"
+  },
+  {
+   "device": "xyz",
+   "design": "departures",
+   "axes": {
+    "colour": "departures",
+    "orientation": "vertical"
+   },
+   "file": "DepartureBoardV.vmax",
+   "video": "/previews/xyz/DepartureBoardV.mp4",
+   "poster": "/previews/xyz/DepartureBoardV.webp",
+   "seconds": 10.0,
+   "bytes": 6063587,
+   "sha256": "0a158d625e661145baa485534e664953cd47d2ed6ce5316627953d27925b9680",
+   "release": "v1.6.0"
+  },
+  {
+   "device": "xyz",
    "design": "aurora",
    "axes": {
     "colour": "original"
