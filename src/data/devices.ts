@@ -22,7 +22,7 @@ export interface Device {
   intro: UiKey;
   groups?: Group[]; // optional sections inside the device (designs name their group)
   download: UiKey;
-  specs: (lang: Lang, seconds?: number) => string;
+  specs: (lang: Lang, seconds?: number, vertical?: boolean) => string; // vertical: the design also comes upright
 }
 
 export const DEVICES: Device[] = [
@@ -50,7 +50,7 @@ export const DEVICES: Device[] = [
     shape: 'strip',
     intro: 'xyzText',
     download: 'downloadVmax',
-    specs: (lang, seconds) => t(lang, 'xyzSpecs', { s: seconds ?? '' }),
+    specs: (lang, seconds, vertical) => t(lang, vertical ? 'xyzSpecsBoth' : 'xyzSpecs', { s: seconds ?? '' }),
   },
 ];
 

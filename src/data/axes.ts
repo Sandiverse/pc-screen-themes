@@ -60,6 +60,19 @@ export const AXES: Record<string, Axis> = {
       triple: { label: { en: 'Triple', es: 'Triple' }, icon: 'triple' },
     },
   },
+  orientation: {
+    id: 'orientation',
+    label: { en: 'Orientation', es: 'Orientación' },
+    hint: {
+      en: 'Vertical themes (462×1920) are for the screen standing upright. Each orientation is its own theme, so you can install both.',
+      es: 'Los temas verticales (462×1920) son para la pantalla de pie. Cada orientación es un tema aparte, así que puedes instalar los dos.',
+    },
+    order: ['horizontal', 'vertical'],
+    values: {
+      horizontal: { label: { en: 'Horizontal', es: 'Horizontal' }, icon: 'horizontal' },
+      vertical: { label: { en: 'Vertical', es: 'Vertical' }, icon: 'vertical' },
+    },
+  },
 };
 
 export const AXIS_ORDER = Object.keys(AXES);

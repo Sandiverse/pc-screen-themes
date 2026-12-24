@@ -49,7 +49,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
           </>
         )}
         <h2 class={design.fields ? 'gap' : ''}>{t(lang, 'details')}</h2>
-        <p class="mono">{device.specs(lang, first.seconds)}</p>
+        <p class="mono">{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>
         {design.cam && <p class="muted">{t(lang, 'tempNote')}</p>}
       </section>
     </div>

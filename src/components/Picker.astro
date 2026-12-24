@@ -2,6 +2,7 @@
 // Big preview + one selector per variant axis (colour, CAM layout, …) + download button, for one design.
 // Choosing a value finds the variant with that value that keeps the most of the other choices; values that
 // don't exist with the current choices are dimmed (still clickable). The URL hash is the variant's key.
+// A vertical XYZ theme switches the frame to a tall strip beside the controls.
 import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
@@ -21,13 +22,14 @@ const first = design.variants[0];
 const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
 const client = design.variants.map((v) => ({
   key: v.key, axes: v.axes, video: v.video, poster: v.poster, file: v.file, size: formatSize(v.bytes),
-  url: downloadUrl(v.file, v.release) ?? '', cam: colourOf(v),
+  url: downloadUrl(v.file, v.release) ?? '', cam: colourOf(v), tall: v.axes.orientation === 'vertical',
 }));
+const tall = first.axes.orientation === 'vertical';
 const url = downloadUrl(first.file, first.release);
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 ---
-<div class={`picker ${device.shape}-picker`} data-picker data-variants={JSON.stringify(client)}>
-  <div class={device.shape}>
+<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-variants={JSON.stringify(client)}>
+  <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
     <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
            aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>
       <source src={first.video} type="video/mp4" />
@@ -69,10 +71,11 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
 </div>
 
 <script>
-  type V = { key: string; axes: Record<string, string>; video: string; poster: string; file: string; size: string; url: string; cam: string };
+  type V = { key: string; axes: Record<string, string>; video: string; poster: string; file: string; size: string; url: string; cam: string; tall: boolean };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
     const video = root.querySelector<HTMLVideoElement>('video[data-main]')!;
+    const frame = root.querySelector<HTMLElement>('[data-frame]')!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-axis]')];
     const link = root.querySelector<HTMLAnchorElement>('a[data-download]');
     const size = root.querySelector<HTMLElement>('[data-out="size"]');
@@ -95,6 +98,8 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
         const ok = variants.some((w) => w.axes[a] === x && Object.keys(v.axes).every((o) => o === a || w.axes[o] === v.axes[o]));
         b.classList.toggle('unavailable', !ok);
       }
+      root.classList.toggle('is-tall', v.tall);
+      frame.classList.toggle('tall', v.tall);
       if (changed) {
         video.poster = v.poster;
         video.querySelector('source')!.src = v.video;
@@ -117,9 +122,12 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       if (best) show(best, true);
     });
     // #<key>, or an older link that only named the colour (#morado-verde)
-    const h = decodeURIComponent(location.hash.slice(1));
-    const fromHash = h && (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h));
-    show(fromHash || cur, false);
+    const fromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      return h ? (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h)) : undefined;
+    };
+    show(fromHash() ?? cur, false);
+    addEventListener('hashchange', () => { const v = fromHash(); if (v) show(v, false); });
   }
 </script>
 
@@ -128,6 +136,9 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   .round-picker { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
   .round-picker .round { width: 100%; }
   .strip-picker .strip { width: 100%; }
+  .strip-picker.is-tall { grid-template-columns: auto minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .strip-picker.is-tall .strip { width: auto; height: min(78vh, 880px); }
+  .strip-picker.is-tall .controls { position: sticky; top: 6rem; padding-top: 1rem; }
   .controls { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .label { width: 100%; color: var(--dim); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; }
@@ -149,6 +160,9 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   @media (max-width: 820px) {
     .round-picker { grid-template-columns: 1fr; justify-items: center; }
     .round-picker .round { max-width: 420px; }
+    .strip-picker.is-tall { grid-template-columns: 1fr; justify-items: center; }
+    .strip-picker.is-tall .strip { height: min(70vh, 640px); }
+    .strip-picker.is-tall .controls { position: static; padding-top: 0; }
     .controls { align-items: center; text-align: center; }
     .choices { justify-content: center; }
   }

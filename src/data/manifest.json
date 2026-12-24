@@ -1031,7 +1031,8 @@
    "device": "xyz",
    "design": "jarvis",
    "axes": {
-    "colour": "morado"
+    "colour": "morado",
+    "orientation": "horizontal"
    },
    "file": "Jarvis.vmax",
    "video": "/previews/xyz/Jarvis.mp4",
@@ -1045,7 +1046,8 @@
    "device": "xyz",
    "design": "jarvis",
    "axes": {
-    "colour": "morado-verde"
+    "colour": "morado-verde",
+    "orientation": "horizontal"
    },
    "file": "JarvisNeon.vmax",
    "video": "/previews/xyz/JarvisNeon.mp4",
@@ -1054,6 +1056,36 @@
    "bytes": 9964772,
    "sha256": "6fc082199deb1e237a35c3f96b88dd08980e6cfb108ddcebbe98c8fd0f09fb5e",
    "release": "v1.0.0"
+  },
+  {
+   "device": "xyz",
+   "design": "jarvis",
+   "axes": {
+    "colour": "morado",
+    "orientation": "vertical"
+   },
+   "file": "JarvisV.vmax",
+   "video": "/previews/xyz/JarvisV.mp4",
+   "poster": "/previews/xyz/JarvisV.webp",
+   "seconds": 6.0,
+   "bytes": 10147752,
+   "sha256": "18adb65c1aa12544e5e0dca76de7a6c51d03f49b4537c6f2113aad53e0880cca",
+   "release": "v1.2.0"
+  },
+  {
+   "device": "xyz",
+   "design": "jarvis",
+   "axes": {
+    "colour": "morado-verde",
+    "orientation": "vertical"
+   },
+   "file": "JarvisNeonV.vmax",
+   "video": "/previews/xyz/JarvisNeonV.mp4",
+   "poster": "/previews/xyz/JarvisNeonV.webp",
+   "seconds": 6.0,
+   "bytes": 9987879,
+   "sha256": "1352c9ae17dff4e0286d4ba073777488cefb79815678f255264c0da36002e6f0",
+   "release": "v1.2.0"
   },
   {
    "device": "xyz",

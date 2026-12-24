@@ -87,6 +87,7 @@ code, kbd { font-family: var(--mono); font-size: 0.95em; }
 .strip { aspect-ratio: 1920 / 462; border-radius: 10px; overflow: hidden; background: #000;
   box-shadow: 0 0 0 1px #221a35, 0 0 0 6px #0b0912, 0 0 0 7px var(--line), 0 0 40px rgba(148, 0, 255, 0.2); }
 .strip video, .strip img { width: 100%; height: 100%; object-fit: cover; }
+.strip.tall { aspect-ratio: 462 / 1920; }   /* a vertical XYZ theme */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

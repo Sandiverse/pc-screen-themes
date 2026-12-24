@@ -17,6 +17,7 @@ const { lang, design, device } = Astro.props;
 const first = design.variants[0];
 const colours = valuesOf(design, 'colour');
 const layouts = design.cam ? valuesOf(design, 'layout') : [];
+const upright = valuesOf(design, 'orientation').length > 1;
 const n = colours.length;
 const preview = t(lang, 'playPreview', { name: design.name[lang] });
 ---
@@ -50,7 +51,11 @@ const preview = t(lang, 'playPreview', { name: design.name[lang] });
         <span class="dots">{colours.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
       </div>
       <p class="muted">{design.blurb[lang]}</p>
-      <span class="mono more">{n > 1 ? `${t(lang, 'colours', { n })} · ` : ''}{t(lang, 'open')} →</span>
+      <span class="mono more">
+        {n > 1 ? `${t(lang, 'colours', { n })} · ` : ''}
+        {upright && <><LayoutIcon icon="horizontal" size={13} /><LayoutIcon icon="vertical" size={13} /> {t(lang, 'orientations')} · </>}
+        {t(lang, 'open')} →
+      </span>
     </div>
   )}
 </a>
@@ -76,5 +81,6 @@ const preview = t(lang, 'playPreview', { name: design.name[lang] });
   .lays { display: inline-flex; gap: 0.3rem; color: var(--green); }
   .body { display: flex; flex-direction: column; gap: 0.45rem; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .more { font-size: 0.8rem; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase; }
+  .more { font-size: 0.8rem; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase;
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
 </style>

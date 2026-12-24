@@ -44,10 +44,13 @@ RELEASE = GALLERY / 'release'
 FFMPEG = 'ffmpeg'
 
 COLOURS = ['verde', 'morado', 'cyan', 'morado-verde', 'morado-cyan', 'cyan-verde']
-# XYZ theme (= .vmax name) -> generator folder, generator variant, gallery design, colour axis value
+# XYZ theme (= .vmax name) -> generator folder, generator variant, gallery design, colour axis value and
+# orientation (horizontal 1920x462 unless `vertical`; a design gets an orientation axis once it has a vertical theme)
 XYZ_THEMES = {
     'Jarvis': dict(gen='jarvis', variant='morado', design='jarvis', colour='morado'),
     'JarvisNeon': dict(gen='jarvis', variant='morado-verde', design='jarvis', colour='morado-verde'),
+    'JarvisV': dict(gen='jarvis', variant='morado-v', design='jarvis', colour='morado', vertical=True),
+    'JarvisNeonV': dict(gen='jarvis', variant='morado-verde-v', design='jarvis', colour='morado-verde', vertical=True),
     'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
     'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),
@@ -55,7 +58,7 @@ XYZ_THEMES = {
     'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),
     'Walnut': dict(gen='walnut', design='walnut', colour='walnut'),
 }
-XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462
+XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 308x1280)
 KRAKEN_PX = 480
 
 
@@ -195,8 +198,10 @@ def xyz():
     dest = PUBLIC / 'xyz'
     dest.mkdir(parents=True, exist_ok=True)
     files = []
+    tall = {t['design'] for t in XYZ_THEMES.values() if t.get('vertical')}
     for name, t in XYZ_THEMES.items():
         theme_dir = XYZ / 'dist' / name
+        w, h = (XYZ_H, XYZ_W) if t.get('vertical') else (XYZ_W, XYZ_H)
         mp4, poster = dest / f'{name}.mp4', dest / f'{name}.webp'
         sources = [theme_dir / 'back.mp4', theme_dir / 'demo.png', XYZ / 'themes' / t['gen'] / 'build.py']
         if not fresh([mp4, poster], sources):
@@ -207,14 +212,17 @@ def xyz():
                 # composite in RGB with the video's own matrix, then back to tagged bt709 yuv420p
                 ffmpeg('-i', str(theme_dir / 'back.mp4'), '-i', str(ov), '-filter_complex',
                        '[0:v]scale=in_color_matrix=bt709,format=rgb24[bg];[bg][1:v]overlay=0:0:format=rgb,'
-                       f'scale={XYZ_W}:{XYZ_H}:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
+                       f'scale={w}:{h}:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-an', '-movflags', '+faststart',
                        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(mp4))
-            webp(Image.open(theme_dir / 'demo.png').convert('RGB'), poster, (XYZ_W, XYZ_H))
+            webp(Image.open(theme_dir / 'demo.png').convert('RGB'), poster, (w, h))
             print(f'xyz {name}: preview rebuilt, values from {how}', flush=True)
         secs = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                      str(theme_dir / 'back.mp4')], capture_output=True, text=True, check=True).stdout)
-        files.append(dict(device='xyz', design=t['design'], axes={'colour': t['colour']}, file=f'{name}.vmax',
+        axes = {'colour': t['colour']}
+        if t['design'] in tall:
+            axes['orientation'] = 'vertical' if t.get('vertical') else 'horizontal'
+        files.append(dict(device='xyz', design=t['design'], axes=axes, file=f'{name}.vmax',
                           video=f'/previews/xyz/{name}.mp4', poster=f'/previews/xyz/{name}.webp', seconds=round(secs, 2)))
     print(f'xyz: {len(files)} themes', flush=True)
     return files

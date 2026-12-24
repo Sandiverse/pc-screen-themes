@@ -48,13 +48,14 @@ export const ui = {
     es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima.',
   },
   xyzText: {
-    en: '9.16″ 1920×462 strip. Each theme is a .vmax file for XYZ Nexus Software: an animated background plus live data that the app fills in.',
-    es: 'Pantalla alargada de 9.16″ y 1920×462. Cada tema es un archivo .vmax para XYZ Nexus Software: un fondo animado más datos en vivo que la app completa.',
+    en: '9.16″ 1920×462 strip. Each theme is a .vmax file for XYZ Nexus Software: an animated background plus live data that the app fills in. Some also come in a vertical version, for the screen standing upright.',
+    es: 'Pantalla alargada de 9.16″ y 1920×462. Cada tema es un archivo .vmax para XYZ Nexus Software: un fondo animado más datos en vivo que la app completa. Algunos también vienen en versión vertical, para la pantalla de pie.',
   },
 
   colours: { en: '{n} colours', es: '{n} colores' },
   colour: { en: '1 colour', es: '1 color' },
   open: { en: 'View & download', es: 'Ver y descargar' },
+  orientations: { en: 'Horizontal + vertical', es: 'Horizontal + vertical' },
   layoutFull: { en: 'Full screen', es: 'Pantalla completa' },
   layoutTemp: { en: 'For CAM temps', es: 'Para temperaturas de CAM' },
 
@@ -66,6 +67,10 @@ export const ui = {
   details: { en: 'Details', es: 'Detalles' },
   krakenSpecs: { en: '640×640 · 25 fps · 6 s loop · GIF', es: '640×640 · 25 fps · loop de 6 s · GIF' },
   xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
+  xyzSpecsBoth: {
+    en: '1920×462 or 462×1920 (vertical) · {s} s loop · .vmax for XYZ Nexus Software',
+    es: '1920×462 o 462×1920 (vertical) · loop de {s} s · .vmax para XYZ Nexus Software',
+  },
   tempNote: {
     en: 'The temperature numbers come from NZXT CAM, not from the GIF.',
     es: 'Los números de temperatura los pone NZXT CAM, no vienen en el GIF.',
