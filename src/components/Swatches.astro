@@ -1,0 +1,17 @@
+---
+interface Props {
+  colors: string[];
+  size?: number;
+}
+const { colors, size = 12 } = Astro.props;
+---
+<span class="sw" aria-hidden="true">
+  {colors.map((c) => <i style={`--c:${c};--s:${size}px`} />)}
+</span>
+
+<style>
+  .sw { display: inline-flex; }
+  i { width: var(--s); height: var(--s); border-radius: 50%; background: var(--c);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 8px var(--c); }
+  i + i { margin-left: calc(var(--s) * -0.3); }
+</style>

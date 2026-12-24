@@ -1,0 +1,331 @@
+{
+  "kraken": {
+    "chip": [
+      {
+        "theme": "morado-verde",
+        "file": "chip-morado-verde.gif",
+        "bytes": 7804320,
+        "video": "/previews/kraken/chip-morado-verde.mp4",
+        "poster": "/previews/kraken/chip-morado-verde.webp"
+      }
+    ],
+    "codigo": [
+      {
+        "theme": "morado-verde",
+        "file": "codigo-morado-verde.gif",
+        "bytes": 3565066,
+        "video": "/previews/kraken/codigo-morado-verde.mp4",
+        "poster": "/previews/kraken/codigo-morado-verde.webp"
+      }
+    ],
+    "dividida": [
+      {
+        "theme": "morado-verde",
+        "file": "dividida-morado-verde.gif",
+        "bytes": 14138812,
+        "video": "/previews/kraken/dividida-morado-verde.mp4",
+        "poster": "/previews/kraken/dividida-morado-verde.webp"
+      }
+    ],
+    "git": [
+      {
+        "theme": "morado-verde",
+        "file": "git-morado-verde.gif",
+        "bytes": 6615468,
+        "video": "/previews/kraken/git-morado-verde.mp4",
+        "poster": "/previews/kraken/git-morado-verde.webp"
+      }
+    ],
+    "jarvis": [
+      {
+        "theme": "verde",
+        "file": "jarvis-verde.gif",
+        "bytes": 27649307,
+        "video": "/previews/kraken/jarvis-verde.mp4",
+        "poster": "/previews/kraken/jarvis-verde.webp"
+      },
+      {
+        "theme": "morado",
+        "file": "jarvis-morado.gif",
+        "bytes": 25369535,
+        "video": "/previews/kraken/jarvis-morado.mp4",
+        "poster": "/previews/kraken/jarvis-morado.webp"
+      },
+      {
+        "theme": "cyan",
+        "file": "jarvis-cyan.gif",
+        "bytes": 28668256,
+        "video": "/previews/kraken/jarvis-cyan.mp4",
+        "poster": "/previews/kraken/jarvis-cyan.webp"
+      },
+      {
+        "theme": "morado-verde",
+        "file": "jarvis-morado-verde.gif",
+        "bytes": 19277418,
+        "video": "/previews/kraken/jarvis-morado-verde.mp4",
+        "poster": "/previews/kraken/jarvis-morado-verde.webp"
+      },
+      {
+        "theme": "morado-cyan",
+        "file": "jarvis-morado-cyan.gif",
+        "bytes": 18347204,
+        "video": "/previews/kraken/jarvis-morado-cyan.mp4",
+        "poster": "/previews/kraken/jarvis-morado-cyan.webp"
+      },
+      {
+        "theme": "cyan-verde",
+        "file": "jarvis-cyan-verde.gif",
+        "bytes": 22942456,
+        "video": "/previews/kraken/jarvis-cyan-verde.mp4",
+        "poster": "/previews/kraken/jarvis-cyan-verde.webp"
+      }
+    ],
+    "jarvis-temp": [
+      {
+        "theme": "morado",
+        "file": "jarvis-temp-morado.gif",
+        "bytes": 21963494,
+        "video": "/previews/kraken/jarvis-temp-morado.mp4",
+        "poster": "/previews/kraken/jarvis-temp-morado.webp"
+      },
+      {
+        "theme": "morado-verde",
+        "file": "jarvis-temp-morado-verde.gif",
+        "bytes": 16818704,
+        "video": "/previews/kraken/jarvis-temp-morado-verde.mp4",
+        "poster": "/previews/kraken/jarvis-temp-morado-verde.webp"
+      }
+    ],
+    "lluvia": [
+      {
+        "theme": "morado-verde",
+        "file": "lluvia-morado-verde.gif",
+        "bytes": 12480168,
+        "video": "/previews/kraken/lluvia-morado-verde.mp4",
+        "poster": "/previews/kraken/lluvia-morado-verde.webp"
+      }
+    ],
+    "medidores": [
+      {
+        "theme": "morado-verde",
+        "file": "medidores-morado-verde.gif",
+        "bytes": 5356784,
+        "video": "/previews/kraken/medidores-morado-verde.mp4",
+        "poster": "/previews/kraken/medidores-morado-verde.webp"
+      }
+    ],
+    "monitor": [
+      {
+        "theme": "morado-verde",
+        "file": "monitor-morado-verde.gif",
+        "bytes": 8392191,
+        "video": "/previews/kraken/monitor-morado-verde.mp4",
+        "poster": "/previews/kraken/monitor-morado-verde.webp"
+      }
+    ],
+    "orbita": [
+      {
+        "theme": "morado-verde",
+        "file": "orbita-morado-verde.gif",
+        "bytes": 5934077,
+        "video": "/previews/kraken/orbita-morado-verde.mp4",
+        "poster": "/previews/kraken/orbita-morado-verde.webp"
+      }
+    ],
+    "reactor": [
+      {
+        "theme": "verde",
+        "file": "reactor-verde.gif",
+        "bytes": 20250930,
+        "video": "/previews/kraken/reactor-verde.mp4",
+        "poster": "/previews/kraken/reactor-verde.webp"
+      },
+      {
+        "theme": "morado",
+        "file": "reactor-morado.gif",
+        "bytes": 20000219,
+        "video": "/previews/kraken/reactor-morado.mp4",
+        "poster": "/previews/kraken/reactor-morado.webp"
+      },
+      {
+        "theme": "cyan",
+        "file": "reactor-cyan.gif",
+        "bytes": 22309678,
+        "video": "/previews/kraken/reactor-cyan.mp4",
+        "poster": "/previews/kraken/reactor-cyan.webp"
+      }
+    ],
+    "reactor-temp": [
+      {
+        "theme": "morado-verde",
+        "file": "reactor-temp-morado-verde.gif",
+        "bytes": 8618437,
+        "video": "/previews/kraken/reactor-temp-morado-verde.mp4",
+        "poster": "/previews/kraken/reactor-temp-morado-verde.webp"
+      }
+    ],
+    "retina": [
+      {
+        "theme": "verde",
+        "file": "retina-verde.gif",
+        "bytes": 16481508,
+        "video": "/previews/kraken/retina-verde.mp4",
+        "poster": "/previews/kraken/retina-verde.webp"
+      },
+      {
+        "theme": "morado",
+        "file": "retina-morado.gif",
+        "bytes": 15613300,
+        "video": "/previews/kraken/retina-morado.mp4",
+        "poster": "/previews/kraken/retina-morado.webp"
+      },
+      {
+        "theme": "cyan",
+        "file": "retina-cyan.gif",
+        "bytes": 17477145,
+        "video": "/previews/kraken/retina-cyan.mp4",
+        "poster": "/previews/kraken/retina-cyan.webp"
+      }
+    ],
+    "synthwave": [
+      {
+        "theme": "morado-verde",
+        "file": "synthwave-morado-verde.gif",
+        "bytes": 10579478,
+        "video": "/previews/kraken/synthwave-morado-verde.mp4",
+        "poster": "/previews/kraken/synthwave-morado-verde.webp"
+      }
+    ],
+    "terminal": [
+      {
+        "theme": "morado-verde",
+        "file": "terminal-morado-verde.gif",
+        "bytes": 4380432,
+        "video": "/previews/kraken/terminal-morado-verde.mp4",
+        "poster": "/previews/kraken/terminal-morado-verde.webp"
+      }
+    ],
+    "tunel": [
+      {
+        "theme": "verde",
+        "file": "tunel-verde.gif",
+        "bytes": 34609817,
+        "video": "/previews/kraken/tunel-verde.mp4",
+        "poster": "/previews/kraken/tunel-verde.webp"
+      },
+      {
+        "theme": "morado",
+        "file": "tunel-morado.gif",
+        "bytes": 33169974,
+        "video": "/previews/kraken/tunel-morado.mp4",
+        "poster": "/previews/kraken/tunel-morado.webp"
+      },
+      {
+        "theme": "cyan",
+        "file": "tunel-cyan.gif",
+        "bytes": 36178080,
+        "video": "/previews/kraken/tunel-cyan.mp4",
+        "poster": "/previews/kraken/tunel-cyan.webp"
+      }
+    ],
+    "tunel-temp": [
+      {
+        "theme": "morado-verde",
+        "file": "tunel-temp-morado-verde.gif",
+        "bytes": 29533576,
+        "video": "/previews/kraken/tunel-temp-morado-verde.mp4",
+        "poster": "/previews/kraken/tunel-temp-morado-verde.webp"
+      }
+    ],
+    "turbina": [
+      {
+        "theme": "verde",
+        "file": "turbina-verde.gif",
+        "bytes": 26526683,
+        "video": "/previews/kraken/turbina-verde.mp4",
+        "poster": "/previews/kraken/turbina-verde.webp"
+      },
+      {
+        "theme": "morado",
+        "file": "turbina-morado.gif",
+        "bytes": 25239600,
+        "video": "/previews/kraken/turbina-morado.mp4",
+        "poster": "/previews/kraken/turbina-morado.webp"
+      },
+      {
+        "theme": "cyan",
+        "file": "turbina-cyan.gif",
+        "bytes": 27826237,
+        "video": "/previews/kraken/turbina-cyan.mp4",
+        "poster": "/previews/kraken/turbina-cyan.webp"
+      }
+    ],
+    "turbina-temp": [
+      {
+        "theme": "morado-verde",
+        "file": "turbina-temp-morado-verde.gif",
+        "bytes": 17807704,
+        "video": "/previews/kraken/turbina-temp-morado-verde.mp4",
+        "poster": "/previews/kraken/turbina-temp-morado-verde.webp"
+      }
+    ]
+  },
+  "xyz": {
+    "Jarvis": {
+      "file": "Jarvis.vmax",
+      "bytes": 9950648,
+      "video": "/previews/xyz/Jarvis.mp4",
+      "poster": "/previews/xyz/Jarvis.webp",
+      "seconds": 6.0
+    },
+    "JarvisNeon": {
+      "file": "JarvisNeon.vmax",
+      "bytes": 9964772,
+      "video": "/previews/xyz/JarvisNeon.mp4",
+      "poster": "/previews/xyz/JarvisNeon.webp",
+      "seconds": 6.0
+    },
+    "AuroraHUD": {
+      "file": "AuroraHUD.vmax",
+      "bytes": 9182593,
+      "video": "/previews/xyz/AuroraHUD.mp4",
+      "poster": "/previews/xyz/AuroraHUD.webp",
+      "seconds": 10.0
+    },
+    "AuroraNeon": {
+      "file": "AuroraNeon.vmax",
+      "bytes": 9330228,
+      "video": "/previews/xyz/AuroraNeon.mp4",
+      "poster": "/previews/xyz/AuroraNeon.webp",
+      "seconds": 10.0
+    },
+    "Broadsheet": {
+      "file": "Broadsheet.vmax",
+      "bytes": 9620522,
+      "video": "/previews/xyz/Broadsheet.mp4",
+      "poster": "/previews/xyz/Broadsheet.webp",
+      "seconds": 10.0
+    },
+    "Copperline": {
+      "file": "Copperline.vmax",
+      "bytes": 8338999,
+      "video": "/previews/xyz/Copperline.mp4",
+      "poster": "/previews/xyz/Copperline.webp",
+      "seconds": 10.0
+    },
+    "Lowtide": {
+      "file": "Lowtide.vmax",
+      "bytes": 9348768,
+      "video": "/previews/xyz/Lowtide.mp4",
+      "poster": "/previews/xyz/Lowtide.webp",
+      "seconds": 10.0
+    },
+    "Walnut": {
+      "file": "Walnut.vmax",
+      "bytes": 7847796,
+      "video": "/previews/xyz/Walnut.mp4",
+      "poster": "/previews/xyz/Walnut.webp",
+      "seconds": 10.0
+    }
+  }
+}

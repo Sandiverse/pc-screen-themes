@@ -1,0 +1,155 @@
+export const LANGS = ['en', 'es'] as const;
+export type Lang = (typeof LANGS)[number];
+export type Text = Record<Lang, string>;
+
+export const LANG_NAMES: Text = { en: 'English', es: 'Español' };
+
+export function otherLang(lang: Lang): Lang {
+  return lang === 'en' ? 'es' : 'en';
+}
+
+/** Site path for a language, e.g. href('es', 'kraken/jarvis') -> /es/kraken/jarvis/ */
+export function href(lang: Lang, rest = ''): string {
+  const tail = rest.replace(/^\/+|\/+$/g, '');
+  return tail ? `/${lang}/${tail}/` : `/${lang}/`;
+}
+
+/** Fills {name} placeholders. */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`));
+}
+
+export const ui = {
+  siteName: { en: 'PC Screen Themes', es: 'PC Screen Themes' },
+  metaDescription: {
+    en: 'Free animated themes for the NZXT Kraken Elite 360 LCD and the XYZ VIEW PRO MSD901 monitoring strip.',
+    es: 'Temas animados gratuitos para la LCD del NZXT Kraken Elite 360 y la pantalla de monitoreo XYZ VIEW PRO MSD901.',
+  },
+  skip: { en: 'Skip to content', es: 'Saltar al contenido' },
+
+  heroKicker: { en: 'Neon themes · free downloads', es: 'Temas neón · descargas gratis' },
+  heroTitle: { en: 'Animated themes for PC monitoring screens', es: 'Temas animados para pantallas de monitoreo de PC' },
+  heroText: {
+    en: 'Seamless looping themes for the NZXT Kraken Elite 360 pump screen and the XYZ VIEW PRO MSD901 strip, in neon green, purple and cyan.',
+    es: 'Temas con loop perfecto para la pantalla de la bomba del NZXT Kraken Elite 360 y la pantalla alargada XYZ VIEW PRO MSD901, en verde, morado y cian neón.',
+  },
+  statKraken: { en: '{designs} designs · {files} GIFs', es: '{designs} diseños · {files} GIFs' },
+  statXyz: { en: '{designs} designs · {files} themes', es: '{designs} diseños · {files} temas' },
+
+  krakenText: {
+    en: 'Round 640×640 LCD on the pump head. Every design is a GIF that loops seamlessly every 6 seconds; you load it in NZXT CAM.',
+    es: 'LCD redonda de 640×640 en la bomba. Cada diseño es un GIF con loop perfecto cada 6 segundos; se carga en NZXT CAM.',
+  },
+  krakenFull: { en: 'Full-screen designs', es: 'Diseños de pantalla completa' },
+  krakenFullText: { en: 'Artwork across the whole screen.', es: 'Arte en toda la pantalla.' },
+  krakenTemp: { en: 'Designs for CAM’s temperatures', es: 'Diseños para las temperaturas de CAM' },
+  krakenTempText: {
+    en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable.',
+    es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima.',
+  },
+  xyzText: {
+    en: '9.16″ 1920×462 strip. Each theme is a .vmax file for XYZ Nexus Software: an animated background plus live data that the app fills in.',
+    es: 'Pantalla alargada de 9.16″ y 1920×462. Cada tema es un archivo .vmax para XYZ Nexus Software: un fondo animado más datos en vivo que la app completa.',
+  },
+
+  colours: { en: '{n} colours', es: '{n} colores' },
+  colour: { en: '1 colour', es: '1 color' },
+  open: { en: 'View & download', es: 'Ver y descargar' },
+  layoutFull: { en: 'Full screen', es: 'Pantalla completa' },
+  layoutTemp: { en: 'For CAM temps', es: 'Para temperaturas de CAM' },
+
+  allThemes: { en: 'All themes', es: 'Todos los temas' },
+  colourPick: { en: 'Colour', es: 'Color' },
+  downloadGif: { en: 'Download GIF', es: 'Descargar GIF' },
+  downloadVmax: { en: 'Download .vmax', es: 'Descargar .vmax' },
+  comingSoon: { en: 'Downloads coming soon', es: 'Descargas próximamente' },
+  details: { en: 'Details', es: 'Detalles' },
+  krakenSpecs: { en: '640×640 · 25 fps · 6 s loop · GIF', es: '640×640 · 25 fps · loop de 6 s · GIF' },
+  xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
+  tempNote: {
+    en: 'The temperature numbers come from NZXT CAM, not from the GIF.',
+    es: 'Los números de temperatura los pone NZXT CAM, no vienen en el GIF.',
+  },
+  camToggle: { en: 'Show CAM’s temperatures', es: 'Mostrar las temperaturas de CAM' },
+  sampleNote: {
+    en: 'Preview with sample values. On your screen the app shows your real data.',
+    es: 'Vista previa con valores de ejemplo. En tu pantalla la app muestra tus datos reales.',
+  },
+  liveData: { en: 'Live data', es: 'Datos en vivo' },
+  howTo: { en: 'How to install', es: 'Cómo instalar' },
+  more: { en: 'More designs', es: 'Más diseños' },
+  copy: { en: 'Copy', es: 'Copiar' },
+  copied: { en: 'Copied', es: 'Copiado' },
+  playPreview: { en: 'Animated preview of {name}', es: 'Vista previa animada de {name}' },
+
+  krakenSteps: {
+    en: [
+      'Download the GIF in the colour you like.',
+      'Open NZXT CAM ({link}), select your Kraken Elite and go to its LCD screen settings.',
+      'Choose the GIF / image option and upload the file.',
+    ].join('|'),
+    es: [
+      'Descarga el GIF en el color que prefieras.',
+      'Abre NZXT CAM ({link}), selecciona tu Kraken Elite y entra a la configuración de su pantalla LCD.',
+      'Elige la opción de GIF / imagen y sube el archivo.',
+    ].join('|'),
+  },
+  camLink: { en: 'download it from NZXT if you don’t have it', es: 'descárgalo desde NZXT si no lo tienes' },
+  xyzStep0: {
+    en: 'Install XYZ Nexus Software, the app that runs this screen: download it from {link}, in its Software section.',
+    es: 'Instala XYZ Nexus Software, la app que maneja esta pantalla: descárgala desde {link}, en su sección Software.',
+  },
+  xyzSoftwareLink: { en: 'the XYZ VIEW PRO MSD901 product page', es: 'la página del producto XYZ VIEW PRO MSD901' },
+  krakenTempStep: {
+    en: 'Turn on CAM’s CPU and GPU temperature display on top: this design leaves the middle dark for it.',
+    es: 'Activa encima la visualización de temperaturas de CPU y GPU de CAM: este diseño deja el centro oscuro para eso.',
+  },
+  xyzStep1: {
+    en: 'Download the .vmax and keep its file name: the app uses it as the theme name.',
+    es: 'Descarga el .vmax y no le cambies el nombre: la app lo usa como nombre del tema.',
+  },
+  xyzStep2: {
+    en: 'In XYZ Nexus Software go to Devices → Device Theme and click “Theme import”.',
+    es: 'En XYZ Nexus Software ve a Devices → Device Theme y haz clic en “Theme import”.',
+  },
+  xyzStep3: {
+    en: 'Font fix, needed with XYZ Nexus Software 2.1.6.1 (the app shows its version at the top right): open the theme’s folder, create a folder named font and copy Alibaba-PuHuiTi-Bold.otf into it. The file is already in the theme’s folder. Without this, the numbers show in a thin fallback font.',
+    es: 'Arreglo de la fuente, necesario con XYZ Nexus Software 2.1.6.1 (la app muestra su versión arriba a la derecha): abre la carpeta del tema, crea una carpeta llamada font y copia ahí Alibaba-PuHuiTi-Bold.otf. El archivo ya está en la carpeta del tema. Sin esto, los números salen con una fuente delgada de reemplazo.',
+  },
+  xyzStep4: {
+    en: 'Close the app completely, including its tray icon, open it again and pick the theme under Skin Selection.',
+    es: 'Cierra la app por completo, incluido su ícono en la bandeja, ábrela de nuevo y elige el tema en Skin Selection.',
+  },
+  xyzUpdate: {
+    en: 'Updating a theme you already have: use “Topic removal” first, import it again, and check that the font folder is still there.',
+    es: 'Para actualizar un tema que ya tienes: usa primero “Topic removal”, impórtalo de nuevo y revisa que la carpeta font siga ahí.',
+  },
+
+  fieldClock: { en: 'Clock', es: 'Hora' },
+  fieldDate: { en: 'Date and weekday', es: 'Fecha y día de la semana' },
+  fieldCpu: { en: 'CPU load and temperature', es: 'Uso y temperatura de la CPU' },
+  fieldGpu: { en: 'GPU load and temperature', es: 'Uso y temperatura de la GPU' },
+  fieldNames: { en: 'CPU and GPU model names', es: 'Modelos de CPU y GPU' },
+  fieldRam: { en: 'RAM usage', es: 'Uso de RAM' },
+  fieldNet: { en: 'Network upload and download speed', es: 'Velocidad de subida y bajada de red' },
+  fieldSpectrum: {
+    en: 'Audio spectrum that moves with whatever is playing',
+    es: 'Espectro de audio que se mueve con lo que esté sonando',
+  },
+
+  disclaimer: {
+    en: 'Fan-made and unofficial. Not affiliated with NZXT, XYZ / Hailian Zhixin or Marvel; NZXT, Kraken, XYZ and J.A.R.V.I.S. belong to their owners.',
+    es: 'Hecho por fans, no oficial. Sin relación con NZXT, XYZ / Hailian Zhixin ni Marvel; NZXT, Kraken, XYZ y J.A.R.V.I.S. pertenecen a sus dueños.',
+  },
+  fontsCredit: {
+    en: 'Labels use Orbitron and Share Tech Mono (SIL Open Font License). XYZ themes include the Alibaba PuHuiTi font.',
+    es: 'Las etiquetas usan Orbitron y Share Tech Mono (SIL Open Font License). Los temas XYZ incluyen la fuente Alibaba PuHuiTi.',
+  },
+} satisfies Record<string, Text>;
+
+export type UiKey = keyof typeof ui;
+
+export function t(lang: Lang, key: UiKey, values?: Record<string, string | number>): string {
+  const text = ui[key][lang];
+  return values ? fill(text, values) : text;
+}

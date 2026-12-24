@@ -1,0 +1,24 @@
+---
+// Sample CPU/GPU temperatures where NZXT CAM draws them on the Kraken (measured on the cooler:
+// digits about ±250 px wide and -86…+32 px tall around the centre of the 640 px screen, labels below).
+// They are not part of the GIF; the "-temp" designs keep that band dark for them.
+interface Props {
+  color: string;
+}
+const { color } = Astro.props;
+---
+<div class="cam" aria-hidden="true" style={`--cam:${color}`} data-cam-layer>
+  <span class="n l">60°</span><span class="n r">46°</span>
+  <span class="lb l">CPU</span><span class="lb r">GPU</span>
+</div>
+
+<style>
+  .cam { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; transition: opacity 0.25s; }
+  .cam.off { opacity: 0; }
+  .n, .lb { position: absolute; transform: translateX(-50%); color: var(--cam); white-space: nowrap;
+    font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1; text-shadow: 0 0 1.5cqw rgba(0, 0, 0, 0.9); }
+  .n { top: 34%; font-size: 23cqw; font-weight: 700; letter-spacing: -0.02em; }
+  .lb { top: 60.5%; font-size: 7.5cqw; font-weight: 700; }
+  .l { left: 28%; }
+  .r { left: 72%; }
+</style>

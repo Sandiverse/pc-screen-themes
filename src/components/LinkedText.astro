@@ -1,0 +1,11 @@
+---
+// Renders a translated string, replacing its {link} placeholder with an external link.
+interface Props {
+  text: string;
+  href: string;
+  label: string;
+}
+const { text, href, label } = Astro.props;
+const [before, after = ''] = text.split('{link}');
+---
+{before}{text.includes('{link}') && <a href={href} target="_blank" rel="noopener">{label}</a>}{after}

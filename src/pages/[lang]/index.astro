@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import KrakenCard from '../../components/KrakenCard.astro';
+import XyzCard from '../../components/XyzCard.astro';
+import CamMock from '../../components/CamMock.astro';
+import { KRAKEN, XYZ, COUNTS, camColor } from '../../data/catalog';
+import { LANGS, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const full = KRAKEN.filter((d) => d.layout === 'full');
+const temp = KRAKEN.filter((d) => d.layout === 'temp');
+const heroRound = KRAKEN.find((d) => d.id === 'jarvis-temp')?.variants[0] ?? KRAKEN[0].variants[0];
+const heroStrip = XYZ.find((d) => d.id === 'jarvis')?.variants.at(-1) ?? XYZ[0].variants[0];
+---
+<Layout lang={lang}>
+  <section class="hero wrap">
+    <div class="copy">
+      <p class="kicker">{t(lang, 'heroKicker')}</p>
+      <h1>{t(lang, 'heroTitle')}</h1>
+      <p class="lead muted">{t(lang, 'heroText')}</p>
+      <div class="ctas">
+        <a class="btn" href="#kraken">Kraken Elite 360 <small>{t(lang, 'statKraken', { designs: COUNTS.krakenDesigns, files: COUNTS.krakenFiles })}</small></a>
+        <a class="btn ghost" href="#xyz">XYZ ViewPro <small>{t(lang, 'statXyz', { designs: COUNTS.xyzDesigns, files: COUNTS.xyzFiles })}</small></a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="round hero-round">
+        <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>
+        <CamMock color={camColor(heroRound.swatches)} />
+      </div>
+      <div class="strip hero-strip">
+        <video autoplay muted loop playsinline poster={heroStrip.poster}><source src={heroStrip.video} type="video/mp4" /></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="kraken" class="device wrap">
+    <header class="device-head">
+      <p class="kicker">NZXT · 640×640</p>
+      <h2>Kraken Elite 360</h2>
+      <p class="muted">{t(lang, 'krakenText')}</p>
+    </header>
+
+    <div class="group">
+      <h3><span class="tag">{t(lang, 'layoutFull')}</span> {t(lang, 'krakenFull')}</h3>
+      <p class="muted">{t(lang, 'krakenFullText')}</p>
+      <div class="grid kraken-grid">{full.map((d) => <KrakenCard lang={lang} design={d} />)}</div>
+    </div>
+
+    <div class="group">
+      <h3><span class="tag temp">{t(lang, 'layoutTemp')}</span> {t(lang, 'krakenTemp')}</h3>
+      <p class="muted">{t(lang, 'krakenTempText')}</p>
+      <div class="grid kraken-grid">{temp.map((d) => <KrakenCard lang={lang} design={d} />)}</div>
+    </div>
+  </section>
+
+  <section id="xyz" class="device wrap">
+    <header class="device-head">
+      <p class="kicker">XYZ · 1920×462</p>
+      <h2>XYZ VIEW PRO MSD901</h2>
+      <p class="muted">{t(lang, 'xyzText')}</p>
+    </header>
+    <div class="grid xyz-grid">{XYZ.map((d) => <XyzCard lang={lang} design={d} />)}</div>
+  </section>
+</Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 3rem; }
+  h1 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 900; text-transform: uppercase; margin: 0.8rem 0 1rem;
+    text-shadow: 0 0 30px rgba(148, 0, 255, 0.45); }
+  .lead { font-size: 1.1rem; max-width: 48ch; margin: 0 0 1.8rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .visual { position: relative; padding-bottom: 4.5rem; }
+  .hero-round { width: min(78%, 400px); margin-left: auto; }
+  .hero-strip { position: absolute; left: 0; right: 6%; bottom: 0; }
+
+  .device { padding-top: 5rem; scroll-margin-top: 4rem; }
+  .device-head { max-width: 70ch; margin-bottom: 2rem; }
+  .device-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
+  .device-head p:last-child { margin: 0; }
+  .group { margin-top: 2.5rem; }
+  .group h3 { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .group > p { margin: 0.5rem 0 1.4rem; max-width: 70ch; }
+  .grid { display: grid; gap: 1.2rem; }
+  .kraken-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .xyz-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+    .visual { max-width: 560px; }
+  }
+</style>

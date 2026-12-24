@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { LANGS, LANG_NAMES, href, otherLang, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path after the language prefix, e.g. 'kraken/jarvis' (for the language switch and hreflang). */
+  path?: string;
+  image?: string;
+}
+
+const { lang, title, description = t(lang, 'metaDescription'), path = '', image = '/previews/kraken/jarvis-temp-morado.webp' } = Astro.props;
+const site = t(lang, 'siteName');
+const fullTitle = title ? `${title} · ${site}` : site;
+const other = otherLang(lang);
+const abs = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={abs(href(lang, path))} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+    <link rel="preload" href="/fonts/Orbitron-700.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={abs(image)} />
+    <meta name="theme-color" content="#07060c" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href={href(lang)} aria-label={site}>
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#9400ff" stroke-width="3" /><circle cx="16" cy="16" r="4.5" fill="#39ff14" /></svg>
+          <span>PC Screen <b>Themes</b></span>
+        </a>
+        <nav aria-label="Main">
+          <a href={href(lang) + '#kraken'}>Kraken Elite 360</a>
+          <a href={href(lang) + '#xyz'}>XYZ ViewPro MSD901</a>
+          <a class="lang" href={href(other, path)} hreflang={other} lang={other}>{LANG_NAMES[other]}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>{t(lang, 'disclaimer')}</p>
+        <p class="muted">{t(lang, 'fontsCredit')}</p>
+      </div>
+    </footer>
+
+    <script>
+      // Card previews: play on hover with a mouse, or while on screen with touch. Reduced motion: posters only.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hover = matchMedia('(hover: hover)').matches;
+      const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-card]')];
+      const play = (v: HTMLVideoElement) => v.play().catch(() => {});
+      if (reduce) {
+        for (const v of document.querySelectorAll<HTMLVideoElement>('video[autoplay]:not([data-main])')) v.pause();
+      } else {
+        if (hover) {
+          for (const v of videos) {
+            const card = v.closest<HTMLElement>('[data-card-root]') ?? v;
+            card.addEventListener('pointerenter', () => play(v));
+            card.addEventListener('pointerleave', () => v.pause());
+            card.addEventListener('focusin', () => play(v));
+            card.addEventListener('focusout', () => v.pause());
+          }
+        } else {
+          const io = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+              const v = e.target as HTMLVideoElement;
+              if (e.isIntersecting) play(v); else v.pause();
+            }
+          }, { threshold: 0.6 });
+          videos.forEach((v) => io.observe(v));
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 6, 12, 0.78); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .logo { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none;
+    font: 700 0.95rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+  .logo b { color: var(--green); font-weight: 700; }
+  nav { display: flex; align-items: center; gap: 1.4rem; font: 0.85rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--green); }
+  .lang { color: var(--text) !important; padding: 0.45rem 0.7rem; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .lang:hover { box-shadow: inset 0 0 0 1px var(--green); }
+  .foot { margin-top: 6rem; border-top: 1px solid var(--line); padding: 2rem 0 3rem; font-size: 0.85rem; }
+  .foot p { margin: 0 0 0.5rem; max-width: 70ch; }
+  @media (max-width: 760px) {
+    nav a:not(.lang) { display: none; }
+  }
+</style>

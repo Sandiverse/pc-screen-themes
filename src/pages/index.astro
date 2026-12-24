@@ -1,0 +1,25 @@
+---
+// Root: send visitors to /es/ or /en/ by browser language (meta refresh to /en/ without JavaScript).
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PC Screen Themes</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages || [navigator.language || 'en'];
+        var es = langs.some(function (l) { return /^es\b/i.test(l); });
+        location.replace(es ? '/es/' : '/en/');
+      })();
+    </script>
+    <meta http-equiv="refresh" content="2;url=/en/" />
+  </head>
+  <body style="background:#07060c;color:#ece8ff;font:16px system-ui,sans-serif;padding:2rem">
+    <p><a href="/en/" style="color:#c08bff">English</a> · <a href="/es/" style="color:#c08bff">Español</a></p>
+  </body>
+</html>
