@@ -66,6 +66,7 @@ XYZ_THEMES = {
     'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),
     'Copperline': dict(gen='copperline', design='copperline', colour='copperline'),
     'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),
+    'LowtideV': dict(gen='lowtide-v', design='lowtide', colour='lowtide', vertical=True),
     'Walnut': dict(gen='walnut', design='walnut', colour='walnut'),
 }
 XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 308x1280)

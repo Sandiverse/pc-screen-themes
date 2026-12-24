@@ -1297,7 +1297,8 @@
    "device": "xyz",
    "design": "lowtide",
    "axes": {
-    "colour": "lowtide"
+    "colour": "lowtide",
+    "orientation": "horizontal"
    },
    "file": "Lowtide.vmax",
    "video": "/previews/xyz/Lowtide.mp4",
@@ -1306,6 +1307,21 @@
    "bytes": 9348864,
    "sha256": "1738a8a81570f879d0fcb90daa822fae69a233a3c9ffb8988f57c7a5a8107b46",
    "release": "v1.7.1"
+  },
+  {
+   "device": "xyz",
+   "design": "lowtide",
+   "axes": {
+    "colour": "lowtide",
+    "orientation": "vertical"
+   },
+   "file": "LowtideV.vmax",
+   "video": "/previews/xyz/LowtideV.mp4",
+   "poster": "/previews/xyz/LowtideV.webp",
+   "seconds": 10.0,
+   "bytes": 9716248,
+   "sha256": "452b622daddd39dea1fb78e0b213fbcdb07f56658b8de91f042167cbad08de70",
+   "release": "v1.8.0"
   },
   {
    "device": "xyz",
