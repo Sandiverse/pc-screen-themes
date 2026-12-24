@@ -4,23 +4,25 @@
   python -I scripts/build_assets.py --retag [--release vX.Y.Z]     manifest release tags only, no previews
   python -I scripts/build_assets.py --stage-only --release vX.Y.Z  copy that release's files into release/
 
+The manifest is device-agnostic: `files` lists every download with its device, design and variant `axes`
+(e.g. {"colour": "morado-verde", "layout": "single"}), and `cam` carries NZXT CAM's overlay geometry, read
+from kraken-elite-360/cam-layouts.js so the site's sample numbers match the renderer. Names, descriptions and
+how designs are grouped live in src/data/ (catalog.ts, devices.ts, axes.ts). A new screen = one adapter here
+(a function returning its files) + one entry in devices.ts.
+
 Releases: every download is a GitHub release asset, and the manifest records each file's SHA-256 and the
 release that holds its newest copy. A file whose hash matches the previous manifest keeps its release; a new
 or changed file is assigned to --release (required when anything changed). --stage / --stage-only copy only
-the files assigned to --release into release/ (gitignored): that folder is exactly what the new release
-needs, so publishing one changed theme uploads one file, not the whole collection.
+the files assigned to --release into release/ (gitignored), so publishing one changed theme uploads one file.
 
-Kraken Elite 360: each kraken-elite-360/out/<design>/<design>-<theme>.gif gets a 480x480 mp4 preview
-(from its preview-*.mp4) and a webp poster.
-
-XYZ VIEW PRO MSD901: each theme's back.mp4 has no live data (the app draws it), so the preview composites
-the theme's own sample values on top. The values layer comes from the generator itself: its main() runs in
-preview mode with overlay_values() wrapped to also draw on a transparent canvas. Nothing under themes/ or
-dist/ is written; AuroraHUD's frozen script only gets its dead vendor font path redirected in memory.
+Previews are rebuilt only when missing or older than their sources.
+  Kraken Elite 360: out/<design>/<design>-<colour>[-<layout>].gif -> 480x480 mp4 + webp poster.
+  XYZ VIEW PRO MSD901: the theme's back.mp4 with its own sample values composited on top (the values layer
+  comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
+  canvas; nothing under themes/ or dist/ is written).
 """
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -33,24 +35,25 @@ from PIL import Image
 
 GALLERY = Path(__file__).resolve().parent.parent
 REPO = GALLERY.parent
-KRAKEN_OUT = REPO / 'kraken-elite-360' / 'out'
+KRAKEN = REPO / 'kraken-elite-360'
+KRAKEN_OUT = KRAKEN / 'out'
 XYZ = REPO / 'xyz-viewpro-msd901'
 PUBLIC = GALLERY / 'public' / 'previews'
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
 RELEASE = GALLERY / 'release'
 FFMPEG = 'ffmpeg'
 
-THEME_ORDER = ['verde', 'morado', 'cyan', 'morado-verde', 'morado-cyan', 'cyan-verde']
-# theme name -> (generator folder, variant argument)
+COLOURS = ['verde', 'morado', 'cyan', 'morado-verde', 'morado-cyan', 'cyan-verde']
+# XYZ theme (= .vmax name) -> generator folder, generator variant, gallery design, colour axis value
 XYZ_THEMES = {
-    'Jarvis': ('jarvis', 'morado'),
-    'JarvisNeon': ('jarvis', 'morado-verde'),
-    'AuroraHUD': ('aurora-hud', None),
-    'AuroraNeon': ('aurora-neon', None),
-    'Broadsheet': ('broadsheet', None),
-    'Copperline': ('copperline', None),
-    'Lowtide': ('lowtide', None),
-    'Walnut': ('walnut', None),
+    'Jarvis': dict(gen='jarvis', variant='morado', design='jarvis', colour='morado'),
+    'JarvisNeon': dict(gen='jarvis', variant='morado-verde', design='jarvis', colour='morado-verde'),
+    'AuroraHUD': dict(gen='aurora-hud', design='aurora', colour='original'),
+    'AuroraNeon': dict(gen='aurora-neon', design='aurora', colour='neon'),
+    'Broadsheet': dict(gen='broadsheet', design='broadsheet', colour='broadsheet'),
+    'Copperline': dict(gen='copperline', design='copperline', colour='copperline'),
+    'Lowtide': dict(gen='lowtide', design='lowtide', colour='lowtide'),
+    'Walnut': dict(gen='walnut', design='walnut', colour='walnut'),
 }
 XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462
 KRAKEN_PX = 480
@@ -72,33 +75,57 @@ def webp(img, path, size):
     img.resize(size, Image.LANCZOS).save(path, 'WEBP', quality=82, method=6)
 
 
+def fresh(outputs, sources):
+    """True if every output exists and is newer than every source (so the preview can be kept)."""
+    try:
+        oldest = min(Path(o).stat().st_mtime for o in outputs)
+    except FileNotFoundError:
+        return False
+    return all(Path(s).stat().st_mtime <= oldest for s in sources)
+
+
+def cam_layouts():
+    """NZXT CAM overlay geometry, straight from the renderer's cam-layouts.js."""
+    out = subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./cam-layouts.js').LAYOUTS))"],
+                         cwd=KRAKEN, capture_output=True, encoding='utf-8', check=True).stdout   # not the console code page
+    return json.loads(out)
+
+
 # ---------------------------------------------------------------- Kraken Elite 360
 
-def kraken():
+def kraken(layouts):
+    """out/<design>/<design>-<colour>[-<layout>].gif. Designs built for CAM's numbers (any file with a layout
+    suffix, or a -temp name) get a layout axis; their plain files are 'dual'."""
     dest = PUBLIC / 'kraken'
     dest.mkdir(parents=True, exist_ok=True)
-    designs = {}
+    files = []
     for folder in sorted(p for p in KRAKEN_OUT.iterdir() if p.is_dir()):
         design = folder.name
-        items = []
+        found = []
         for gif in folder.glob(f'{design}-*.gif'):
-            theme = gif.stem[len(design) + 1:]
-            if theme not in THEME_ORDER:
-                continue   # e.g. jarvis-temp-*.gif inside out/jarvis/ would not match this design
-            src = folder / f'preview-{design}-{theme}.mp4'
-            key = f'{design}-{theme}'
-            ffmpeg('-i', str(src), '-vf', f'scale={KRAKEN_PX}:{KRAKEN_PX}:flags=lanczos,format=yuv420p',
-                   '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-an', '-movflags', '+faststart',
-                   str(dest / f'{key}.mp4'))
-            webp(frame_at(src, 4.0), dest / f'{key}.webp', (KRAKEN_PX, KRAKEN_PX))   # typing/rain designs fill in late
-            items.append(dict(theme=theme, file=gif.name, bytes=gif.stat().st_size,
-                              video=f'/previews/kraken/{key}.mp4', poster=f'/previews/kraken/{key}.webp',
-                              source=str(gif)))
-        if items:
-            items.sort(key=lambda it: THEME_ORDER.index(it['theme']))
-            designs[design] = items
-            print(f'kraken {design}: {", ".join(i["theme"] for i in items)}', flush=True)
-    return designs
+            rest = gif.stem[len(design) + 1:]
+            colour, _, layout = rest.rpartition('-') if rest.rsplit('-', 1)[-1] in layouts else (rest, '', '')
+            if colour not in COLOURS:
+                continue   # e.g. jarvis-temp-*.gif inside out/jarvis/ belongs to another design
+            found.append((gif, colour, layout))
+        if not found:
+            continue
+        cam = design.endswith('-temp') or any(layout for _, _, layout in found)
+        for gif, colour, layout in found:
+            key = gif.stem
+            src = folder / f'preview-{key}.mp4'
+            mp4, poster = dest / f'{key}.mp4', dest / f'{key}.webp'
+            if not fresh([mp4, poster], [src]):
+                ffmpeg('-i', str(src), '-vf', f'scale={KRAKEN_PX}:{KRAKEN_PX}:flags=lanczos,format=yuv420p',
+                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-an', '-movflags', '+faststart', str(mp4))
+                webp(frame_at(src, 4.0), poster, (KRAKEN_PX, KRAKEN_PX))   # typing/rain designs fill in late
+            axes = {'colour': colour}
+            if cam:
+                axes['layout'] = layout or 'dual'
+            files.append(dict(device='kraken', design=design, axes=axes, file=gif.name,
+                              video=f'/previews/kraken/{key}.mp4', poster=f'/previews/kraken/{key}.webp'))
+        print(f'kraken {design}: {len(found)} files' + (' (CAM layouts)' if cam else ''), flush=True)
+    return files
 
 
 # ---------------------------------------------------------------- XYZ VIEW PRO MSD901
@@ -162,32 +189,39 @@ def values_layer(slug, variant):
     return Image.fromarray(diff, 'RGBA'), f'changed pixels (layer error was {best[0]:.3f})'
 
 
+
+
 def xyz():
     dest = PUBLIC / 'xyz'
     dest.mkdir(parents=True, exist_ok=True)
-    themes = {}
-    for name, (slug, variant) in XYZ_THEMES.items():
+    files = []
+    for name, t in XYZ_THEMES.items():
         theme_dir = XYZ / 'dist' / name
-        vmax = XYZ / 'dist' / f'{name}.vmax'
-        layer, how = values_layer(slug, variant)
-        with tempfile.TemporaryDirectory() as tmp:
-            ov = Path(tmp) / 'values.png'
-            layer.save(ov)
-            # composite in RGB with the video's own matrix, then back to tagged bt709 yuv420p
-            ffmpeg('-i', str(theme_dir / 'back.mp4'), '-i', str(ov), '-filter_complex',
-                   '[0:v]scale=in_color_matrix=bt709,format=rgb24[bg];[bg][1:v]overlay=0:0:format=rgb,'
-                   f'scale={XYZ_W}:{XYZ_H}:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
-                   '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-an', '-movflags', '+faststart',
-                   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                   str(dest / f'{name}.mp4'))
-        webp(Image.open(theme_dir / 'demo.png').convert('RGB'), dest / f'{name}.webp', (XYZ_W, XYZ_H))
-        secs = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of',
-                                     'csv=p=0', str(theme_dir / 'back.mp4')], capture_output=True,
-                                    text=True, check=True).stdout)
-        themes[name] = dict(file=vmax.name, bytes=vmax.stat().st_size, video=f'/previews/xyz/{name}.mp4',
-                            poster=f'/previews/xyz/{name}.webp', seconds=round(secs, 2), source=str(vmax))
-        print(f'xyz {name}: values from {how}', flush=True)
-    return themes
+        mp4, poster = dest / f'{name}.mp4', dest / f'{name}.webp'
+        sources = [theme_dir / 'back.mp4', theme_dir / 'demo.png', XYZ / 'themes' / t['gen'] / 'build.py']
+        if not fresh([mp4, poster], sources):
+            layer, how = values_layer(t['gen'], t.get('variant'))
+            with tempfile.TemporaryDirectory() as tmp:
+                ov = Path(tmp) / 'values.png'
+                layer.save(ov)
+                # composite in RGB with the video's own matrix, then back to tagged bt709 yuv420p
+                ffmpeg('-i', str(theme_dir / 'back.mp4'), '-i', str(ov), '-filter_complex',
+                       '[0:v]scale=in_color_matrix=bt709,format=rgb24[bg];[bg][1:v]overlay=0:0:format=rgb,'
+                       f'scale={XYZ_W}:{XYZ_H}:flags=lanczos:out_color_matrix=bt709,format=yuv420p',
+                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-an', '-movflags', '+faststart',
+                       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(mp4))
+            webp(Image.open(theme_dir / 'demo.png').convert('RGB'), poster, (XYZ_W, XYZ_H))
+            print(f'xyz {name}: preview rebuilt, values from {how}', flush=True)
+        secs = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                     str(theme_dir / 'back.mp4')], capture_output=True, text=True, check=True).stdout)
+        files.append(dict(device='xyz', design=t['design'], axes={'colour': t['colour']}, file=f'{name}.vmax',
+                          video=f'/previews/xyz/{name}.mp4', poster=f'/previews/xyz/{name}.webp', seconds=round(secs, 2)))
+    print(f'xyz: {len(files)} themes', flush=True)
+    return files
+
+
+ADAPTERS = {'kraken': lambda layouts: kraken(layouts), 'xyz': lambda layouts: xyz()}
+SOURCES = {'kraken': lambda e: KRAKEN_OUT / e['design'] / e['file'], 'xyz': lambda e: XYZ / 'dist' / e['file']}
 
 
 # ---------------------------------------------------------------- releases
@@ -200,23 +234,24 @@ def sha256(path):
     return h.hexdigest()
 
 
-def entries(data):
-    """(manifest entry, source file) for every download."""
-    for design, items in data['kraken'].items():
-        for it in items:
-            yield it, KRAKEN_OUT / design / it['file']
-    for t in data['xyz'].values():
-        yield t, XYZ / 'dist' / t['file']
+def previous_entries():
+    """file name -> entry from the current manifest (both this format and the first one, v1)."""
+    if not MANIFEST.exists():
+        return {}
+    prev = json.loads(MANIFEST.read_text(encoding='utf-8'))
+    if 'files' in prev:
+        entries = prev['files']
+    else:   # v1: {"kraken": {design: [..]}, "xyz": {name: {..}}}
+        entries = [it for items in prev.get('kraken', {}).values() for it in items] + list(prev.get('xyz', {}).values())
+    return {e['file']: e for e in entries if 'sha256' in e and 'release' in e}
 
 
-def assign_releases(data, release):
+def assign_releases(files, release):
     """Unchanged files keep their release; new or changed ones go to `release`. Returns the changed names."""
-    old = {}
-    if MANIFEST.exists():
-        prev = json.loads(MANIFEST.read_text(encoding='utf-8'))
-        old = {e['file']: e for e, _ in entries(prev) if 'sha256' in e and 'release' in e}
+    old = previous_entries()
     changed = []
-    for e, src in entries(data):
+    for e in files:
+        src = SOURCES[e['device']](e)
         digest = sha256(src)
         e['bytes'] = src.stat().st_size
         before = old.get(e['file'])
@@ -230,24 +265,23 @@ def assign_releases(data, release):
     return changed
 
 
-def stage(data, release):
+def stage(files, release):
     """release/ = exactly the files assigned to `release` (what that GitHub release must contain)."""
-    files = [src for e, src in entries(data) if e['release'] == release]
-    missing = [str(f) for f in files if not f.is_file()]
+    src = [SOURCES[e['device']](e) for e in files if e['release'] == release]
+    missing = [str(f) for f in src if not f.is_file()]
     if missing:
         raise SystemExit('missing downloads:\n  ' + '\n  '.join(missing))
     if RELEASE.exists():
         shutil.rmtree(RELEASE)
     RELEASE.mkdir()
-    for f in files:
+    for f in src:
         shutil.copy2(f, RELEASE / f.name)
-    size = sum(f.stat().st_size for f in files)
-    print(f'staged {len(files)} files for {release} in release/ ({size / 1048576:.1f} MB)')
+    print(f'staged {len(src)} files for {release} in release/ ({sum(f.stat().st_size for f in src) / 1048576:.1f} MB)')
 
 
 def write_manifest(data):
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+    MANIFEST.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def main():
@@ -256,24 +290,26 @@ def main():
     if '--stage-only' in argv:
         if not release:
             raise SystemExit('--stage-only needs --release vX.Y.Z')
-        stage(json.loads(MANIFEST.read_text(encoding='utf-8')), release)
+        stage(json.loads(MANIFEST.read_text(encoding='utf-8'))['files'], release)
         return
+    layouts = cam_layouts()
     if '--retag' in argv:
         data = json.loads(MANIFEST.read_text(encoding='utf-8'))
+        if 'files' not in data:
+            raise SystemExit('--retag needs a manifest in the current format: run a full build first')
     else:
-        data = {'kraken': kraken(), 'xyz': xyz()}
-        for e, _ in entries(data):
-            e.pop('source', None)
+        files = [f for name, adapt in ADAPTERS.items() for f in adapt(layouts)]
+        data = {'cam': layouts, 'files': files}
         total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
         print(f'previews: {total / 1048576:.1f} MB')
-    changed = assign_releases(data, release)
+    changed = assign_releases(data['files'], release)
     write_manifest(data)
-    print(f'manifest: {MANIFEST.relative_to(GALLERY)}; '
-          + (f'{len(changed)} new or changed files -> {release}' if changed else 'no downloads changed'))
+    print(f'manifest: {len(data["files"])} files; '
+          + (f'{len(changed)} new or changed -> {release}' if changed else 'no downloads changed'))
     if '--stage' in argv:
         if not release:
             raise SystemExit('--stage needs --release vX.Y.Z')
-        stage(data, release)
+        stage(data['files'], release)
 
 
 if __name__ == '__main__':

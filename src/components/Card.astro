@@ -1,0 +1,80 @@
+---
+// A design's card on the home page, framed by its screen's shape (round Kraken, strip XYZ, …).
+import Swatches from './Swatches.astro';
+import CamMock from './CamMock.astro';
+import LayoutIcon from './LayoutIcon.astro';
+import { href, t, type Lang } from '../i18n';
+import { valuesOf, type Design } from '../data/catalog';
+import { camColor } from '../data/axes';
+import type { Device } from '../data/devices';
+
+interface Props {
+  lang: Lang;
+  design: Design;
+  device: Device;
+}
+const { lang, design, device } = Astro.props;
+const first = design.variants[0];
+const colours = valuesOf(design, 'colour');
+const layouts = design.cam ? valuesOf(design, 'layout') : [];
+const n = colours.length;
+const preview = t(lang, 'playPreview', { name: design.name[lang] });
+---
+<a class={`card card-${device.shape}`} href={href(lang, `${device.id}/${design.id}`)} data-card-root>
+  <div class={device.shape}>
+    <video data-card muted loop playsinline preload="none" poster={first.poster} aria-label={preview}>
+      <source src={first.video} type="video/mp4" />
+    </video>
+    {design.cam && <CamMock layout={first.axes.layout} color={camColor(colours[0]?.info.swatches)} />}
+  </div>
+
+  {device.shape === 'round' ? (
+    <>
+      <h3>{design.name[lang]}</h3>
+      <p class="muted">{design.blurb[lang]}</p>
+      <div class="meta">
+        <span class="dots">{colours.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
+        {layouts.length > 1 ? (
+          <span class="lays" title={layouts.map((l) => l.info.label[lang]).join(' · ')}>
+            {layouts.map((l) => <LayoutIcon icon={l.info.icon ?? ''} size={14} />)}
+          </span>
+        ) : (
+          <span class="mono">{n === 1 ? t(lang, 'colour') : t(lang, 'colours', { n })}</span>
+        )}
+      </div>
+    </>
+  ) : (
+    <div class="body">
+      <div class="head">
+        <h3>{design.name[lang]}</h3>
+        <span class="dots">{colours.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
+      </div>
+      <p class="muted">{design.blurb[lang]}</p>
+      <span class="mono more">{n > 1 ? `${t(lang, 'colours', { n })} · ` : ''}{t(lang, 'open')} →</span>
+    </div>
+  )}
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem; border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--text); text-decoration: none; transition: box-shadow 0.2s, transform 0.2s; }
+  .card:hover { color: var(--text); transform: translateY(-3px);
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 12px 40px rgba(148, 0, 255, 0.18); }
+  .card-round { padding-bottom: 1rem; }
+  .card-round .round { width: 86%; margin: 0.2rem auto 0.4rem; }
+  .card-strip { gap: 1rem; }
+  .card-strip .strip { margin: 0.3rem; }
+  h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card-strip h3 { font-size: 1.05rem; }
+  p { margin: 0; font-size: 0.88rem; line-height: 1.45; }
+  .card-round p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { margin-top: auto; padding-top: 0.4rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+    font-size: 0.78rem; color: var(--dim); }
+  .meta .mono { white-space: nowrap; }
+  .dots { display: inline-flex; gap: 0.3rem 0.4rem; flex-wrap: wrap; }
+  .lays { display: inline-flex; gap: 0.3rem; color: var(--green); }
+  .body { display: flex; flex-direction: column; gap: 0.45rem; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .more { font-size: 0.8rem; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase; }
+</style>

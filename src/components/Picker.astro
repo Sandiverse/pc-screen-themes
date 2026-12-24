@@ -1,58 +1,65 @@
 ---
-// Big preview + colour/version picker + download button for one design (detail pages).
+// Big preview + one selector per variant axis (colour, CAM layout, …) + download button, for one design.
+// Choosing a value finds the variant with that value that keeps the most of the other choices; values that
+// don't exist with the current choices are dimmed (still clickable). The URL hash is the variant's key.
 import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
+import LayoutIcon from './LayoutIcon.astro';
 import { downloadUrl, formatSize } from '../config';
 import { t, type Lang } from '../i18n';
-import { camColor, type Variant } from '../data/catalog';
+import { valuesOf, type Design } from '../data/catalog';
+import { AXES, axisValue, camColor } from '../data/axes';
+import type { Device } from '../data/devices';
 
 interface Props {
   lang: Lang;
-  name: string;
-  shape: 'round' | 'strip';
-  variants: Variant[];
-  pickLabel: string;
-  downloadLabel: string;
-  /** Kraken "-temp" designs: overlay sample CAM temperatures, with a switch. */
-  cam?: boolean;
+  design: Design;
+  device: Device;
 }
-const { lang, name, shape, variants, pickLabel, downloadLabel, cam = false } = Astro.props;
-const first = variants[0];
+const { lang, design, device } = Astro.props;
+const first = design.variants[0];
+const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
+const client = design.variants.map((v) => ({
+  key: v.key, axes: v.axes, video: v.video, poster: v.poster, file: v.file, size: formatSize(v.bytes),
+  url: downloadUrl(v.file, v.release) ?? '', cam: colourOf(v),
+}));
 const url = downloadUrl(first.file, first.release);
+const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 ---
-<div class={`picker ${shape}-picker`} data-picker>
-  <div class={shape}>
+<div class={`picker ${device.shape}-picker`} data-picker data-variants={JSON.stringify(client)}>
+  <div class={device.shape}>
     <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
-           aria-label={t(lang, 'playPreview', { name })}>
+           aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>
       <source src={first.video} type="video/mp4" />
     </video>
-    {cam && <CamMock color={camColor(first.swatches)} />}
+    {design.cam && <CamMock layout={first.axes.layout} layouts={layouts} color={colourOf(first)} />}
   </div>
 
   <div class="controls">
-    {cam && (
+    {design.cam && (
       <label class="switch">
         <input type="checkbox" checked data-cam-toggle />
         <span>{t(lang, 'camToggle')}</span>
       </label>
     )}
-    {variants.length > 1 && (
-      <div class="choices" role="group" aria-label={pickLabel}>
-        <span class="label mono">{pickLabel}</span>
-        {variants.map((v, i) => (
-          <button type="button" class="choice" aria-pressed={i === 0 ? 'true' : 'false'} data-key={v.key}
-                  data-video={v.video} data-poster={v.poster} data-file={v.file} data-size={formatSize(v.bytes)}
-                  data-url={downloadUrl(v.file, v.release) ?? ''} data-cam={camColor(v.swatches)}>
-            <Swatches colors={v.swatches} size={13} />
-            <span>{v.label[lang]}</span>
+    {design.axes.map((axis) => (
+      <div class="choices" role="group" aria-label={AXES[axis]?.label[lang] ?? axis}>
+        <span class="label mono">{AXES[axis]?.label[lang] ?? axis}</span>
+        {valuesOf(design, axis).map(({ value, info }) => (
+          <button type="button" class="choice" data-axis={axis} data-value={value}
+                  aria-pressed={first.axes[axis] === value ? 'true' : 'false'}>
+            {info.swatches && <Swatches colors={info.swatches} size={13} />}
+            {info.icon && <LayoutIcon icon={info.icon} size={16} />}
+            <span>{info.label[lang]}</span>
           </button>
         ))}
+        {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
       </div>
-    )}
+    ))}
 
     {url ? (
       <a class="btn" data-download href={url} download={first.file}>
-        {downloadLabel} <small data-out="size">{formatSize(first.bytes)}</small>
+        {t(lang, device.download)} <small data-out="size">{formatSize(first.bytes)}</small>
       </a>
     ) : (
       <span class="btn" aria-disabled="true">{t(lang, 'comingSoon')}</span>
@@ -62,11 +69,12 @@ const url = downloadUrl(first.file, first.release);
 </div>
 
 <script>
+  type V = { key: string; axes: Record<string, string>; video: string; poster: string; file: string; size: string; url: string; cam: string };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
+    const variants: V[] = JSON.parse(root.dataset.variants!);
     const video = root.querySelector<HTMLVideoElement>('video[data-main]')!;
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-key]')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-axis]')];
     const link = root.querySelector<HTMLAnchorElement>('a[data-download]');
-    // Targets use their own hooks: the buttons carry data-file / data-size / data-cam themselves.
     const size = root.querySelector<HTMLElement>('[data-out="size"]');
     const file = root.querySelector<HTMLElement>('[data-out="file"]');
     const cam = root.querySelector<HTMLElement>('[data-cam-layer]');
@@ -74,23 +82,44 @@ const url = downloadUrl(first.file, first.release);
     camToggle?.addEventListener('change', () => cam?.classList.toggle('off', !camToggle.checked));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { video.pause(); video.controls = true; }
+    let cur = variants[0];
 
-    const select = (b: HTMLButtonElement, updateHash: boolean) => {
-      const d = b.dataset;
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      video.poster = d.poster!;
-      video.querySelector('source')!.src = d.video!;
-      video.load();
-      if (!reduce) video.play().catch(() => {});
-      if (link && d.url) { link.href = d.url; link.download = d.file!; }
-      if (size) size.textContent = d.size!;
-      if (file) file.textContent = d.file!;
-      if (cam && d.cam) cam.style.setProperty('--cam', d.cam);
-      if (updateHash) history.replaceState(null, '', `#${d.key}`);
+    const matches = (v: V, want: Record<string, string>) => Object.keys(want).filter((a) => v.axes[a] === want[a]).length;
+    const show = (v: V, updateHash: boolean) => {
+      const changed = v !== cur;
+      cur = v;
+      for (const b of buttons) {
+        const a = b.dataset.axis!, x = b.dataset.value!;
+        b.setAttribute('aria-pressed', String(v.axes[a] === x));
+        // available = some variant has this value and agrees with every other current choice
+        const ok = variants.some((w) => w.axes[a] === x && Object.keys(v.axes).every((o) => o === a || w.axes[o] === v.axes[o]));
+        b.classList.toggle('unavailable', !ok);
+      }
+      if (changed) {
+        video.poster = v.poster;
+        video.querySelector('source')!.src = v.video;
+        video.load();
+        if (!reduce) video.play().catch(() => {});
+      }
+      if (link && v.url) { link.href = v.url; link.download = v.file; }
+      if (size) size.textContent = v.size;
+      if (file) file.textContent = v.file;
+      if (cam) {
+        cam.style.setProperty('--cam', v.cam);
+        for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
+      }
+      if (updateHash) history.replaceState(null, '', `#${v.key}`);
     };
-    buttons.forEach((b) => b.addEventListener('click', () => select(b, true)));
-    const fromHash = buttons.find((b) => `#${b.dataset.key}` === location.hash);
-    if (fromHash && fromHash !== buttons[0]) select(fromHash, false);
+    for (const b of buttons) b.addEventListener('click', () => {
+      const want = { ...cur.axes, [b.dataset.axis!]: b.dataset.value! };
+      const pool = variants.filter((v) => v.axes[b.dataset.axis!] === b.dataset.value);
+      const best = pool.reduce((a, v) => (matches(v, want) > matches(a, want) ? v : a), pool[0]);
+      if (best) show(best, true);
+    });
+    // #<key>, or an older link that only named the colour (#morado-verde)
+    const h = decodeURIComponent(location.hash.slice(1));
+    const fromHash = h && (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h));
+    show(fromHash || cur, false);
   }
 </script>
 
@@ -102,11 +131,13 @@ const url = downloadUrl(first.file, first.release);
   .controls { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .label { width: 100%; color: var(--dim); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; }
+  .hint { width: 100%; margin: 0; font-size: 0.82rem; color: var(--dim); }
   .choice { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.85rem; border-radius: 10px;
     border: 0; cursor: pointer; background: var(--panel-2); color: var(--muted); font: 0.88rem/1 var(--body);
-    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s; }
+    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s, opacity 0.15s; }
   .choice:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
   .choice[aria-pressed='true'] { color: var(--text); box-shadow: inset 0 0 0 1px var(--green), 0 0 18px rgba(57, 255, 20, 0.18); }
+  .choice.unavailable { opacity: 0.45; }
   .file { margin: -0.4rem 0 0; font-size: 0.8rem; color: var(--dim); }
   .switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; color: var(--muted); }
   .switch input { appearance: none; width: 38px; height: 22px; border-radius: 11px; margin: 0; cursor: pointer; position: relative;

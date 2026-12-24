@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import KrakenCard from '../../components/KrakenCard.astro';
-import XyzCard from '../../components/XyzCard.astro';
+import Card from '../../components/Card.astro';
 import CamMock from '../../components/CamMock.astro';
-import { KRAKEN, XYZ, COUNTS, camColor } from '../../data/catalog';
+import { counts, designsOf } from '../../data/catalog';
+import { camColor, axisValue } from '../../data/axes';
+import { DEVICES } from '../../data/devices';
 import { LANGS, t, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
@@ -11,10 +12,12 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const full = KRAKEN.filter((d) => d.layout === 'full');
-const temp = KRAKEN.filter((d) => d.layout === 'temp');
-const heroRound = KRAKEN.find((d) => d.id === 'jarvis-temp')?.variants[0] ?? KRAKEN[0].variants[0];
-const heroStrip = XYZ.find((d) => d.id === 'jarvis')?.variants.at(-1) ?? XYZ[0].variants[0];
+const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.variants[0];
+const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants.at(-1);
+const stat = (id: (typeof DEVICES)[number]['id']) => {
+  const c = counts(id);
+  return t(lang, id === 'kraken' ? 'statKraken' : 'statXyz', { designs: c.designs, files: c.files });
+};
 ---
 <Layout lang={lang}>
   <section class="hero wrap">
@@ -23,49 +26,44 @@ const heroStrip = XYZ.find((d) => d.id === 'jarvis')?.variants.at(-1) ?? XYZ[0].
       <h1>{t(lang, 'heroTitle')}</h1>
       <p class="lead muted">{t(lang, 'heroText')}</p>
       <div class="ctas">
-        <a class="btn" href="#kraken">Kraken Elite 360 <small>{t(lang, 'statKraken', { designs: COUNTS.krakenDesigns, files: COUNTS.krakenFiles })}</small></a>
-        <a class="btn ghost" href="#xyz">XYZ ViewPro <small>{t(lang, 'statXyz', { designs: COUNTS.xyzDesigns, files: COUNTS.xyzFiles })}</small></a>
+        {DEVICES.map((d, i) => <a class={`btn ${i ? 'ghost' : ''}`} href={`#${d.id}`}>{d.short} <small>{stat(d.id)}</small></a>)}
       </div>
     </div>
     <div class="visual" aria-hidden="true">
-      <div class="round hero-round">
-        <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>
-        <CamMock color={camColor(heroRound.swatches)} />
-      </div>
-      <div class="strip hero-strip">
-        <video autoplay muted loop playsinline poster={heroStrip.poster}><source src={heroStrip.video} type="video/mp4" /></video>
-      </div>
+      {heroRound && (
+        <div class="round hero-round">
+          <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>
+          <CamMock layout={heroRound.axes.layout ?? 'dual'} color={camColor(axisValue('colour', heroRound.axes.colour).swatches)} />
+        </div>
+      )}
+      {heroStrip && (
+        <div class="strip hero-strip">
+          <video autoplay muted loop playsinline poster={heroStrip.poster}><source src={heroStrip.video} type="video/mp4" /></video>
+        </div>
+      )}
     </div>
   </section>
 
-  <section id="kraken" class="device wrap">
-    <header class="device-head">
-      <p class="kicker">NZXT · 640×640</p>
-      <h2>Kraken Elite 360</h2>
-      <p class="muted">{t(lang, 'krakenText')}</p>
-    </header>
-
-    <div class="group">
-      <h3><span class="tag">{t(lang, 'layoutFull')}</span> {t(lang, 'krakenFull')}</h3>
-      <p class="muted">{t(lang, 'krakenFullText')}</p>
-      <div class="grid kraken-grid">{full.map((d) => <KrakenCard lang={lang} design={d} />)}</div>
-    </div>
-
-    <div class="group">
-      <h3><span class="tag temp">{t(lang, 'layoutTemp')}</span> {t(lang, 'krakenTemp')}</h3>
-      <p class="muted">{t(lang, 'krakenTempText')}</p>
-      <div class="grid kraken-grid">{temp.map((d) => <KrakenCard lang={lang} design={d} />)}</div>
-    </div>
-  </section>
-
-  <section id="xyz" class="device wrap">
-    <header class="device-head">
-      <p class="kicker">XYZ · 1920×462</p>
-      <h2>XYZ VIEW PRO MSD901</h2>
-      <p class="muted">{t(lang, 'xyzText')}</p>
-    </header>
-    <div class="grid xyz-grid">{XYZ.map((d) => <XyzCard lang={lang} design={d} />)}</div>
-  </section>
+  {DEVICES.map((device) => (
+    <section id={device.id} class="device wrap">
+      <header class="device-head">
+        <p class="kicker">{device.kicker}</p>
+        <h2>{device.name}</h2>
+        <p class="muted">{t(lang, device.intro)}</p>
+      </header>
+      {device.groups ? (
+        device.groups.map((g) => (
+          <div class="group">
+            <h3><span class={`tag ${g.tagClass ?? ''}`}>{t(lang, g.tag)}</span> {t(lang, g.title)}</h3>
+            <p class="muted">{t(lang, g.text)}</p>
+            <div class={`grid grid-${device.shape}`}>{designsOf(device.id, g.id).map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+          </div>
+        ))
+      ) : (
+        <div class={`grid grid-${device.shape}`}>{designsOf(device.id).map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+      )}
+    </section>
+  ))}
 </Layout>
 
 <style>
@@ -86,8 +84,8 @@ const heroStrip = XYZ.find((d) => d.id === 'jarvis')?.variants.at(-1) ?? XYZ[0].
   .group h3 { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
   .group > p { margin: 0.5rem 0 1.4rem; max-width: 70ch; }
   .grid { display: grid; gap: 1.2rem; }
-  .kraken-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .xyz-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+  .grid-round { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding-top: 3rem; }

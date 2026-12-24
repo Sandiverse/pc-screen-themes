@@ -101,8 +101,8 @@ export const ui = {
   },
   xyzSoftwareLink: { en: 'the XYZ VIEW PRO MSD901 product page', es: 'la página del producto XYZ VIEW PRO MSD901' },
   krakenTempStep: {
-    en: 'Turn on CAM’s CPU and GPU temperature display on top: this design leaves the middle dark for it.',
-    es: 'Activa encima la visualización de temperaturas de CPU y GPU de CAM: este diseño deja el centro oscuro para eso.',
+    en: 'In CAM, set the LCD to the same mode you downloaded (Dual, Single or Triple Infographic + GIF): the design leaves room for its numbers.',
+    es: 'En CAM, pon la pantalla en el mismo modo que descargaste (Dual, Single o Triple Infographic + GIF): el diseño deja espacio para sus números.',
   },
   xyzStep1: {
     en: 'Download the .vmax and keep its file name: the app uses it as the theme name.',

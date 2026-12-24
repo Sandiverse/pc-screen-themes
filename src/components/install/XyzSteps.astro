@@ -1,0 +1,50 @@
+---
+import LinkedText from '../LinkedText.astro';
+import { XYZ_SOFTWARE_URL } from '../../config';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  names: string[]; // theme names (= .vmax names), for the font folder path
+}
+const { lang, names } = Astro.props;
+const programme = String.raw`%LOCALAPPDATA%\XYZ Nexus Software\Programme`;
+---
+<ol class="steps">
+  <li><LinkedText text={t(lang, 'xyzStep0')} href={XYZ_SOFTWARE_URL} label={t(lang, 'xyzSoftwareLink')} /></li>
+  <li>{t(lang, 'xyzStep1')}</li>
+  <li>{t(lang, 'xyzStep2')}</li>
+  <li>
+    {t(lang, 'xyzStep3')}
+    <div class="path">
+      <code>{programme}\<b>{names.join(' | ')}</b>\font\</code>
+      <button type="button" class="copy mono" data-copy={programme} data-done={t(lang, 'copied')}>{t(lang, 'copy')}</button>
+    </div>
+  </li>
+  <li>{t(lang, 'xyzStep4')}</li>
+</ol>
+<p class="muted small">{t(lang, 'xyzUpdate')}</p>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        b.textContent = b.dataset.done!;
+        setTimeout(() => { b.textContent = label; }, 1600);
+      } catch { /* clipboard blocked: the path stays visible to copy by hand */ }
+    });
+  }
+</script>
+
+<style>
+  .small { font-size: 0.88rem; margin-top: 1.2rem !important; }
+  .path { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; padding: 0.6rem 0.7rem; border-radius: 10px;
+    background: #0a0812; box-shadow: inset 0 0 0 1px var(--line); overflow-x: auto; }
+  .path code { white-space: nowrap; color: var(--muted); font-size: 0.85rem; }
+  .path b { color: var(--green); font-weight: 400; }
+  .copy { margin-left: auto; flex: none; padding: 0.35rem 0.6rem; border-radius: 7px; border: 0; cursor: pointer;
+    background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 0.78rem; }
+  .copy:hover { box-shadow: inset 0 0 0 1px var(--green); }
+</style>

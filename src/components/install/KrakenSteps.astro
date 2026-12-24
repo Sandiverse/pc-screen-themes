@@ -1,0 +1,14 @@
+---
+import LinkedText from '../LinkedText.astro';
+import { NZXT_CAM_URL } from '../../config';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  cam: boolean; // the design is built for CAM's temperatures
+}
+const { lang, cam } = Astro.props;
+const steps = t(lang, 'krakenSteps').split('|');
+if (cam) steps.push(t(lang, 'krakenTempStep'));
+---
+<ol class="steps">{steps.map((s) => <li><LinkedText text={s} href={NZXT_CAM_URL} label={t(lang, 'camLink')} /></li>)}</ol>

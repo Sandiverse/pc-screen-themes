@@ -1,24 +1,48 @@
 ---
-// Sample CPU/GPU temperatures where NZXT CAM draws them on the Kraken (measured on the cooler:
-// digits about ±250 px wide and -86…+32 px tall around the centre of the 640 px screen, labels below).
-// They are not part of the GIF; the "-temp" designs keep that band dark for them.
+// Sample CPU/GPU temperatures where NZXT CAM draws them on the Kraken, for each CAM layout. The geometry is
+// the renderer's own (kraken-elite-360/cam-layouts.js, copied into the manifest), drawn as SVG in the
+// screen's 640 px space. Not part of the GIFs. The picker shows the selected layout and can hide it.
+import { CAM_LAYOUTS, type CamItem } from '../data/catalog';
+
 interface Props {
+  layout: string; // the one shown
   color: string;
+  layouts?: string[]; // every layout to include (the picker switches between them)
 }
-const { color } = Astro.props;
+const { layout, color, layouts = [layout] } = Astro.props;
+const DIGIT = 0.56; // Segoe UI Bold digit advance, in em: where CAM's small raised degree sign starts
+const supX = (m: CamItem) => {
+  const w = (m.text ?? '').length * DIGIT * (m.size ?? 0);
+  return 320 + (m.x ?? 0) + (m.align === 'left' ? w : w / 2) + (m.size ?? 0) * 0.04;
+};
 ---
 <div class="cam" aria-hidden="true" style={`--cam:${color}`} data-cam-layer>
-  <span class="n l">60°</span><span class="n r">46°</span>
-  <span class="lb l">CPU</span><span class="lb r">GPU</span>
+  {layouts.map((l) => (
+    <svg viewBox="0 0 640 640" class={l === layout ? 'on' : ''} data-cam-layout={l}>
+      {(CAM_LAYOUTS[l]?.mock ?? []).map((m) =>
+        m.line ? (
+          <line x1={320 + m.line[0]} y1={320 + m.line[1]} x2={320 + m.line[2]} y2={320 + m.line[3]} stroke-width={m.width ?? 2} />
+        ) : (
+          <>
+            <text x={320 + (m.x ?? 0)} y={320 + (m.y ?? 0)} font-size={m.size} font-weight={m.weight ?? 700}
+                  letter-spacing={m.tracking ?? 0} text-anchor={m.align === 'left' ? 'start' : 'middle'}>{m.text}</text>
+            {m.sup && (
+              <text x={supX(m)} y={320 + (m.y ?? 0) - (m.size ?? 0) * 0.5} font-size={Math.round((m.size ?? 0) * 0.42)}
+                    font-weight={m.weight ?? 700} text-anchor="start">{m.sup}</text>
+            )}
+          </>
+        ),
+      )}
+    </svg>
+  ))}
 </div>
 
 <style>
-  .cam { position: absolute; inset: 0; container-type: inline-size; pointer-events: none; transition: opacity 0.25s; }
+  .cam { position: absolute; inset: 0; pointer-events: none; color: var(--cam); transition: opacity 0.25s; }
   .cam.off { opacity: 0; }
-  .n, .lb { position: absolute; transform: translateX(-50%); color: var(--cam); white-space: nowrap;
-    font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1; text-shadow: 0 0 1.5cqw rgba(0, 0, 0, 0.9); }
-  .n { top: 34%; font-size: 23cqw; font-weight: 700; letter-spacing: -0.02em; }
-  .lb { top: 60.5%; font-size: 7.5cqw; font-weight: 700; }
-  .l { left: 28%; }
-  .r { left: 72%; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: none; overflow: visible;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9)); }
+  svg.on { display: block; }
+  text { fill: currentColor; font-family: 'Segoe UI', Arial, sans-serif; }
+  line { stroke: currentColor; }
 </style>

@@ -1,6 +1,6 @@
 # PC Screen Themes: gallery
 
-Static site (Astro) that showcases animated themes for two PC monitoring screens and links to their downloads:
+Live at **https://themes.sandiverse.dev** (Vercel). Static site (Astro) that showcases animated themes for PC monitoring screens and links to their downloads:
 
 - **NZXT Kraken Elite 360**: 640×640 round pump LCD, looping GIFs loaded in NZXT CAM.
 - **XYZ VIEW PRO MSD901**: 1920×462 strip, `.vmax` themes for XYZ Nexus Software.
@@ -25,7 +25,7 @@ this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/rel
 `releases/download/<release>/<file>`, where `<release>` is the release that holds that file's newest copy
 (recorded in `src/data/manifest.json` together with the file's SHA-256).
 
-- `v1.0.0` holds all 41 files.
+- `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts.
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
@@ -57,11 +57,28 @@ npm run assets -- --retag                   # manifest hashes/releases only, no 
 npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files into release/ (gitignored)
 ```
 
-- Kraken: a 480×480 mp4 and a webp poster per GIF.
+- Previews are only rebuilt when missing or older than their sources.
+- Kraken: a 480×480 mp4 and a webp poster per GIF. Files named `<design>-<colour>[-<layout>].gif`; designs made for CAM's numbers get a `layout` axis (plain names are `dual`).
 - XYZ: the theme's background video with its sample values composited on top (the values layer comes from
   the theme's own generator), at 1280×308, plus a poster.
 
-Names and descriptions live in `src/data/catalog.ts`; interface text in `src/i18n.ts`.
+## Structure
+
+The site is data-driven, so new screens, designs and kinds of variants are additions, not rewrites.
+
+| File | What it holds |
+| --- | --- |
+| `src/data/devices.ts` | The screens: name, preview shape (`round` / `strip`), intro text, optional groups, download label, specs |
+| `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple), with labels, swatches and icons |
+| `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
+| `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release` and previews, plus CAM's overlay geometry |
+| `src/i18n.ts` | Interface text in English and Spanish |
+| `src/pages/[lang]/[device]/[id].astro` | One page per design for every screen; one selector per axis with more than one value |
+
+- **New design on an existing screen:** render its files, add it to `catalog.ts`, run `npm run assets -- --release vX.Y.Z --stage`.
+- **New kind of variant** (say, a size): give the files that axis in their `axes` (from the screen's adapter in `build_assets.py`) and add the axis to `axes.ts`. The selector appears by itself.
+- **New CAM layout:** add it to the renderer's `cam-layouts.js` and lay the designs out for it. The geometry reaches the site through the manifest; add its label and icon to `axes.ts` and `LayoutIcon.astro`.
+- **New screen:** an adapter in `build_assets.py` (a function returning its files), an entry in `devices.ts`, its install steps in `src/components/install/`, and its designs in `catalog.ts`.
 
 ## Deploy
 
