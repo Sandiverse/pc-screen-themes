@@ -20,6 +20,7 @@ const device = deviceById(design.device);
 const name = design.name[lang];
 const group = device.groups?.find((g) => g.id === design.group);
 const first = design.featured;
+const hasFull = design.cam && design.variants.some((v) => v.axes.layout === 'full');
 const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id).slice(0, device.shape === 'round' ? 4 : 2);
 ---
 <Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
@@ -30,6 +31,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
       <h1>{name}</h1>
       <p class="muted lead">{design.blurb[lang]}</p>
       {group && <span class={`tag ${group.tagClass ?? ''}`}>{t(lang, group.tag)}</span>}
+      {hasFull && <span class="tag">+ {t(lang, 'layoutFull')}</span>}
     </header>
 
     <Picker lang={lang} design={design} device={device} />
@@ -38,7 +40,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
     <div class="info">
       <section>
         <h2>{t(lang, 'howTo')}</h2>
-        {device.id === 'kraken' && <KrakenSteps lang={lang} cam={design.cam} />}
+        {device.id === 'kraken' && <KrakenSteps lang={lang} cam={design.cam} full={hasFull} />}
         {device.id === 'xyz' && <XyzSteps lang={lang} names={design.variants.map((v) => v.file.replace(/\.vmax$/, ''))} />}
       </section>
       <section>
@@ -69,6 +71,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
   header { margin-bottom: 2.2rem; max-width: 70ch; }
   h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
   .lead { font-size: 1.05rem; margin: 0 0 1rem; }
+  .tag + .tag { margin-left: 0.45rem; }
   .note { font-size: 0.85rem; margin: 1rem 0 0; }
   .info { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; }
   .info > section { min-width: 0; }   /* lets long paths scroll in their box instead of widening the page */

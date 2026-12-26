@@ -32,6 +32,7 @@ interface DesignDef {
   fields?: Field[]; // live data the screen's app fills in (XYZ)
   values?: Record<string, Record<string, AxisValue>>; // this design's own axis value labels/swatches
   featured?: string; // variant key or colour to show first (default: the first variant)
+  twin?: string; // a design for CAM's numbers: the id of its full-screen counterpart, if it has one
 }
 
 export interface Design extends DesignDef {
@@ -64,8 +65,8 @@ export const CAM_LAYOUTS = manifest.cam as Record<string, { name: string; mock: 
 
 const ALL: Field[] = ['fieldClock', 'fieldDate', 'fieldCpu', 'fieldGpu', 'fieldNames', 'fieldRam', 'fieldNet'];
 const FEATURED = featured as Record<string, Record<string, string>>;
-const k = (id: string, group: string, en: [string, string], es: [string, string]): DesignDef =>
-  ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] } });
+const k = (id: string, group: string, en: [string, string], es: [string, string], twin?: string): DesignDef =>
+  ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] }, twin });
 
 const DEFS: DesignDef[] = [
   // ── NZXT Kraken Elite 360 ──
@@ -80,13 +81,13 @@ const DEFS: DesignDef[] = [
   k('tunel', 'full', ['Hyperspace', 'A hexagonal corridor rushing toward you, endlessly.'],
     ['Hiperespacio', 'Un corredor hexagonal que viene hacia ti sin parar.']),
   k('jarvis-temp', 'temp', ['J.A.R.V.I.S. Temp', 'The J.A.R.V.I.S. interface with a dark centre for CAM’s temperatures.'],
-    ['J.A.R.V.I.S. Temp', 'La interfaz J.A.R.V.I.S. con el centro oscuro para las temperaturas de CAM.']),
+    ['J.A.R.V.I.S. Temp', 'La interfaz J.A.R.V.I.S. con el centro oscuro para las temperaturas de CAM.'], 'jarvis'),
   k('reactor-temp', 'temp', ['Reactor Temp', 'The reactor’s containment ring framing the temperatures, with its core beside them.'],
-    ['Reactor Temp', 'El anillo de contención del reactor enmarcando las temperaturas, con su núcleo al lado.']),
+    ['Reactor Temp', 'El anillo de contención del reactor enmarcando las temperaturas, con su núcleo al lado.'], 'reactor'),
   k('turbina-temp', 'temp', ['Turbine Temp', 'The turbine above, its holographic base below, the temperatures in between.'],
-    ['Turbina Temp', 'La turbina arriba, su base holográfica abajo y las temperaturas en medio.']),
+    ['Turbina Temp', 'La turbina arriba, su base holográfica abajo y las temperaturas en medio.'], 'turbina'),
   k('tunel-temp', 'temp', ['Hyperspace Temp', 'The hyperspace corridor with a calm area for the temperatures.'],
-    ['Hiperespacio Temp', 'El corredor del hiperespacio con una zona tranquila para las temperaturas.']),
+    ['Hiperespacio Temp', 'El corredor del hiperespacio con una zona tranquila para las temperaturas.'], 'tunel'),
   k('medidores', 'temp', ['Gauges', 'A thermal monitor: segmented load bar, side gauges and a performance profile.'],
     ['Medidores', 'Un monitor térmico: barra de carga segmentada, medidores laterales y perfil de rendimiento.']),
   k('dividida', 'temp', ['Dual Core', 'A split face: hex cells drifting up on one side, a dot grid falling on the other.'],

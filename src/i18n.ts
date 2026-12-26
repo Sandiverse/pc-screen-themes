@@ -44,8 +44,8 @@ export const ui = {
   krakenFullText: { en: 'Artwork across the whole screen.', es: 'Arte en toda la pantalla.' },
   krakenTemp: { en: 'Designs for CAM’s temperatures', es: 'Diseños para las temperaturas de CAM' },
   krakenTempText: {
-    en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable.',
-    es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima.',
+    en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable. Several also come in a full-screen version, without the dark band.',
+    es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima. Varios también vienen en versión de pantalla completa, sin la franja oscura.',
   },
   xyzText: {
     en: '9.16″ 1920×462 strip. Each theme is a .vmax file for XYZ Nexus Software: an animated background plus live data that the app fills in. Some also come in a vertical version, for the screen standing upright.',
@@ -76,6 +76,18 @@ export const ui = {
     es: 'Los números de temperatura los pone NZXT CAM, no vienen en el GIF.',
   },
   camToggle: { en: 'Show CAM’s temperatures', es: 'Mostrar las temperaturas de CAM' },
+  camDark: {
+    en: 'The dark area is part of the GIF: it’s where CAM draws its numbers.',
+    es: 'La zona oscura es parte del GIF: ahí CAM dibuja sus números.',
+  },
+  camDarkFull: {
+    en: 'Full screen has no dark area: it’s for CAM’s plain GIF mode, without temperatures.',
+    es: 'Pantalla completa no la tiene: es para el modo GIF normal de CAM, sin temperaturas.',
+  },
+  camDarkTwin: {
+    en: 'Without temperatures, use {link}, its full-screen version.',
+    es: 'Sin temperaturas, usa {link}, su versión de pantalla completa.',
+  },
   sampleNote: {
     en: 'Preview with sample values. On your screen the app shows your real data.',
     es: 'Vista previa con valores de ejemplo. En tu pantalla la app muestra tus datos reales.',
@@ -112,6 +124,10 @@ export const ui = {
   krakenTempStep: {
     en: 'In CAM, set the LCD to the same mode you downloaded (Dual, Single or Triple Infographic + GIF): the design leaves room for its numbers.',
     es: 'En CAM, pon la pantalla en el mismo modo que descargaste (Dual, Single o Triple Infographic + GIF): el diseño deja espacio para sus números.',
+  },
+  krakenFullStep: {
+    en: 'The full-screen version has no room for numbers: use it with the GIF / image option.',
+    es: 'La versión de pantalla completa no deja espacio para números: úsala con la opción de GIF / imagen.',
   },
   xyzStep1: {
     en: 'Download the .vmax and keep its file name: the app uses it as the theme name.',

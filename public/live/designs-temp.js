@@ -140,11 +140,16 @@ D.dividida = {
     const ph = phase(t);
     // triple: the halves split on CAM's divider (big number | small ones); single: the spine stays out of the
     // number's column and the emblem and title climb above the logo
+    // full: no numbers, so the emblem grows into a core in the middle, sitting on the spine, the title under it
     const L = K.lay({
-      dual: { split: 0, emblem: [0, -168], title: -214, clipSpine: false },
+      dual: { split: 0, emblem: [0, -168], title: -214, clipSpine: false, es: 1, tf: 12, seam: false, et: 1 / 2 },
       single: { emblem: [0, -214], title: -254, clipSpine: true },
       triple: { split: 108, emblem: [108, -160], title: -254 },
+      full: { emblem: [0, -12], title: 112, es: 2.8, tf: 15, seam: true, et: 1 },
     });
+    // seam: the lit cells follow the drifting grids and the emblem turns a whole turn, so nothing jumps where
+    // the grids snap back (twice / three times per loop) or at the loop point. The released dual / single /
+    // triple GIFs predate this and keep their original pattern.
     const SX = C + L.split;
     c.save(); c.beginPath(); c.arc(C, C, 296, 0, TAU); c.clip();
     // left: hex cells drifting up, two periods per loop
@@ -153,7 +158,7 @@ D.dividida = {
     for (let row = -2; row < S / rowH + 3; row++) for (let col = -1; col < SX / hw + 2; col++) {
       const x = col * hw + (row % 2 ? hw / 2 : 0), y = row * rowH - up;
       poly(c, Array.from({ length: 7 }, (_, k) => [x + Math.cos(deg(60 * k + 30)) * R, y + Math.sin(deg(60 * k + 30)) * R]));
-      const rm = ((row % 4) + 4) % 4, lit = hash(col * 13.1 + rm * 7.3) > 0.8;
+      const kr = L.seam ? row + 2 * Math.floor(ph * 2) : row, rm = ((kr % 4) + 4) % 4, lit = hash(col * 13.1 + rm * 7.3) > 0.8;
       if (lit) { c.fillStyle = g(0.2 * (0.6 + 0.4 * Math.sin(TAU * 2 * ph + col))); c.fill(); }
       c.lineWidth = 1; c.strokeStyle = g(lit ? 0.45 : 0.16); c.stroke();
     }
@@ -162,7 +167,7 @@ D.dividida = {
     c.save(); c.beginPath(); c.rect(SX + 3, 0, S, S); c.clip();
     const sp = 22, dn = ((ph * 3) % 1) * sp;
     for (let row = -1; row < S / sp + 2; row++) for (let col = 0; col < C / sp + 1; col++) {
-      const rm = ((row % 3) + 3) % 3, lit = hash(col * 5.1 + rm * 3.3) > 0.85;
+      const kd = L.seam ? row - Math.floor(ph * 3) : row, rm = ((kd % 3) + 3) % 3, lit = hash(col * 5.1 + rm * 3.3) > 0.85;
       c.fillStyle = g2(lit ? 0.85 : 0.22); c.beginPath(); c.arc(SX + 11 + col * sp, row * sp + dn, lit ? 2.4 : 1.2, 0, TAU); c.fill();
     }
     c.restore();
@@ -188,11 +193,24 @@ D.dividida = {
     }
     if (L.clipSpine) c.restore();
     // emblem above, bar graphs below
-    const ex = C + L.emblem[0], ey = C + L.emblem[1];
-    arc(c, 26, Math.PI / 2, Math.PI * 1.5, 2, g(0.9), ex, ey); arc(c, 26, -Math.PI / 2, Math.PI / 2, 2, g2(0.9), ex, ey);
-    for (let k = 0; k < 2; k++) { const a0 = spin(t, 1 / 2) + k * Math.PI; arc(c, 17, a0, a0 + deg(100), 2.5, (k ? g2 : g)(0.95), ex, ey); }
-    c.fillStyle = hot(0.95); c.beginPath(); c.moveTo(ex, ey - 5); c.lineTo(ex + 5, ey); c.lineTo(ex, ey + 5); c.lineTo(ex - 5, ey); c.fill();
-    font(c, 12, K.TITLE, 700, 5); c.textAlign = 'center'; c.fillStyle = hot(0.9); c.fillText('DUAL CORE', C + 2, C + L.title); c.textAlign = 'left';
+    const ex = C + L.emblem[0], ey = C + L.emblem[1], es = L.es, lw = es === 1 ? 1 : Math.sqrt(es);
+    if (es > 1) {   // full: the core cuts the spine, with a halo in both colours and a tick ring
+      c.fillStyle = '#000'; c.beginPath(); c.arc(ex, ey, 26 * es + 14, 0, TAU); c.fill();
+      for (const [col, a0] of [[g, Math.PI / 2], [g2, -Math.PI / 2]]) {
+        const halo = c.createRadialGradient(ex, ey, 26 * es, ex, ey, 26 * es + 40);
+        halo.addColorStop(0, col(0.32)); halo.addColorStop(1, col(0));
+        c.fillStyle = halo; c.beginPath(); c.moveTo(ex, ey); c.arc(ex, ey, 26 * es + 40, a0, a0 + Math.PI); c.closePath(); c.fill();
+      }
+      for (let i = 0; i < 48; i++) {
+        const a = (i / 48) * TAU + spin(t, -1 / 12), r0 = 26 * es + 6, r1 = r0 + (i % 4 ? 4 : 9);
+        poly(c, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]);
+        c.lineWidth = i % 4 ? 1 : 1.8; c.strokeStyle = (Math.cos(a) < 0 ? g : g2)(i % 4 ? 0.45 : 0.85); c.stroke();
+      }
+    }
+    arc(c, 26 * es, Math.PI / 2, Math.PI * 1.5, 2 * lw, g(0.9), ex, ey); arc(c, 26 * es, -Math.PI / 2, Math.PI / 2, 2 * lw, g2(0.9), ex, ey);
+    for (let k = 0; k < 2; k++) { const a0 = spin(t, L.et) + k * Math.PI; arc(c, 17 * es, a0, a0 + deg(100), 2.5 * lw, (k ? g2 : g)(0.95), ex, ey); }
+    c.fillStyle = hot(0.95); c.beginPath(); c.moveTo(ex, ey - 5 * es); c.lineTo(ex + 5 * es, ey); c.lineTo(ex, ey + 5 * es); c.lineTo(ex - 5 * es, ey); c.fill();
+    font(c, L.tf, K.TITLE, 700, 5); c.textAlign = 'center'; c.fillStyle = hot(0.9); c.fillText('DUAL CORE', C + 2, C + L.title); c.textAlign = 'left';
     for (let i = 0; i < 8; i++) for (const [x0, col, o] of [[C - 150, g, 0], [C + 46, g2, 2]]) {
       const h = 8 + 28 * (0.5 + 0.5 * Math.sin(TAU * (3 + (i % 3)) * ph + i * 0.9 + o));
       c.fillStyle = col(0.8); c.fillRect(x0 + i * 13, C + 232 - h, 8, h);
@@ -201,19 +219,44 @@ D.dividida = {
 };
 
 /* ═════ ORBITA — a wireframe planet rising below the numbers, a moon arcing over them ═════ */
+// single: the planet sinks below CAM's label; single/triple: the moon fades behind the logo and numbers;
+// full: the planet rises into the middle and a bigger moon, drawn first, rises from behind its limb and sets
+// behind it, in a denser sky
+const orbitLay = K => K.lay({
+  dual: { py: 556, moonFade: false, ry: 780, a0: 1.0085, a1: 1.0, under: false, ms: 1, stars: 160 },
+  single: { py: 606, moonFade: true }, triple: { moonFade: true },
+  full: { py: 470, ry: 650, a0: 0.2, a1: 0.2, under: true, ms: 1.8, stars: 280 },
+});
 D.orbita = {
   loop: 6,
   init(K) {
-    this.stars = Array.from({ length: 160 }, (_, i) => { const a = K.hash(i) * K.TAU, r = Math.sqrt(K.hash(i + 3)) * 292; return { x: K.C + Math.cos(a) * r, y: K.C + Math.sin(a) * r, s: 0.6 + K.hash(i + 5) * 1.6, k: 1 + Math.floor(K.hash(i + 7) * 3), p: K.hash(i + 9) * K.TAU }; });
+    this.stars = Array.from({ length: orbitLay(K).stars }, (_, i) => { const a = K.hash(i) * K.TAU, r = Math.sqrt(K.hash(i + 3)) * 292; return { x: K.C + Math.cos(a) * r, y: K.C + Math.sin(a) * r, s: 0.6 + K.hash(i + 5) * 1.6, k: 1 + Math.floor(K.hash(i + 7) * 3), p: K.hash(i + 9) * K.TAU }; });
   },
   scene(c, t, K) {
     const { C, TAU, g, g2, hot, hot2, spin, phase, deg, font, lerp } = K;
     const ph = phase(t);
-    // single: the planet sinks below CAM's label; single/triple: the moon fades behind the logo and numbers
-    const L = K.lay({ dual: { py: 556, moonFade: false }, single: { py: 606, moonFade: true }, triple: { moonFade: true } });
+    const L = orbitLay(K);
     for (const s of this.stars) { c.fillStyle = hot(0.8 * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(TAU * s.k * ph + s.p)))); c.fillRect(s.x, s.y, s.s, s.s); }
     K.band(c, 0.82);
     const PX = C, PY = C + L.py, R = 410, tilt = deg(24), rot = spin(t, 20 / 360);
+    // a moon arcing over the numbers, rising out of the band and setting back into it
+    const moon = () => {
+      const th = lerp(Math.PI + L.a0, 2 * Math.PI - L.a0, ph), RX = 390, RY = L.ry;
+      const fade = Math.pow(Math.sin(Math.PI * ph), 0.5) * (L.moonFade ? K.clear(PX + RX * Math.cos(th), PY + RY * Math.sin(th), 30) : 1);
+      c.save();
+      if (L.under) { c.beginPath(); c.arc(C, C, 294, 0, TAU); c.clip(); } else capTop(c, K, 294);
+      c.setLineDash([3, 7]);
+      c.beginPath(); c.ellipse(PX, PY, RX, RY, 0, Math.PI + L.a1, 2 * Math.PI - L.a1); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(); c.setLineDash([]);
+      const ms = L.ms, tr = 0.012 * ms;   // full: a bigger moon with a longer trail
+      for (let s = 1; s < 12; s++) { const b = th - s * tr; c.fillStyle = g2(0.5 * fade * (1 - s / 12)); c.beginPath(); c.arc(PX + RX * Math.cos(b), PY + RY * Math.sin(b), 2.5 * ms, 0, TAU); c.fill(); }
+      const mx = PX + RX * Math.cos(th), my = PY + RY * Math.sin(th);
+      c.fillStyle = '#000'; c.beginPath(); c.arc(mx, my, 16 * ms, 0, TAU); c.fill();
+      c.fillStyle = hot(0.18 * fade); c.beginPath(); c.arc(mx, my, 16 * ms, Math.PI * 0.5, Math.PI * 1.5); c.fill();
+      c.lineWidth = 1.6 * ms; c.strokeStyle = g2(0.95 * fade); c.beginPath(); c.arc(mx, my, 16 * ms, 0, TAU); c.stroke();
+      for (const [dx, dy, r] of [[-5, -4, 3.5], [5, 5, 2.5], [-2, 8, 2]]) { c.lineWidth = 1; c.strokeStyle = g(0.6 * fade); c.beginPath(); c.arc(mx + dx * ms, my + dy * ms, r * ms, 0, TAU); c.stroke(); }
+      c.restore();
+    };
+    if (L.under) moon();
     const proj = (lat, lon) => {
       const X = R * Math.cos(lat) * Math.sin(lon + rot), Y = R * Math.sin(lat), Z = R * Math.cos(lat) * Math.cos(lon + rot);
       return [PX + X, PY - (Y * Math.cos(tilt) - Z * Math.sin(tilt)), Y * Math.sin(tilt) + Z * Math.cos(tilt)];
@@ -234,18 +277,7 @@ D.orbita = {
     for (let s = 0; s < 10; s++) { const b = sa - deg(s * 0.6); c.fillStyle = g2(0.7 * (1 - s / 10)); c.fillRect(PX + Math.cos(b) * (R + 14) - 1, PY + Math.sin(b) * (R + 14) - 1, 2.5, 2.5); }
     c.fillStyle = hot2(1); c.beginPath(); c.arc(sx, sy, 3, 0, TAU); c.fill();
     c.restore();
-    // a moon arcing over the numbers, rising out of the band and setting back into it
-    const th = lerp(Math.PI + 1.0085, 2 * Math.PI - 1.0085, ph), RX = 390, RY = 780;
-    const fade = Math.pow(Math.sin(Math.PI * ph), 0.5) * (L.moonFade ? K.clear(PX + RX * Math.cos(th), PY + RY * Math.sin(th), 30) : 1);
-    c.save(); capTop(c, K, 294); c.setLineDash([3, 7]);
-    c.beginPath(); c.ellipse(PX, PY, RX, RY, 0, Math.PI + 1.0, 2 * Math.PI - 1.0); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(); c.setLineDash([]);
-    for (let s = 1; s < 12; s++) { const b = th - s * 0.012; c.fillStyle = g2(0.5 * fade * (1 - s / 12)); c.beginPath(); c.arc(PX + RX * Math.cos(b), PY + RY * Math.sin(b), 2.5, 0, TAU); c.fill(); }
-    const mx = PX + RX * Math.cos(th), my = PY + RY * Math.sin(th);
-    c.fillStyle = '#000'; c.beginPath(); c.arc(mx, my, 16, 0, TAU); c.fill();
-    c.fillStyle = hot(0.18 * fade); c.beginPath(); c.arc(mx, my, 16, Math.PI * 0.5, Math.PI * 1.5); c.fill();
-    c.lineWidth = 1.6; c.strokeStyle = g2(0.95 * fade); c.beginPath(); c.arc(mx, my, 16, 0, TAU); c.stroke();
-    for (const [dx, dy, r] of [[-5, -4, 3.5], [5, 5, 2.5], [-2, 8, 2]]) { c.lineWidth = 1; c.strokeStyle = g(0.6 * fade); c.beginPath(); c.arc(mx + dx, my + dy, r, 0, TAU); c.stroke(); }
-    c.restore();
+    if (!L.under) moon();
     font(c, 12, K.MONO, 400, 3);
     K.arcText(c, 'ORBITAL VIEW · LEO 408 KM', 262, -Math.PI / 2, g(0.7));
     K.dial(c, t);
@@ -258,11 +290,13 @@ D.monitor = {
   scene(c, t, K) {
     const { C, TAU, g, g2, hot, phase, font, clamp } = K;
     const ph = phase(t);
-    // single: a shorter equaliser above the logo, the graph below the label; triple: bars stop at the logo
+    // single: a shorter equaliser above the logo, the graph below the label; triple: bars stop at the logo;
+    // full: no numbers, so a tall equaliser fills the middle with the graph under it
     const L = K.lay({
       dual: { n: 25, base: -116, maxH: 104, title: -244, gx: 170, gy0: 156, gy1: 226, cull: false },
       single: { n: 17, base: -180, maxH: 60, title: -262, gx: 130, gy0: 194, gy1: 244 },
       triple: { cull: true },
+      full: { n: 29, base: 72, maxH: 276, title: -240, gx: 186, gy0: 116, gy1: 214 },
     });
     K.dial(c, t);
     K.band(c);
@@ -298,17 +332,25 @@ D.monitor = {
 };
 
 /* ═════ SYNTHWAVE — a striped sun on the horizon above the numbers, a grid floor running under them ═════ */
+// single/triple: CAM's logo would sit on the sun, so the sun sets off to the right; full: no numbers, so the
+// horizon drops below the middle and a bigger sun sits behind taller mountains, reflected on the floor
+const synthLay = K => K.lay({
+  dual: { sunX: 0, sr: 112, hy: -104, mh: 1, q: 1, stars: 90, sky: 186, reflect: false },
+  single: { sunX: 165, sr: 80 }, triple: { sunX: 165, sr: 80 },
+  full: { sr: 150, hy: 40, mh: 1.7, q: 1.34, stars: 150, sky: 318, reflect: true },   // q: stripe spacing
+});
 D.synthwave = {
   loop: 6,
   init(K) {
-    this.stars = Array.from({ length: 90 }, (_, i) => ({ x: K.C - 290 + K.hash(i) * 580, y: K.C - 296 + K.hash(i + 3) * 186, s: 0.6 + K.hash(i + 5) * 1.4, k: 1 + Math.floor(K.hash(i + 7) * 3), p: K.hash(i + 9) * K.TAU }));
+    const L = synthLay(K);
+    this.stars = Array.from({ length: L.stars }, (_, i) => ({ x: K.C - 290 + K.hash(i) * 580, y: K.C - 296 + K.hash(i + 3) * L.sky, s: 0.6 + K.hash(i + 5) * 1.4, k: 1 + Math.floor(K.hash(i + 7) * 3), p: K.hash(i + 9) * K.TAU }));
+    if (L.reflect) this.stars = this.stars.filter(s => Math.hypot(s.x - K.C - L.sunX, s.y - K.C - L.hy - 6) > L.sr + 6);   // none behind the sun
     this.sun = document.createElement('canvas'); this.sun.width = this.sun.height = K.S;
   },
   scene(c, t, K) {
     const { C, S, TAU, g, g2, hot, hot2, phase, font } = K;
-    // single/triple: CAM's logo would sit on the sun, so the sun sets off to the right
-    const L = K.lay({ dual: { sunX: 0, sr: 112 }, single: { sunX: 165, sr: 80 }, triple: { sunX: 165, sr: 80 } });
-    const ph = phase(t), HY = C - 104, sr = L.sr, sy = HY + 6, SXc = C + L.sunX;
+    const L = synthLay(K);
+    const ph = phase(t), HY = C + L.hy, sr = L.sr, sy = HY + 6, SXc = C + L.sunX, q = L.q;
     c.save(); c.beginPath(); c.arc(C, C, 296, 0, TAU); c.clip();
     for (const s of this.stars) { c.fillStyle = hot(0.75 * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(TAU * s.k * ph + s.p)))); c.fillRect(s.x, s.y, s.s, s.s); }
     const halo = c.createRadialGradient(SXc, sy, sr * 0.6, SXc, sy, sr * 1.9);
@@ -322,11 +364,15 @@ D.synthwave = {
     sc.fillStyle = grad; sc.beginPath(); sc.arc(SXc, sy, sr, 0, TAU); sc.fill();
     sc.globalCompositeOperation = 'destination-out';
     const s = (ph * 2) % 1;
-    for (let k = 0; k < 8; k++) { const d = k + 1 - s, yk = sy - d * 15, h = Math.max(0, 7.5 - d * 0.85); if (h > 0) sc.fillRect(SXc - sr, yk - h / 2, sr * 2, h); }
+    for (let k = 0; k < 8; k++) { const d = k + 1 - s, yk = sy - d * 15 * q, h = Math.max(0, (7.5 - d * 0.85) * q); if (h > 0) sc.fillRect(SXc - sr, yk - h / 2, sr * 2, h); }
     sc.globalCompositeOperation = 'source-over';
     c.save(); c.beginPath(); c.rect(0, 0, S, HY); c.clip(); c.drawImage(this.sun, 0, 0); c.restore();
     // the floor
     c.save(); c.beginPath(); c.rect(0, HY, S, S); c.clip();
+    if (L.reflect) {   // the sun's glow on the floor, fading toward the viewer
+      const rg = c.createLinearGradient(0, HY, 0, HY + 150); rg.addColorStop(0, g2(0.2)); rg.addColorStop(1, g2(0));
+      c.fillStyle = rg; c.beginPath(); c.moveTo(SXc - sr * 0.55, HY); c.lineTo(SXc + sr * 0.55, HY); c.lineTo(SXc + sr * 0.18, HY + 150); c.lineTo(SXc - sr * 0.18, HY + 150); c.fill();
+    }
     for (let k = 0; k < 14; k++) { const u = ((k + ph * 3) / 14) % 1, y = HY + 4 + 520 * Math.pow(u, 2.3); c.fillStyle = g(0.25 + 0.7 * u); c.fillRect(0, y, S, 1 + u * 1.6); }
     for (let j = -12; j <= 12; j++) { poly(c, [[C + j * 6, HY], [C + j * 150, HY + 600]]); c.lineWidth = 1.2; c.strokeStyle = g(0.55); c.stroke(); }
     const hg = c.createLinearGradient(0, HY, 0, HY + 50); hg.addColorStop(0, g2(0.4)); hg.addColorStop(1, g2(0));
@@ -336,9 +382,9 @@ D.synthwave = {
     // mountains in front of the sun, and the horizon
     for (const side of [-1, 1]) {
       const M = [[296, 0], [262, -16], [226, -6], [188, -46], [150, -14], [118, -30], [84, -4], [64, 0]];
-      poly(c, M.map(([x, y]) => [C + side * x, HY + y])); c.closePath(); c.fillStyle = '#000'; c.fill();
-      poly(c, M.map(([x, y]) => [C + side * x, HY + y])); c.lineWidth = 1.8; c.strokeStyle = g(0.9); c.stroke();
-      for (const [a, b] of [[3, 4], [5, 6]]) { poly(c, [[C + side * M[a][0], HY + M[a][1]], [C + side * (M[a][0] - 12), HY - 2]]); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(); }
+      poly(c, M.map(([x, y]) => [C + side * x, HY + y * L.mh])); c.closePath(); c.fillStyle = '#000'; c.fill();
+      poly(c, M.map(([x, y]) => [C + side * x, HY + y * L.mh])); c.lineWidth = 1.8; c.strokeStyle = g(0.9); c.stroke();
+      for (const [a, b] of [[3, 4], [5, 6]]) { poly(c, [[C + side * M[a][0], HY + M[a][1] * L.mh], [C + side * (M[a][0] - 12), HY - 2]]); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(); }
     }
     poly(c, [[C - 296, HY], [C + 296, HY]]); c.lineWidth = 2; c.strokeStyle = g2(0.9); c.stroke();
     c.restore();
@@ -367,20 +413,31 @@ D.terminal = {
     const { C, S, TAU, g, g2, hot, hot2, phase, font, clamp } = K;
     const ph = phase(t);
     // single: the session runs above the logo and the prompt drops below the label; triple: the session
-    // scrolls behind the logo (both clip CAM's zones)
+    // scrolls behind the logo (both clip CAM's zones); full: no numbers, so the whole session, in a bigger
+    // font, sits in a terminal window across the middle
     const Y = K.lay({
-      dual: { base: -120, lines: 8, clip: false, prompt: 180, spin: 204, chips: 218 },
+      dual: { base: -120, lines: 8, clip: false, prompt: 180, spin: 204, chips: 218, fs: 13, lh: 19, x: -172, fadeTop: -262, fadeH: 80, win: false },
       single: { base: -182, lines: 5, clip: true, prompt: 206, spin: 226, chips: 238 },
       triple: { clip: true },
+      full: { base: 110, lines: 12, fs: 14, lh: 22, x: -180, fadeTop: -138, fadeH: 60, win: true },
     });
     K.dial(c, t);
     K.band(c);
-    const s = ph * TERM.length, L = Math.floor(s), fr = s - L, lh = 19, base = C + Y.base, slide = (1 - clamp(fr / 0.12)) * lh, x = C - 172;
-    font(c, 13, K.MONO, 400, 0.5);
-    c.save(); capTop(c, K, 288); if (Y.clip) K.clipOut(c);
+    const WX = C - 200, WY = C - 196, WW = 400, WH = 330;
+    if (Y.win) {   // the window: title bar with three lights
+      c.fillStyle = 'rgba(0,0,0,0.6)'; c.beginPath(); c.roundRect(WX, WY, WW, WH, 10); c.fill();
+      c.lineWidth = 1.5; c.strokeStyle = g(0.55); c.stroke();
+      poly(c, [[WX, WY + 28], [WX + WW, WY + 28]]); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke();
+      [g2, hot2, hot].forEach((col, i) => { c.fillStyle = col(0.9); c.beginPath(); c.arc(WX + 18 + i * 16, WY + 14, 4.5, 0, TAU); c.fill(); });
+      font(c, 11, K.MONO, 400, 1); c.textAlign = 'center'; c.fillStyle = g(0.75); c.fillText('dev@kraken-elite: ~', C + 12, WY + 18); c.textAlign = 'left';
+    }
+    const s = ph * TERM.length, L = Math.floor(s), fr = s - L, lh = Y.lh, base = C + Y.base, slide = (1 - clamp(fr / 0.12)) * lh, x = C + Y.x;
+    font(c, Y.fs, K.MONO, 400, 0.5);
+    c.save();
+    if (Y.win) { c.beginPath(); c.rect(WX, WY + 29, WW, WH - 29); c.clip(); } else { capTop(c, K, 288); if (Y.clip) K.clipOut(c); }
     for (let r = 0; r < Y.lines; r++) {
       const [kind, text] = TERM[(((L - r) % TERM.length) + TERM.length) % TERM.length];
-      const y = base - r * lh + slide, fade = clamp((y - (C - 262)) / 80);
+      const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / Y.fadeH);
       const shown = r === 0 ? text.slice(0, Math.floor(clamp(fr / (kind === '$' ? 0.55 : 0.08)) * text.length)) : text;
       if (kind === '$') { c.fillStyle = g2(fade); c.fillText('$', x, y); c.fillStyle = hot(0.92 * fade); c.fillText(shown, x + 16, y); }
       else { c.fillStyle = (kind === 'ok' ? g2 : kind === 'warn' ? hot2 : g)((kind ? 0.85 : 0.65) * fade); c.fillText(shown, x + 16, y); }
@@ -514,25 +571,30 @@ D.git = {
     const ph = phase(t);
     // single: the log climbs above the logo and the graph drops below the label; triple: three log lines,
     // scrolling under the logo (both clip CAM's zones)
+    // full: no numbers, so a bigger log fills the middle and the graph's lanes spread out below it
     const Y = K.lay({
-      dual: { base: -124, lines: 6, fadeTop: -236, title: -252, clip: false, yM: 168, yD: 194, yF: 220, gClip: 150 },
+      dual: { base: -124, lines: 6, fadeTop: -236, title: -252, clip: false, yM: 168, yD: 194, yF: 220, gClip: 150, fs: 13, lh: 20, ho: 68, x: -168, tfs: 11, cap: true },
       single: { base: -184, lines: 4, fadeTop: -262, title: -262, clip: true, yM: 200, yD: 222, yF: 244, gClip: 186 },
       triple: { lines: 3, clip: true },
+      full: { base: 36, fadeTop: -126, title: -176, yM: 120, yD: 160, yF: 200, gClip: 86, fs: 15, lh: 30, ho: 80, x: -178, tfs: 12, cap: false },
     });
     K.dial(c, t);
     K.band(c);
     // the log, one commit per second
-    font(c, 13, K.MONO, 400, 0.5);
-    const s = ph * LOG.length, L = Math.floor(s), fr = s - L, lh = 20, base = C + Y.base, slide = (1 - clamp(fr / 0.15)) * lh, x = C - 168;
-    c.save(); capTop(c, K, 288); if (Y.clip) K.clipOut(c);
+    font(c, Y.fs, K.MONO, 400, 0.5);
+    const s = ph * LOG.length, L = Math.floor(s), fr = s - L, lh = Y.lh, base = C + Y.base, slide = (1 - clamp(fr / 0.15)) * lh, x = C + Y.x;
+    c.save();
+    if (Y.cap) capTop(c, K, 288); else { c.beginPath(); c.arc(C, C, 288, 0, TAU); c.clip(); }
+    if (Y.clip) K.clipOut(c);
     for (let r = 0; r < Y.lines; r++) {
       const [h, msg] = LOG[(((L - r) % LOG.length) + LOG.length) % LOG.length];
       const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / 60) * (r === 0 ? clamp(fr / 0.15) : 1);
       c.fillStyle = g2(0.95 * fade); c.fillText(h, x, y);
-      c.fillStyle = (r === 0 ? hot : g)((r === 0 ? 0.92 : 0.7) * fade); c.fillText(msg, x + 68, y);
+      c.fillStyle = (r === 0 ? hot : g)((r === 0 ? 0.92 : 0.7) * fade); c.fillText(msg, x + Y.ho, y);
     }
     c.restore();
-    font(c, 11, K.MONO, 400, 2); c.textAlign = 'center'; c.fillStyle = hot(0.85); c.fillText('git log --oneline --graph', C + 2, C + Y.title); c.textAlign = 'left';
+    font(c, Y.tfs, K.MONO, 400, 2); c.textAlign = 'center'; c.fillStyle = hot(0.85); c.fillText('git log --oneline --graph', C + 2, C + Y.title); c.textAlign = 'left';
+    if (!Y.cap) { font(c, 10, K.MONO, 400, 2); c.textAlign = 'center'; c.fillStyle = g(0.6); c.fillText('on branch main · up to date', C + 2, C + Y.title + 22); c.textAlign = 'left'; }
     // the graph, scrolling two periods per loop
     const P = 300, o = ((ph * 2) % 1) * P, yM = C + Y.yM, yD = C + Y.yD, yF = C + Y.yF;
     c.save(); c.beginPath(); c.arc(C, C, 288, 0, TAU); c.clip(); c.beginPath(); c.rect(0, C + Y.gClip, S, S); c.clip();
@@ -564,10 +626,12 @@ D.chip = {
     const { C, hash } = K, traces = [];
     // the package is the dark plate under CAM's numbers: dual/triple a wide chip, single a tall one around the
     // number's column; triple drops the top traces that would run under the logo
+    // full: no numbers, so a square package sits in the middle with pins and traces on all four sides, its die lit
     this.L = K.lay({
-      dual: { x: 262, y0: -108, y1: 146, pins: 27, pin0: -208, logo: 0, text: 140 },
+      dual: { x: 262, y0: -108, y1: 146, pins: 27, pin0: -208, pitch: 16, logo: 0, text: 140, square: false },
       single: { x: 200, y0: -182, y1: 196, pins: 23, pin0: -176, text: 188 },
       triple: { logo: 112 },
+      full: { x: 132, y0: -132, y1: 132, pins: 13, pin0: -108, pitch: 18, square: true },
     });
     const L = this.L;
     // each trace leaves a pin, jogs outward at 45° (farther pins jog more, so traces never cross) and runs to the edge
@@ -582,10 +646,12 @@ D.chip = {
       return pts;
     };
     for (let i = 0; i < L.pins; i++) {
-      const x0 = C + L.pin0 + i * 16;
+      const x0 = C + L.pin0 + i * L.pitch;
       if (i % 2 === 0) { if (Math.abs(x0 - C) < L.logo) continue; const p = route(x0, C + L.y0 - 10, -1); if (p) traces.push(p); }
       else { const p = route(x0, C + L.y1 + 10, 1); if (p) traces.push(p); }
     }
+    // square: the same traces turned onto the left and right sides (x and y swapped about the centre)
+    if (L.square) for (const p of [...traces]) traces.push(p.map(([x, y]) => [y, x]));
     this.traces = traces.map((p, i) => {
       const seg = []; let L = 0;
       for (let j = 1; j < p.length; j++) { const l = Math.hypot(p[j][0] - p[j - 1][0], p[j][1] - p[j - 1][1]); seg.push(l); L += l; }
@@ -613,14 +679,39 @@ D.chip = {
     const inner = pkg.map(([x, y]) => [C + (x - C) * 0.965, C + (y - C) * 0.94 + 2]);
     poly(c, inner); c.closePath(); c.lineWidth = 1; c.strokeStyle = g(0.3); c.stroke();
     for (let i = 0; i < L.pins; i++) {
-      const x = C + L.pin0 + i * 16;
+      const x = C + L.pin0 + i * L.pitch;
       c.fillStyle = g(0.7); c.fillRect(x - 3, y0 - 10, 6, 10); c.fillRect(x - 3, y1, 6, 10);
+      if (L.square) { c.fillRect(x0 - 10, x - 3, 10, 6); c.fillRect(x1, x - 3, 10, 6); }
     }
-    font(c, 9, K.MONO, 400, 3); c.textAlign = 'center'; c.fillStyle = g(0.55);
-    c.fillText('KRAKEN-X1  ·  REV 2.0', C + 2, C + L.text); c.textAlign = 'left';
+    if (!L.square) {
+      font(c, 9, K.MONO, 400, 3); c.textAlign = 'center'; c.fillStyle = g(0.55);
+      c.fillText('KRAKEN-X1  ·  REV 2.0', C + 2, C + L.text); c.textAlign = 'left';
+      return;
+    }
+    // the die: 4 × 4 cores, each lighting up a whole number of times per loop; marking above and below
+    const d = 78, n = 4, gap = 6, cs = (2 * d - 16 - gap * (n - 1)) / n;
+    c.fillStyle = g(0.07); c.fillRect(C - d, C - d, 2 * d, 2 * d); c.lineWidth = 1.5; c.strokeStyle = g(0.75); c.strokeRect(C - d, C - d, 2 * d, 2 * d);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const k = 1 + Math.floor(K.hash(i * 4 + j + 11) * 3), b = Math.pow(0.5 + 0.5 * Math.sin(TAU * (k * ph + K.hash(i * 4 + j + 31))), 3);
+      const x = C - d + 8 + i * (cs + gap), y = C - d + 8 + j * (cs + gap);
+      c.fillStyle = g2(0.08 + 0.55 * b); c.fillRect(x, y, cs, cs);
+      c.lineWidth = 1; c.strokeStyle = (b > 0.5 ? hot2 : g2)(0.35 + 0.6 * b); c.strokeRect(x + 0.5, y + 0.5, cs - 1, cs - 1);
+    }
+    c.fillStyle = hot(0.8); c.beginPath(); c.arc(x0 + 20, y0 + 20, 4, 0, TAU); c.fill();   // pin 1
+    c.textAlign = 'center';
+    font(c, 12, K.TITLE, 700, 4); c.fillStyle = hot(0.85); c.fillText('KRAKEN-X1', C + 2, C - d - 14);
+    font(c, 9, K.MONO, 400, 3); c.fillStyle = g(0.6); c.fillText('REV 2.0  ·  16 CORES', C + 2, C + d + 26);
+    c.textAlign = 'left';
   },
 };
 
-// mark them, so render.mjs and the gallery know they come in CAM layouts (dual / single / triple)
-for (const k of Object.keys(D)) if (!BEFORE.has(k)) D[k].cam = true;
+// mark them, so render.mjs and the gallery know they come in CAM layouts (dual / single / triple), and which
+// also come in 'full' (no CAM numbers: the middle filled). The rest have no full layout: medidores and codigo
+// exist to frame CAM's numbers, and jarvis-temp, reactor-temp, tunel-temp and turbina-temp have full-screen
+// twins already (jarvis, reactor, tunel, turbina).
+const FULL = new Set(['dividida', 'orbita', 'monitor', 'synthwave', 'terminal', 'lluvia', 'git', 'chip']);
+for (const k of Object.keys(D)) if (!BEFORE.has(k)) {
+  D[k].cam = true;
+  D[k].layouts = ['dual', 'single', 'triple', ...(FULL.has(k) ? ['full'] : [])];
+}
 })();

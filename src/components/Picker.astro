@@ -8,9 +8,10 @@ import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
+import LinkedText from './LinkedText.astro';
 import { downloadUrl, formatSize } from '../config';
-import { t, type Lang } from '../i18n';
-import { valuesOf, type Design } from '../data/catalog';
+import { href, t, type Lang } from '../i18n';
+import { DESIGNS, valuesOf, type Design } from '../data/catalog';
 import { AXES, axisValue, camColor } from '../data/axes';
 import type { Device } from '../data/devices';
 
@@ -29,6 +30,8 @@ const client = design.variants.map((v) => ({
 const tall = first.axes.orientation === 'vertical';
 const url = downloadUrl(first.file, first.release);
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
+// the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it
+const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.id === design.twin) : undefined;
 ---
 <div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-variants={JSON.stringify(client)}>
   <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
@@ -45,7 +48,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
 
   <div class="controls">
     {design.cam && (
-      <label class="switch">
+      <label class="switch" hidden={first.axes.layout === 'full'}>
         <input type="checkbox" checked data-cam-toggle />
         <span>{t(lang, 'camToggle')}</span>
       </label>
@@ -66,6 +69,13 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
           </>
         ))}
         {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
+        {axis === 'layout' && design.cam && (
+          <p class="hint">
+            {t(lang, 'camDark')}{' '}
+            {layouts.includes('full') && t(lang, 'camDarkFull')}
+            {twin && <LinkedText text={t(lang, 'camDarkTwin')} href={href(lang, `${design.device}/${twin.id}`)} label={twin.name[lang]} external={false} />}
+          </p>
+        )}
       </div>
     ))}
 
@@ -95,6 +105,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     const file = root.querySelector<HTMLElement>('[data-out="file"]');
     const cam = root.querySelector<HTMLElement>('[data-cam-layer]');
     const camToggle = root.querySelector<HTMLInputElement>('[data-cam-toggle]');
+    const camSwitch = camToggle?.closest('label');
     camToggle?.addEventListener('change', () => cam?.classList.toggle('off', !camToggle.checked));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce && video) { video.pause(); video.controls = true; }
@@ -141,6 +152,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       if (link && v.url) { link.href = v.url; link.download = v.file; }
       if (size) size.textContent = v.size;
       if (file) file.textContent = v.file;
+      if (camSwitch) camSwitch.hidden = v.axes.layout === 'full';   // full screen: no CAM numbers to show
       if (cam) {
         cam.style.setProperty('--cam', v.cam);
         for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
@@ -183,6 +195,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   .choice[aria-pressed='true'] { color: var(--text); box-shadow: inset 0 0 0 1px var(--green), 0 0 18px rgba(57, 255, 20, 0.18); }
   .choice.unavailable { opacity: 0.45; }
   .file { margin: -0.4rem 0 0; font-size: 0.8rem; color: var(--dim); }
+  .switch[hidden] { display: none; }
   .switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; color: var(--muted); }
   .switch input { appearance: none; width: 38px; height: 22px; border-radius: 11px; margin: 0; cursor: pointer; position: relative;
     background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background 0.2s; }

@@ -5,6 +5,8 @@
  *   dual:   measured on the cooler (2026-11). Its values are frozen: the released Dual GIFs depend on them.
  *   single, triple: measured from CAM's own preview (2026-12-24, scaled from its 196 px circle). CAM
  *           composes the frame on the PC, so the preview should match; confirm with photos of the screen.
+ *   full:   no overlay: CAM's plain GIF mode. Nothing to keep dark, so a design that supports it fills the
+ *           middle (only the designs that list it in their `layouts`, see designs-temp.js).
  * A new layout is one more entry here plus the design changes it needs (see AGENTS.md). */
 (function (root) {
   'use strict';
@@ -48,6 +50,7 @@
         { text: 'Liquid', x: 142, y: 126, size: 18, align: 'left' },
       ],
     },
+    full: { name: 'GIF (full screen)', zones: [], mock: [] },
   };
 
   /** CAM-like numbers on top of a frame, to judge legibility. Never part of a GIF. */
@@ -79,6 +82,7 @@
   /** Soft dark plates over a layout's zones (what K.band() lays under CAM's numbers). */
   function darken(c, layout, strength = 0.9, C = 320) {
     const L = LAYOUTS[layout] || LAYOUTS.dual;
+    if (!L.zones.length) return;
     c.save(); c.filter = 'blur(14px)'; c.fillStyle = `rgba(0,0,0,${strength})`;
     for (const z of L.zones) { c.beginPath(); c.roundRect(C + z.x, C + z.y, z.w, z.h, z.r); c.fill(); }
     c.restore();

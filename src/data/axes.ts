@@ -70,11 +70,13 @@ export const AXES: Record<string, Axis> = {
       en: 'Pick the mode you use in NZXT CAM: Dual, Single or Triple Infographic + GIF.',
       es: 'Elige el mismo modo que usas en NZXT CAM: Dual, Single o Triple Infographic + GIF.',
     },
-    order: ['dual', 'single', 'triple'],
+    order: ['dual', 'single', 'triple', 'full'],
     values: {
       dual: { label: { en: 'Dual', es: 'Dual' }, icon: 'dual' },
       single: { label: { en: 'Single', es: 'Single' }, icon: 'single' },
       triple: { label: { en: 'Triple', es: 'Triple' }, icon: 'triple' },
+      // no CAM numbers: the design fills the middle (CAM's plain GIF mode); only some designs have it
+      full: { label: { en: 'Full screen', es: 'Pantalla completa' }, icon: 'full' },
     },
   },
   orientation: {

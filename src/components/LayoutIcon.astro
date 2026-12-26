@@ -2,16 +2,17 @@
 // A tiny drawing of a variant: an NZXT CAM layout (where its numbers sit on the round screen) or a strip's
 // orientation (wide or tall).
 interface Props {
-  icon: string; // 'dual' | 'single' | 'triple' | 'horizontal' | 'vertical'
+  icon: string; // 'dual' | 'single' | 'triple' | 'full' | 'horizontal' | 'vertical'
   size?: number;
 }
 const { icon, size = 16 } = Astro.props;
-const cam = ['dual', 'single', 'triple'].includes(icon);
+const cam = ['dual', 'single', 'triple', 'full'].includes(icon);
 ---
 <svg class="li" viewBox="0 0 16 16" width={size} height={size} aria-hidden="true">
   {cam && <circle cx="8" cy="8" r="7" />}
   {icon === 'dual' && <><rect x="3.2" y="6" width="4" height="4" rx="0.6" /><rect x="8.8" y="6" width="4" height="4" rx="0.6" /></>}
   {icon === 'single' && <rect x="5" y="4.5" width="6" height="7" rx="0.8" />}
+  {icon === 'full' && <circle class="fill" cx="8" cy="8" r="4.4" />}
   {icon === 'triple' && <><rect x="3" y="5" width="5.2" height="6" rx="0.7" /><rect x="9.6" y="5" width="3.2" height="2.4" rx="0.4" /><rect x="9.6" y="8.6" width="3.2" height="2.4" rx="0.4" /></>}
   {icon === 'horizontal' && <rect class="frame" x="0.8" y="5.6" width="14.4" height="4.8" rx="1" />}
   {icon === 'vertical' && <rect class="frame" x="5.6" y="0.8" width="4.8" height="14.4" rx="1" />}
@@ -20,6 +21,7 @@ const cam = ['dual', 'single', 'triple'].includes(icon);
 <style>
   .li { flex: none; }
   circle { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.7; }
+  circle.fill { fill: currentColor; stroke: none; opacity: 1; }
   rect { fill: currentColor; }
   rect.frame { fill: none; stroke: currentColor; stroke-width: 1.4; }
 </style>

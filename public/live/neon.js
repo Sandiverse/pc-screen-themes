@@ -41,7 +41,8 @@ const K = {
     c.restore();
     K.ring(c, 296, 1, K.g(0.32));
   },
-  // the NZXT CAM overlay this render is for: 'dual' | 'single' | 'triple' (geometry in cam-layouts.js)
+  // the NZXT CAM overlay this render is for: 'dual' | 'single' | 'triple' | 'full' (geometry in cam-layouts.js;
+  // 'full' = no overlay, CAM's plain GIF mode)
   get CAM() { return CAM; },
   // band() lays soft dark plates where CAM draws its numbers, so they always read
   band(c, strength = 0.9) { CamLayouts.darken(c, CAM, strength, C); },
@@ -105,6 +106,7 @@ async function init(name, theme = 'verde', cam = 'dual') {
   design = window.NeonDesigns[name];
   if (!design) throw new Error(`unknown design ${name}`);
   if (!CamLayouts.LAYOUTS[cam]) throw new Error(`unknown CAM layout ${cam}`);
+  if (cam !== 'dual' && !(design.layouts || []).includes(cam)) throw new Error(`${name} has no ${cam} layout`);
   CAM = cam;
   LOOP = design.loop || 6;
   ({ BASE, ACC, HOT, HOT2, gain, gain2 } = Palette.resolve(theme));
