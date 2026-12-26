@@ -2,10 +2,12 @@
 // Big preview + one selector per variant axis (colour, CAM layout, …) + download button, for one design.
 // Choosing a value finds the variant with that value that keeps the most of the other choices; values that
 // don't exist with the current choices are dimmed (still clickable). The URL hash is the variant's key.
-// A vertical XYZ theme switches the frame to a tall strip beside the controls.
+// A vertical XYZ theme switches the frame to a tall strip beside the controls. Kraken designs play live
+// (Live.astro): switching colour or layout re-colours the running player instead of loading a video.
 import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
+import Live from './Live.astro';
 import { downloadUrl, formatSize } from '../config';
 import { t, type Lang } from '../i18n';
 import { valuesOf, type Design } from '../data/catalog';
@@ -18,22 +20,26 @@ interface Props {
   device: Device;
 }
 const { lang, design, device } = Astro.props;
-const first = design.variants[0];
+const first = design.featured;
 const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
 const client = design.variants.map((v) => ({
-  key: v.key, axes: v.axes, video: v.video, poster: v.poster, file: v.file, size: formatSize(v.bytes),
+  key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, size: formatSize(v.bytes),
   url: downloadUrl(v.file, v.release) ?? '', cam: colourOf(v), tall: v.axes.orientation === 'vertical',
 }));
 const tall = first.axes.orientation === 'vertical';
 const url = downloadUrl(first.file, first.release);
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 ---
-<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-variants={JSON.stringify(client)}>
+<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-variants={JSON.stringify(client)}>
   <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
-    <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
-           aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>
-      <source src={first.video} type="video/mp4" />
-    </video>
+    {first.live ? (
+      <Live src={first.live} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} />
+    ) : (
+      <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
+             aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>
+        <source src={first.video} type="video/mp4" />
+      </video>
+    )}
     {design.cam && <CamMock layout={first.axes.layout} layouts={layouts} color={colourOf(first)} />}
   </div>
 
@@ -47,13 +53,17 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     {design.axes.map((axis) => (
       <div class="choices" role="group" aria-label={AXES[axis]?.label[lang] ?? axis}>
         <span class="label mono">{AXES[axis]?.label[lang] ?? axis}</span>
-        {valuesOf(design, axis).map(({ value, info }) => (
-          <button type="button" class="choice" data-axis={axis} data-value={value}
-                  aria-pressed={first.axes[axis] === value ? 'true' : 'false'}>
-            {info.swatches && <Swatches colors={info.swatches} size={13} />}
-            {info.icon && <LayoutIcon icon={info.icon} size={16} />}
-            <span>{info.label[lang]}</span>
-          </button>
+        {valuesOf(design, axis).map(({ value, info }, i, all) => (
+          <>
+            {/* two-colour themes start on their own row, after the single colours */}
+            {axis === 'colour' && i > 0 && info.swatches?.length === 2 && all[i - 1].info.swatches?.length === 1 && <span class="break" />}
+            <button type="button" class="choice" data-axis={axis} data-value={value}
+                    aria-pressed={first.axes[axis] === value ? 'true' : 'false'}>
+              {info.swatches && <Swatches colors={info.swatches} size={13} />}
+              {info.icon && <LayoutIcon icon={info.icon} size={16} />}
+              <span>{info.label[lang]}</span>
+            </button>
+          </>
         ))}
         {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
       </div>
@@ -67,14 +77,17 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       <span class="btn" aria-disabled="true">{t(lang, 'comingSoon')}</span>
     )}
     <p class="file mono"><span data-out="file">{first.file}</span></p>
+    {first.live && <p class="hint live-note">{t(lang, 'liveNote')}</p>}
   </div>
 </div>
 
 <script>
-  type V = { key: string; axes: Record<string, string>; video: string; poster: string; file: string; size: string; url: string; cam: string; tall: boolean };
+  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; size: string; url: string; cam: string; tall: boolean };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
-    const video = root.querySelector<HTMLVideoElement>('video[data-main]')!;
+    const video = root.querySelector<HTMLVideoElement>('video[data-main]');
+    const live = root.querySelector<HTMLIFrameElement>('iframe[data-live]');
+    const livePoster = root.querySelector<HTMLImageElement>('img[data-live-poster]');
     const frame = root.querySelector<HTMLElement>('[data-frame]')!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-axis]')];
     const link = root.querySelector<HTMLAnchorElement>('a[data-download]');
@@ -84,8 +97,23 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     const camToggle = root.querySelector<HTMLInputElement>('[data-cam-toggle]');
     camToggle?.addEventListener('change', () => cam?.classList.toggle('off', !camToggle.checked));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { video.pause(); video.controls = true; }
-    let cur = variants[0];
+    if (reduce && video) { video.pause(); video.controls = true; }
+    let cur = variants.find((v) => v.key === root.dataset.first) ?? variants[0];
+    // what the live player is showing: its URL's colour and layout, then whatever we last posted
+    const playing = { theme: cur.axes.colour, cam: cur.axes.layout ?? 'dual' };
+    const syncLive = () => {
+      if (!live || !live.dataset.ready) return;
+      const want = { theme: cur.axes.colour, cam: cur.axes.layout ?? 'dual' };
+      if (want.theme === playing.theme && want.cam === playing.cam) return;
+      Object.assign(playing, want);
+      live.contentWindow!.postMessage(want, location.origin);
+    };
+    // the player announces itself once (Layout.astro also fades it in); then catch up with the current choice
+    addEventListener('message', (e) => {
+      if (!live || e.origin !== location.origin || e.source !== live.contentWindow || e.data?.ready !== true) return;
+      live.dataset.ready = '1';
+      syncLive();
+    });
 
     const matches = (v: V, want: Record<string, string>) => Object.keys(want).filter((a) => v.axes[a] === want[a]).length;
     const show = (v: V, updateHash: boolean) => {
@@ -100,11 +128,15 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       }
       root.classList.toggle('is-tall', v.tall);
       frame.classList.toggle('tall', v.tall);
-      if (changed) {
+      if (changed && video) {
         video.poster = v.poster;
         video.querySelector('source')!.src = v.video;
         video.load();
         if (!reduce) video.play().catch(() => {});
+      }
+      if (changed && live) {
+        if (livePoster && !live.dataset.ready) livePoster.src = v.poster;
+        syncLive();
       }
       if (link && v.url) { link.href = v.url; link.download = v.file; }
       if (size) size.textContent = v.size;
@@ -143,6 +175,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .label { width: 100%; color: var(--dim); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; }
   .hint { width: 100%; margin: 0; font-size: 0.82rem; color: var(--dim); }
+  .break { flex-basis: 100%; height: 0; }
   .choice { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.85rem; border-radius: 10px;
     border: 0; cursor: pointer; background: var(--panel-2); color: var(--muted); font: 0.88rem/1 var(--body);
     box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s, opacity 0.15s; }

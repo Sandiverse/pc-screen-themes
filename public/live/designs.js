@@ -1,0 +1,273 @@
+/* Neon designs for the Kraken Elite 360 screen. Each loops seamlessly (see neon.js). */
+(function () {
+'use strict';
+const D = window.NeonDesigns;
+const poly = (c, pts) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); };
+
+/* ═════ 1 · REACTOR — a plasma core in a ring of coils, with orbiting particles and arcs ═════ */
+D.reactor = {
+  loop: 6,
+  scene(c, t, K) {
+    const { C, TAU, g, g2, hot2, spin, wave, phase, deg, arc, ring, font, hash, LOOP } = K;
+    K.dial(c, t);
+    // containment band: three 100° segments, a third of a turn per loop
+    ring(c, 262, 10, g(0.08));
+    for (let k = 0; k < 3; k++) {
+      const a0 = spin(t, 1 / 3) + (k * TAU) / 3, a1 = a0 + deg(100);
+      arc(c, 262, a0, a1, 10, g(0.42)); arc(c, 267.5, a0, a1, 1.2, g(1)); arc(c, 256.5, a0, a1, 1.2, g(1));
+    }
+    // dashed ring, 60 dashes, counter-rotating 30° per loop
+    c.save(); c.translate(C, C); c.rotate(-spin(t, 30 / 360));
+    const per = (240 * TAU) / 60; c.setLineDash([per * 0.5, per * 0.5]);
+    c.beginPath(); c.arc(0, 0, 240, 0, TAU); c.lineWidth = 2; c.strokeStyle = g(0.5); c.stroke(); c.setLineDash([]);
+    c.restore();
+    // readouts between the rings
+    font(c, 13, K.MONO, 400, 3);
+    K.arcText(c, 'CONTAINMENT FIELD STABLE', 214, -Math.PI / 2, g(0.7));
+    K.arcText(c, `CORE OUTPUT ${(98.2 + 0.9 * wave(t, 2)).toFixed(1)}%`, 214, Math.PI / 2, g2(0.8), true);
+    ring(c, 194, 1.2, g(0.5));
+    // ten coils; the ring turns one coil per loop and a light chases round twice
+    const chase = spin(t, 2);
+    for (let i = 0; i < 10; i++) {
+      const a = spin(t, 1 / 10) + (i * TAU) / 10;
+      let d = Math.abs((((a - chase) % TAU) + TAU) % TAU); d = Math.min(d, TAU - d);
+      const b = 0.25 + 0.75 * Math.exp(-d * d * 5);
+      const pt = (r, da) => [C + Math.cos(a + da) * r, C + Math.sin(a + da) * r];
+      poly(c, [pt(122, -deg(10)), pt(162, -deg(8)), pt(162, deg(8)), pt(122, deg(10))]); c.closePath();
+      c.fillStyle = g2(0.1 + 0.5 * b); c.fill(); c.lineWidth = 1.5; c.strokeStyle = g(0.45 + 0.55 * b); c.stroke();
+      poly(c, [pt(131, 0), pt(153, 0)]); c.lineWidth = 2.2; c.strokeStyle = hot2(0.2 + 0.8 * b); c.stroke();
+    }
+    ring(c, 112, 1.5, g(0.8));
+    // the core
+    const R = 62 + 4 * wave(t, 3) + 2 * wave(t, 11);
+    const glow = c.createRadialGradient(C, C, 0, C, C, R * 1.7);
+    glow.addColorStop(0, hot2(0.85)); glow.addColorStop(0.25, hot2(0.5)); glow.addColorStop(0.55, g2(0.4)); glow.addColorStop(1, g2(0));
+    c.fillStyle = glow; c.beginPath(); c.arc(C, C, R * 1.7, 0, TAU); c.fill();
+    for (let i = 0; i < 16; i++) {                       // plasma filaments, two slots per loop
+      const a = spin(t, 1 / 8) + (i * TAU) / 16, w = 0.55 * Math.sin(TAU * 2 * phase(t) + a * 3);
+      c.beginPath(); c.moveTo(C + Math.cos(a) * 8, C + Math.sin(a) * 8);
+      c.quadraticCurveTo(C + Math.cos(a + w) * R * 0.6, C + Math.sin(a + w) * R * 0.6, C + Math.cos(a + w * 0.3) * R * 0.92, C + Math.sin(a + w * 0.3) * R * 0.92);
+      c.lineWidth = 1.5; c.strokeStyle = hot2(0.75); c.stroke();
+    }
+    // three orbits: the set turns half a turn per loop while each particle runs 2.5 laps
+    for (let k = 0; k < 3; k++) {
+      const rot = spin(t, 1 / 2) + k * deg(60), RX = 100, RY = 34;
+      const P = e => { const x = Math.cos(e) * RX, y = Math.sin(e) * RY; return [C + x * Math.cos(rot) - y * Math.sin(rot), C + x * Math.sin(rot) + y * Math.cos(rot)]; };
+      c.save(); c.translate(C, C); c.rotate(rot); c.scale(1, RY / RX); c.beginPath(); c.arc(0, 0, RX, 0, TAU); c.restore();
+      c.lineWidth = 1.2; c.strokeStyle = g2(0.45); c.stroke();
+      const e = spin(t, 2.5) + (k * TAU) / 3;
+      for (let s = 0; s < 12; s++) { poly(c, [P(e - s * 0.07), P(e - (s + 1) * 0.07)]); c.lineWidth = 2.4; c.strokeStyle = g2(0.85 * (1 - s / 12)); c.stroke(); }
+      const [x, y] = P(e); c.fillStyle = hot2(1); c.beginPath(); c.arc(x, y, 3.6, 0, TAU); c.fill();
+    }
+    // arcs from the core to a coil, six strikes per loop
+    const lt = phase(t) * LOOP;
+    for (let k = 0; k < 6; k++) {
+      const ts = ((k + 0.15 + 0.55 * hash(k * 3.1)) / 6) * LOOP, local = lt - ts;
+      if (local < 0 || local > 0.18) continue;
+      const a = spin(t, 1 / 10) + (Math.floor(hash(k * 7.7) * 10) * TAU) / 10, f = Math.floor(local * 25), al = 1 - local / 0.18;
+      const pts = [];
+      for (let s = 0; s <= 7; s++) {
+        const r = (R * 0.9) + (122 - R * 0.9) * (s / 7), j = s === 0 || s === 7 ? 0 : (hash(k * 13 + s * 5 + f * 17) - 0.5) * 0.22;
+        pts.push([C + Math.cos(a + j) * r, C + Math.sin(a + j) * r]);
+      }
+      poly(c, pts); c.lineWidth = 5; c.strokeStyle = g2(0.5 * al); c.stroke(); c.lineWidth = 1.8; c.strokeStyle = hot2(al); c.stroke();
+    }
+  },
+};
+
+/* ═════ 2 · TURBINA — a holographic fan projected from a base ═════ */
+D.turbina = {
+  loop: 6,
+  scene(c, t, K) {
+    const { C, TAU, g, g2, hot, hot2, spin, wave, phase, deg, font, hash } = K;
+    K.dial(c, t);
+    const tilt = deg(32), F = 1000, CY0 = 282;
+    const P = (x, y) => { const yy = y * Math.cos(tilt), zz = y * Math.sin(tilt), k = F / (F + zz); return [C + x * k, CY0 + yy * k]; };
+    const polar = (r, a) => P(Math.cos(a) * r, Math.sin(a) * r);
+    const circle = (r, n = 120) => poly(c, Array.from({ length: n + 1 }, (_, i) => polar(r, (i / n) * TAU)));
+    // projector base and light cone
+    const BY = 548;
+    const [lx, ly] = polar(234, Math.PI), [rx, ry] = polar(234, 0);
+    const cone = c.createLinearGradient(0, BY, 0, CY0);
+    cone.addColorStop(0, g2(0.16)); cone.addColorStop(1, g2(0));
+    poly(c, [[C - 104, BY], [lx, ly], [rx, ry], [C + 104, BY]]); c.closePath(); c.fillStyle = cone; c.fill();
+    for (let i = 0; i <= 8; i++) {
+      const u = i / 8; poly(c, [[C - 104 + 208 * u, BY], polar(234, Math.PI - Math.PI * u)]);
+      c.lineWidth = 1; c.strokeStyle = g2(0.12 + 0.08 * Math.sin(TAU * 2 * phase(t) + i)); c.stroke();
+    }
+    for (const [rx2, ry2, a] of [[124, 20, 0.85], [96, 15, 0.5], [64, 10, 0.35]]) { c.beginPath(); c.ellipse(C, BY, rx2, ry2, 0, 0, TAU); c.lineWidth = 2; c.strokeStyle = g(a); c.stroke(); }
+    c.beginPath(); c.ellipse(C, BY, 64, 10, 0, 0, TAU); c.fillStyle = g2(0.25 + 0.1 * wave(t, 4)); c.fill();
+    // shroud, ticks and mounting tabs
+    circle(234); c.lineWidth = 2.6; c.strokeStyle = g(0.9); c.stroke();
+    circle(246); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke();
+    for (let i = 0; i < 72; i++) { const a = (i / 72) * TAU; poly(c, [polar(234, a), polar(i % 6 ? 240 : 246, a)]); c.lineWidth = 1; c.strokeStyle = g(0.5); c.stroke(); }
+    for (let k = 0; k < 4; k++) {
+      const a = deg(45 + k * 90), d = deg(4);
+      poly(c, [polar(246, a - d), polar(262, a - d), polar(262, a + d), polar(246, a + d)]); c.closePath();
+      c.fillStyle = g(0.25); c.fill(); c.lineWidth = 1.5; c.strokeStyle = g(0.8); c.stroke();
+    }
+    // nine blades, three turns per loop, with two motion ghosts
+    const rot = spin(t, 3), r0 = 50, r1 = 220;
+    const sweep = r => 0.62 * Math.pow((r - r0) / (r1 - r0), 1.2), width = r => deg(17) + deg(9) * ((r - r0) / (r1 - r0));
+    for (const [ghost, al] of [[2, 0.18], [1, 0.35], [0, 1]]) {
+      for (let b = 0; b < 9; b++) {
+        const th = rot - ghost * deg(4.5) + (b * TAU) / 9, pts = [];
+        for (let r = r0; r <= r1; r += 10) pts.push(polar(r, th + sweep(r)));
+        for (let s = 0; s <= 4; s++) pts.push(polar(r1, th + sweep(r1) + (width(r1) * s) / 4));
+        for (let r = r1; r >= r0; r -= 10) pts.push(polar(r, th + sweep(r) + width(r)));
+        poly(c, pts); c.closePath();
+        c.fillStyle = g(0.1 * al); c.fill(); c.lineWidth = ghost ? 1 : 1.6; c.strokeStyle = g(0.9 * al); c.stroke();
+        if (!ghost) for (const r of [100, 145, 190]) { poly(c, [polar(r, th + sweep(r) + deg(1)), polar(r, th + sweep(r) + width(r) - deg(1))]); c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(); }
+      }
+    }
+    // hub and bolts
+    circle(50, 60); c.lineWidth = 2; c.strokeStyle = g(0.9); c.stroke();
+    circle(38, 60); c.lineWidth = 1; c.strokeStyle = g(0.6); c.stroke();
+    circle(18, 40); c.fillStyle = g2(0.45); c.fill(); c.lineWidth = 1.6; c.strokeStyle = hot2(0.9); c.stroke();
+    for (let k = 0; k < 6; k++) { const [x, y] = polar(28, rot + (k * TAU) / 6); c.fillStyle = hot2(0.9); c.beginPath(); c.arc(x, y, 3, 0, TAU); c.fill(); }
+    // airflow spiralling out, two cycles per loop
+    for (let i = 0; i < 46; i++) {
+      const u = (hash(i) + phase(t) * 2) % 1, a = hash(i + 7) * TAU;
+      const at = uu => polar(70 + uu * 170, a - uu * 1.5);
+      poly(c, [at(Math.max(0, u - 0.07)), at(u)]); c.lineWidth = 1.6; c.strokeStyle = g2(0.85 * Math.sin(Math.PI * u)); c.stroke();
+    }
+    // readouts
+    font(c, 15, K.TITLE, 700, 5); c.textAlign = 'center'; c.fillStyle = hot(0.92); c.fillText('TURBINE ONLINE', C + 2, 62);
+    font(c, 10, K.MONO, 400, 3); c.fillStyle = g(0.6);
+    c.textAlign = 'right'; c.fillText('ROTOR', C - 140, 530); c.textAlign = 'left'; c.fillText('AIRFLOW', C + 140, 530);
+    font(c, 20, K.TITLE, 700, 1); c.fillStyle = g2(0.95);
+    c.textAlign = 'right'; c.fillText(`${Math.round(2400 + 22 * wave(t, 3) + 7 * wave(t, 7))}`, C - 140, 556);
+    c.textAlign = 'left'; c.fillText(`${(98 + 1.5 * wave(t, 2)).toFixed(1)}`, C + 140, 556);
+    font(c, 10, K.MONO, 400, 3); c.fillStyle = g(0.6);
+    c.textAlign = 'right'; c.fillText('RPM', C - 140, 572); c.textAlign = 'left'; c.fillText('CFM', C + 140, 572);
+    c.textAlign = 'left';
+  },
+};
+
+/* ═════ 3 · RETINA — a biometric scan; the blink at the loop seam restarts it ═════ */
+D.retina = {
+  loop: 6,
+  init(K) {
+    this.fibers = Array.from({ length: 260 }, (_, i) => ({ a: (i / 260) * K.TAU + K.hash(i) * 0.02, r1: 108 + K.hash(i + 3) * 26, al: 0.22 + K.hash(i + 9) * 0.5, ph: K.hash(i + 21) * K.TAU }));
+  },
+  scene(c, t, K) {
+    const { C, TAU, g, g2, hot, hot2, spin, wave, phase, deg, arc, ring, font, hash, prog, clamp, LOOP } = K;
+    const lt = phase(t) * LOOP, ph = phase(t);
+    K.dial(c, t);
+    for (let k = 0; k < 4; k++) {                      // outer mechanism, a quarter turn per loop
+      const a0 = spin(t, 1 / 4) + (k * TAU) / 4, a1 = a0 + deg(58);
+      arc(c, 276, a0, a1, 6, g(0.4)); arc(c, 280, a0, a1, 1, g(1)); arc(c, 272, a0, a1, 1, g(1));
+    }
+    ring(c, 262, 1, g(0.3));
+    // the blink (last half second) covers the scan restarting
+    const bl = prog(lt, LOOP - 0.5, LOOP), open = 1 - 0.97 * Math.sin(Math.PI * bl);
+    const W2 = 232, up = 300 * open, dn = 270 * open;
+    const eye = new Path2D(); eye.moveTo(C - W2, C); eye.quadraticCurveTo(C, C - up, C + W2, C); eye.quadraticCurveTo(C, C + dn, C - W2, C); eye.closePath();
+    c.save(); c.clip(eye);
+    for (const r of [165, 195, 225]) ring(c, r, 1, g(0.09));
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU; poly(c, [[C + Math.cos(a) * 145, C + Math.sin(a) * 145], [C + Math.cos(a) * 240, C + Math.sin(a) * 240]]); c.lineWidth = 1; c.strokeStyle = g(0.06); c.stroke(); }
+    const pupil = 44 + 9 * wave(t, 1, -Math.PI / 2) + 2 * wave(t, 5);
+    for (const f of this.fibers) {
+      poly(c, [[C + Math.cos(f.a) * (pupil + 5), C + Math.sin(f.a) * (pupil + 5)], [C + Math.cos(f.a) * f.r1, C + Math.sin(f.a) * f.r1]]);
+      c.lineWidth = 1; c.strokeStyle = g(f.al * (0.75 + 0.25 * Math.sin(TAU * 3 * ph + f.ph))); c.stroke();
+    }
+    const col = []; for (let i = 0; i <= 120; i++) { const a = (i / 120) * TAU, r = 80 + 4 * Math.sin(a * 9) + 2 * Math.sin(a * 23); col.push([C + Math.cos(a) * r, C + Math.sin(a) * r]); }
+    poly(c, col); c.lineWidth = 1.5; c.strokeStyle = g(0.6); c.stroke();
+    ring(c, 136, 3, g(0.9)); ring(c, 144, 1, g(0.4));
+    c.fillStyle = '#000'; c.beginPath(); c.arc(C, C, pupil, 0, TAU); c.fill();
+    ring(c, pupil, 2, hot2(0.9));
+    arc(c, pupil + 16, deg(-150), deg(-118), 3, hot(0.75));
+    // scan line, two sweeps per loop
+    const sy = C + 150 * Math.sin(TAU * 2 * ph), sa = 1 - clamp(Math.sin(Math.PI * bl) * 1.5);
+    const band = c.createLinearGradient(0, sy - 18, 0, sy + 18);
+    band.addColorStop(0, g2(0)); band.addColorStop(0.5, g2(0.3 * sa)); band.addColorStop(1, g2(0));
+    c.fillStyle = band; c.fillRect(C - 240, sy - 18, 480, 36);
+    poly(c, [[C - 240, sy], [C + 240, sy]]); c.lineWidth = 1.6; c.strokeStyle = hot2(0.9 * sa); c.stroke();
+    c.restore();
+    // lids
+    c.lineWidth = 2.6; c.strokeStyle = g(0.95); c.stroke(eye);
+    const outer = new Path2D(); outer.moveTo(C - W2 - 14, C + 4); outer.quadraticCurveTo(C, C - up - 40, C + W2 + 14, C + 4);
+    c.lineWidth = 1; c.strokeStyle = g(0.35); c.stroke(outer);
+    for (let i = 1; i < 14; i++) {
+      const s = 0.12 + (i / 14) * 0.76, x = (1 - s) * (1 - s) * (C - W2) + 2 * (1 - s) * s * C + s * s * (C + W2), y = 2 * (1 - s) * s * (C - up) + (1 - 2 * (1 - s) * s) * C;
+      const tx = 2 * (1 - s) * (C - (C - W2)) + 2 * s * ((C + W2) - C), ty = 2 * (1 - s) * ((C - up) - C) + 2 * s * (C - (C - up)), tl = Math.hypot(tx, ty);
+      poly(c, [[x, y], [x + (ty / tl) * 10, y - (tx / tl) * 10]]); c.lineWidth = 1.5; c.strokeStyle = g(0.6); c.stroke();
+    }
+    // reticle that locks on twice per loop
+    const sp = x => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-7 * x) * Math.cos(13 * x));
+    let sc = 1.3;
+    if (lt >= 0.6) sc = 1.3 - 0.3 * sp(prog(lt, 0.6, 1.3));
+    if (lt >= 2.5) sc = 1.0 + 0.12 * prog(lt, 2.5, 2.85);
+    if (lt >= 3.0) sc = 1.12 - 0.12 * sp(prog(lt, 3.0, 3.7));
+    if (lt >= 5.2) sc = 1.0 + 0.3 * prog(lt, 5.2, 5.55);
+    const hs = 168 * sc, arm = 28;
+    c.lineWidth = 2.6; c.strokeStyle = g2(0.95);
+    for (const [sx, sy2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const x = C + sx * hs, y = C + sy2 * hs;
+      poly(c, [[x - sx * arm, y], [x, y], [x, y - sy2 * arm]]); c.stroke();
+    }
+    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) { poly(c, [[C + dx * (hs - 8), C + dy * (hs - 8)], [C + dx * (hs + 10), C + dy * (hs + 10)]]); c.lineWidth = 2; c.strokeStyle = g2(0.7); c.stroke(); }
+    // readouts
+    const shut = LOOP - 0.25, fade = 1 - clamp(Math.sin(Math.PI * bl) * 1.5), p = lt >= shut ? 0 : prog(lt, 0.3, 3.8);
+    c.textAlign = 'center';
+    font(c, 15, K.TITLE, 700, 5); c.fillStyle = hot(0.92); c.fillText('BIOMETRIC SCAN', C + 2, C - 226);
+    if (lt < 3.9 || lt >= shut) {
+      font(c, 14, K.MONO, 400, 3); c.fillStyle = g2(0.9 * fade); c.fillText(`SCANNING ${String(Math.floor(p * 100)).padStart(2, '0')}%`, C + 2, C + 222);
+      c.strokeStyle = g(0.55 * fade); c.lineWidth = 1; c.strokeRect(C - 100, C + 234, 200, 7);
+      c.fillStyle = g2(0.95 * fade); c.fillRect(C - 98, C + 236, 196 * p, 3);
+    } else {
+      font(c, 14, K.TITLE, 700, 3); c.fillStyle = hot2(0.95 * fade); c.fillText('IDENTITY CONFIRMED', C + 2, C + 222);
+      font(c, 13, K.MONO, 400, 4); c.fillStyle = g2((Math.floor(lt * 6) % 2 ? 0.45 : 1) * fade); c.fillText('ACCESS GRANTED', C + 2, C + 244);
+    }
+    font(c, 11, K.MONO, 400, 2); c.fillStyle = g(0.6);
+    c.textAlign = 'left';
+    const hex = Math.floor(hash(Math.floor(ph * 50)) * 0xffff).toString(16).toUpperCase().padStart(4, '0');
+    [['IRIS 260 PTS'], [`ID 0x${hex}`], [`MATCH ${(p * 99.7).toFixed(1)}%`]].forEach(([s], i) => c.fillText(s, C - 250, C - 112 + i * 18));
+    c.textAlign = 'right';
+    [[`PUPIL ${(pupil / 11).toFixed(1)}MM`], ['L-EYE']].forEach(([s], i) => c.fillText(s, C + 244, C + 86 + i * 18));
+    c.textAlign = 'left';
+  },
+};
+
+/* ═════ 4 · TÚNEL — an endless twisting hexagon tunnel ═════ */
+D.tunel = {
+  loop: 6,
+  scene(c, t, K) {
+    const { C, TAU, g, g2, hot2, spin, wave, phase, deg, font } = K;
+    const N = 18, STEPS = 3, rMin = 5, rMax = 560, ph = phase(t);
+    const radius = u => rMin * Math.pow(rMax / rMin, u), twist = u => spin(t, 1 / 6) + (1 - u) * deg(120);
+    const alpha = u => Math.pow(u, 1.35);
+    const vert = (u, k, r = radius(u)) => [C + Math.cos(twist(u) + (k * TAU) / 6) * r, C + Math.sin(twist(u) + (k * TAU) / 6) * r];
+    const glow = c.createRadialGradient(C, C, 0, C, C, 90);
+    glow.addColorStop(0, hot2(0.45)); glow.addColorStop(1, g2(0));
+    c.fillStyle = glow; c.beginPath(); c.arc(C, C, 90, 0, TAU); c.fill();
+    // star streaks, four passes per loop
+    for (let i = 0; i < 70; i++) {
+      const u = (K.hash(i) + ph * 4) % 1, a = K.hash(i + 11) * TAU, r1 = 8 * Math.pow(45, u), r0 = 8 * Math.pow(45, Math.max(0, u - 0.05));
+      poly(c, [[C + Math.cos(a) * r0, C + Math.sin(a) * r0], [C + Math.cos(a) * r1, C + Math.sin(a) * r1]]);
+      c.lineWidth = 1 + u * 1.5; c.strokeStyle = g2(0.8 * u * u); c.stroke();
+    }
+    const us = Array.from({ length: N }, (_, i) => ((i + ph * STEPS) / N) % 1).sort((a, b) => a - b);
+    // the six spiral rails, through every ring's corners
+    for (let k = 0; k < 6; k++) for (let i = 1; i < us.length; i++) {
+      const a = us[i - 1], b = us[i];
+      poly(c, [vert(a, k), vert(b, k)]); c.lineWidth = 0.5 + b * 2.2; c.strokeStyle = g2(0.55 * alpha(b)); c.stroke();
+    }
+    // the rings
+    for (const u of us) {
+      const r = radius(u);
+      poly(c, Array.from({ length: 7 }, (_, k) => vert(u, k % 6, r))); c.lineWidth = 0.6 + u * 4; c.strokeStyle = g(0.95 * alpha(u)); c.stroke();
+      poly(c, Array.from({ length: 7 }, (_, k) => vert(u, k % 6, r * 0.93))); c.lineWidth = 0.6 + u; c.strokeStyle = g(0.3 * alpha(u)); c.stroke();
+    }
+    // two light pulses racing through, twice as fast as the rings
+    for (let j = 0; j < 2; j++) {
+      const u = (ph * 2 + j / 2) % 1;
+      poly(c, Array.from({ length: 7 }, (_, k) => vert(u, k % 6))); c.lineWidth = 2 + u * 7; c.strokeStyle = hot2(0.95 * alpha(u)); c.stroke();
+    }
+    K.dial(c, t);
+    font(c, 13, K.MONO, 400, 4);
+    K.arcText(c, 'HYPERSPACE CORRIDOR', 280, -Math.PI / 2, g(0.75));
+    K.arcText(c, `VELOCITY ${(0.92 + 0.03 * wave(t, 2)).toFixed(2)} C`, 280, Math.PI / 2, g2(0.8), true);
+  },
+};
+})();

@@ -1,0 +1,27 @@
+---
+// A Kraken design playing live in the browser, over its poster. The player is kraken-elite-360/play.html,
+// copied to /live/ with the engines, so the preview is the GIF itself, sharp and in any colour.
+//   mode 'auto':  loads and plays right away (detail page, hero).
+//   mode 'hover': loads on hover/focus with a mouse, or while on screen with touch, and pauses when it leaves
+//                 (cards). Reduced motion: hover previews stay posters, auto ones show a still frame.
+// The iframe fades in once its first frame is drawn (Layout.astro listens for { ready }). The picker switches
+// colour and layout by posting { theme, cam } to the iframe ([data-live]).
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  mode?: 'auto' | 'hover';
+}
+const { src, poster, label, mode = 'auto' } = Astro.props;
+---
+<img class="live-poster" data-live-poster src={poster} alt="" width="480" height="480"
+     loading={mode === 'hover' ? 'lazy' : 'eager'} decoding="async" />
+{mode === 'auto'
+  ? <iframe class="live" data-live="auto" src={src} title={label} tabindex="-1"></iframe>
+  : <iframe class="live" data-live="hover" data-src={src} title={label} tabindex="-1"></iframe>}
+
+<style>
+  .live { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent;
+    opacity: 0; transition: opacity 0.35s; pointer-events: none; color-scheme: normal; }
+  .live:global(.on) { opacity: 1; }
+</style>

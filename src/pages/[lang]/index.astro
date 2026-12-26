@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import CamMock from '../../components/CamMock.astro';
+import Live from '../../components/Live.astro';
 import { counts, designsOf } from '../../data/catalog';
 import { camColor, axisValue } from '../../data/axes';
 import { DEVICES } from '../../data/devices';
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.variants[0];
+const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.featured;
 // the horizontal purple + green J.A.R.V.I.S. (the design also has vertical variants, which don't fit this frame)
 const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants
   .filter((v) => v.axes.orientation !== 'vertical')
@@ -35,7 +36,9 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
     <div class="visual" aria-hidden="true">
       {heroRound && (
         <div class="round hero-round">
-          <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>
+          {heroRound.live
+            ? <Live src={heroRound.live} poster={heroRound.poster} label="J.A.R.V.I.S." />
+            : <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>}
           <CamMock layout={heroRound.axes.layout ?? 'dual'} color={camColor(axisValue('colour', heroRound.axes.colour).swatches)} />
         </div>
       )}

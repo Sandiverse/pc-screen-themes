@@ -30,8 +30,8 @@ export const ui = {
   heroKicker: { en: 'Neon themes · free downloads', es: 'Temas neón · descargas gratis' },
   heroTitle: { en: 'Animated themes for PC monitoring screens', es: 'Temas animados para pantallas de monitoreo de PC' },
   heroText: {
-    en: 'Seamless looping themes for the NZXT Kraken Elite 360 pump screen and the XYZ VIEW PRO MSD901 strip, in neon green, purple and cyan.',
-    es: 'Temas con loop perfecto para la pantalla de la bomba del NZXT Kraken Elite 360 y la pantalla alargada XYZ VIEW PRO MSD901, en verde, morado y cian neón.',
+    en: 'Seamless looping themes for the NZXT Kraken Elite 360 pump screen and the XYZ VIEW PRO MSD901 strip, in neon colours: green, purple, cyan, red, orange, pink and more.',
+    es: 'Temas con loop perfecto para la pantalla de la bomba del NZXT Kraken Elite 360 y la pantalla alargada XYZ VIEW PRO MSD901, en colores neón: verde, morado, cian, rojo, naranja, rosa y más.',
   },
   statKraken: { en: '{designs} designs · {files} GIFs', es: '{designs} diseños · {files} GIFs' },
   statXyz: { en: '{designs} designs · {files} themes', es: '{designs} diseños · {files} temas' },
@@ -86,6 +86,10 @@ export const ui = {
   copy: { en: 'Copy', es: 'Copiar' },
   copied: { en: 'Copied', es: 'Copiado' },
   playPreview: { en: 'Animated preview of {name}', es: 'Vista previa animada de {name}' },
+  liveNote: {
+    en: 'Live preview: the design runs in your browser exactly as it does in the GIF.',
+    es: 'Vista previa en vivo: el diseño corre en tu navegador tal como en el GIF.',
+  },
 
   krakenSteps: {
     en: [

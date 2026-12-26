@@ -1,0 +1,23 @@
+{
+ "kraken": {
+  "jarvis": "morado-verde",
+  "reactor": "azul-cyan",
+  "turbina": "rojo-naranja",
+  "retina": "rojo",
+  "tunel": "morado-rosa",
+  "jarvis-temp": "morado",
+  "reactor-temp": "azul-naranja",
+  "turbina-temp": "blanco-cyan",
+  "tunel-temp": "morado-cyan",
+  "medidores": "naranja",
+  "dividida": "blanco-rojo",
+  "orbita": "azul",
+  "monitor": "blanco",
+  "synthwave": "rosa-cyan",
+  "terminal": "ambar",
+  "codigo": "cyan",
+  "lluvia": "verde",
+  "git": "rosa",
+  "chip": "cyan-verde"
+ }
+}

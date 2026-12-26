@@ -19,10 +19,10 @@ const lang = Astro.params.lang as Lang;
 const device = deviceById(design.device);
 const name = design.name[lang];
 const group = device.groups?.find((g) => g.id === design.group);
-const first = design.variants[0];
+const first = design.featured;
 const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id).slice(0, device.shape === 'round' ? 4 : 2);
 ---
-<Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.poster}>
+<Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
   <article class="wrap page">
     <a class="back mono" href={href(lang) + `#${device.id}`}>← {t(lang, 'allThemes')}</a>
     <header>

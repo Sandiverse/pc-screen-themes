@@ -2,6 +2,7 @@
 // its value on each axis; the detail page shows one selector per axis that has more than one value.
 // A new kind of variant = one entry here (plus files whose `axes` use it).
 import type { Text } from '../i18n';
+import manifest from './manifest.json';
 
 export interface AxisValue {
   label: Text;
@@ -17,34 +18,50 @@ export interface Axis {
   values: Record<string, AxisValue>;
 }
 
-const HEX: Record<string, string> = { verde: '#39ff14', morado: '#9400ff', cyan: '#00ffff' };
+// Kraken colours and themes come from kraken-elite-360/palette.js, through the manifest
+const PALETTE = (manifest as { palette?: { colors: Record<string, string>; themes: Record<string, string[]>; order: string[] } })
+  .palette ?? { colors: {}, themes: {}, order: [] };
+const HEX = PALETTE.colors;
+const NAME: Record<string, [string, string]> = {
+  verde: ['Green', 'Verde'], morado: ['Purple', 'Morado'], cyan: ['Cyan', 'Cian'], rojo: ['Red', 'Rojo'],
+  naranja: ['Orange', 'Naranja'], ambar: ['Amber', 'Ámbar'], rosa: ['Pink', 'Rosa'], azul: ['Blue', 'Azul'],
+  blanco: ['White', 'Blanco'],
+};
+// how the colour selector lists them: single colours along the spectrum, then the two-colour themes
+const ORDER = [
+  'verde', 'cyan', 'azul', 'morado', 'rosa', 'rojo', 'naranja', 'ambar', 'blanco',
+  'morado-verde', 'morado-cyan', 'cyan-verde', 'morado-rosa', 'rosa-cyan', 'azul-cyan', 'azul-naranja',
+  'rojo-naranja', 'blanco-rojo', 'blanco-cyan',
+];
 
-/** Swatch colours for a colour key such as 'morado-verde' (structure, then live parts). */
+/** Swatch colours for a theme such as 'morado-verde' (structure, then live parts). */
 export function swatches(key: string): string[] {
-  return key.split('-').map((c) => HEX[c] ?? '#888');
+  const [a, b] = PALETTE.themes[key] ?? key.split('-');
+  return (a === b || !b ? [a] : [a, b]).map((c) => HEX[c] ?? '#888');
 }
 
-/** Colour for the sample CAM temperatures: the live colour, purple lightened to stay readable. */
+/** Colour for the sample CAM temperatures: the live colour, lifted toward white if it reads dark. */
 export function camColor(colors: string[] = []): string {
-  const live = colors.at(-1) ?? HEX.verde;
-  return live === HEX.morado ? '#c08bff' : live;
+  const live = colors.at(-1) ?? '#39ff14';
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(live.slice(i, i + 2), 16));
+  if (0.2126 * r + 0.7152 * g + 0.0722 * b >= 110) return live;
+  return `rgb(${[r, g, b].map((v) => Math.round(v + (255 - v) * 0.45)).join(',')})`;
 }
 
-const colour = (en: string, es: string, key: string): AxisValue => ({ label: { en, es }, swatches: swatches(key) });
+function themeValue(key: string): AxisValue {
+  const parts = PALETTE.themes[key] ?? key.split('-');
+  const names = (parts[0] === parts[1] ? [parts[0]] : parts).map((c) => NAME[c] ?? [c, c]);
+  const label = (i: 0 | 1) => names.map((n, j) => (j ? n[i].toLowerCase() : n[i])).join(' + ');
+  return { label: { en: label(0), es: label(1) }, swatches: swatches(key) };
+}
+const THEME_KEYS = [...ORDER.filter((k) => k in PALETTE.themes), ...PALETTE.order.filter((k) => !ORDER.includes(k))];
 
 export const AXES: Record<string, Axis> = {
   colour: {
     id: 'colour',
     label: { en: 'Colour', es: 'Color' },
-    order: ['verde', 'morado', 'cyan', 'morado-verde', 'morado-cyan', 'cyan-verde'],
-    values: {
-      verde: colour('Green', 'Verde', 'verde'),
-      morado: colour('Purple', 'Morado', 'morado'),
-      cyan: colour('Cyan', 'Cian', 'cyan'),
-      'morado-verde': colour('Purple + green', 'Morado + verde', 'morado-verde'),
-      'morado-cyan': colour('Purple + cyan', 'Morado + cian', 'morado-cyan'),
-      'cyan-verde': colour('Cyan + green', 'Cian + verde', 'cyan-verde'),
-    },
+    order: THEME_KEYS,
+    values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
   },
   layout: {
     id: 'layout',

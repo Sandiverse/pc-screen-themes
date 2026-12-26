@@ -1,6 +1,9 @@
 // Designs: names and descriptions (en/es) per device, joined with the generated manifest (files, axes,
 // releases, previews). A design's variants are every manifest file with its device + design id.
+// featured.json picks, per design, the variant that cards and the detail page open on (a variant key or a
+// colour); scripts/build_assets.py reads it too, for each design's social-preview image.
 import manifest from './manifest.json';
+import featured from './featured.json';
 import type { Text } from '../i18n';
 import { AXIS_ORDER, axisValue, valueRank, type AxisValue } from './axes';
 import type { DeviceId } from './devices';
@@ -11,8 +14,10 @@ export interface Variant {
   file: string;
   bytes: number;
   release: string; // GitHub release tag that holds this file's newest copy
-  video: string;
+  video?: string; // preview video (XYZ)
+  live?: string; // live player URL (Kraken: /live/play.html?design=…&theme=…&cam=…)
   poster: string;
+  og?: string; // social-preview image (JPEG), on a design's featured file
   seconds?: number;
 }
 
@@ -26,10 +31,12 @@ interface DesignDef {
   blurb: Text;
   fields?: Field[]; // live data the screen's app fills in (XYZ)
   values?: Record<string, Record<string, AxisValue>>; // this design's own axis value labels/swatches
+  featured?: string; // variant key or colour to show first (default: the first variant)
 }
 
 export interface Design extends DesignDef {
   variants: Variant[];
+  featured: Variant;
   axes: string[]; // axes with more than one value: one selector each
   cam: boolean; // comes in NZXT CAM layouts
 }
@@ -42,8 +49,10 @@ interface ManifestFile {
   bytes: number;
   sha256: string;
   release: string;
-  video: string;
+  video?: string;
+  live?: string;
   poster: string;
+  og?: string;
   seconds?: number;
 }
 
@@ -54,8 +63,9 @@ export interface CamItem {
 export const CAM_LAYOUTS = manifest.cam as Record<string, { name: string; mock: CamItem[] }>;
 
 const ALL: Field[] = ['fieldClock', 'fieldDate', 'fieldCpu', 'fieldGpu', 'fieldNames', 'fieldRam', 'fieldNet'];
+const FEATURED = featured as Record<string, Record<string, string>>;
 const k = (id: string, group: string, en: [string, string], es: [string, string]): DesignDef =>
-  ({ id, device: 'kraken', group, name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] } });
+  ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] } });
 
 const DEFS: DesignDef[] = [
   // ── NZXT Kraken Elite 360 ──
@@ -162,10 +172,12 @@ function build(def: DesignDef): Design {
   });
   const variants: Variant[] = files.map((f) => ({
     key: present.map((a) => f.axes[a]).join('.'),
-    axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, poster: f.poster, seconds: f.seconds,
+    axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
+    og: f.og, seconds: f.seconds,
   }));
   const axes = present.filter((a) => new Set(files.map((f) => f.axes[a])).size > 1);
-  return { ...def, variants, axes, cam: present.includes('layout') };
+  const featured = variants.find((v) => v.key === def.featured) ?? variants.find((v) => v.axes.colour === def.featured) ?? variants[0];
+  return { ...def, variants, featured, axes, cam: present.includes('layout') };
 }
 
 export const DESIGNS: Design[] = DEFS.map(build).filter((d) => d.variants.length > 0);

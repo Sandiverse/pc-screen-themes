@@ -44,9 +44,19 @@ if [ "$MODE" = publish ]; then
 fi
 
 [ -f "$NOTES" ] || { echo "missing $NOTES"; exit 1; }
-if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  gh release upload "$TAG" "$DIR"/* --repo "$REPO" --clobber
-else
-  gh release create "$TAG" "$DIR"/* --repo "$REPO" --draft --target main --title "$TAG" --notes-file "$NOTES"
+if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+  gh release create "$TAG" --repo "$REPO" --draft --target main --title "$TAG" --notes-file "$NOTES" >/dev/null
 fi
+# upload what the release lacks (missing, or a different size), 50 files per call: a release can hold
+# hundreds of GIFs, more than one command line takes, and a rerun after a failure resumes where it stopped
+have=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "\(.name) \(.size)"')
+todo=()
+for f in "$DIR"/*; do
+  grep -qxF "$(basename "$f") $(stat -c %s "$f")" <<< "$have" || todo+=("$f")
+done
+echo "${#todo[@]} of $(ls "$DIR" | wc -l) files to upload"
+for ((i = 0; i < ${#todo[@]}; i += 50)); do
+  gh release upload "$TAG" "${todo[@]:i:50}" --repo "$REPO" --clobber
+  echo "  uploaded $(( i + 50 < ${#todo[@]} ? i + 50 : ${#todo[@]} )) / ${#todo[@]}"
+done
 gh release view "$TAG" --repo "$REPO" --json isDraft,assets --jq '"draft=\(.isDraft) assets=\(.assets | length)"'

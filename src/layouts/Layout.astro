@@ -91,6 +91,42 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           videos.forEach((v) => io.observe(v));
         }
       }
+
+      // Live Kraken previews (Live.astro): fade each player in after its first frame. Hover players load on
+      // first hover (or when on screen, with touch) and get play/pause messages; until a player is ready,
+      // the latest wish waits and is sent with its ready message.
+      const wish = new Map<HTMLIFrameElement, boolean>();
+      const frames = () => [...document.querySelectorAll<HTMLIFrameElement>('iframe.live')];
+      addEventListener('message', (e) => {
+        if (e.origin !== location.origin || !e.data || e.data.ready !== true) return;
+        const f = frames().find((x) => x.contentWindow === e.source);
+        if (!f) return;
+        f.classList.add('on');
+        f.dataset.ready = '1';
+        if (wish.has(f)) f.contentWindow!.postMessage({ play: wish.get(f) }, location.origin);
+      });
+      const want = (f: HTMLIFrameElement, play: boolean) => {
+        wish.set(f, play);
+        if (!f.getAttribute('src')) { if (play) f.src = f.dataset.src!; return; }
+        if (f.dataset.ready) f.contentWindow!.postMessage({ play }, location.origin);
+      };
+      if (!reduce) {
+        const hoverFrames = frames().filter((f) => f.dataset.live === 'hover');
+        if (hover) {
+          for (const f of hoverFrames) {
+            const card = f.closest<HTMLElement>('[data-card-root]') ?? f;
+            card.addEventListener('pointerenter', () => want(f, true));
+            card.addEventListener('pointerleave', () => want(f, false));
+            card.addEventListener('focusin', () => want(f, true));
+            card.addEventListener('focusout', () => want(f, false));
+          }
+        } else {
+          const io = new IntersectionObserver((entries) => {
+            for (const e of entries) want(e.target as HTMLIFrameElement, e.isIntersecting);
+          }, { threshold: 0.6 });
+          hoverFrames.forEach((f) => io.observe(f));
+        }
+      }
     </script>
   </body>
 </html>

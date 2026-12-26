@@ -20,12 +20,13 @@ Node 22.23 or newer (Astro 7).
 
 ## Downloads and versions
 
-The site only hosts light previews (`public/previews/`, ~18 MB). The downloads (GIFs and `.vmax`) are assets of
+The site only hosts light previews (`public/previews/`) and the live player (`public/live/`). The downloads (GIFs and `.vmax`) are assets of
 this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/releases), and each button links to
 `releases/download/<release>/<file>`, where `<release>` is the release that holds that file's newest copy
 (recorded in `src/data/manifest.json` together with the file's SHA-256).
 
-- `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts.
+- `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts; `v1.13.0`
+  adds the Kraken designs in 13 new colours (830 GIFs).
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
@@ -58,7 +59,12 @@ npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files in
 ```
 
 - Previews are only rebuilt when missing or older than their sources.
-- Kraken: a 480×480 mp4 and a webp poster per GIF. Files named `<design>-<colour>[-<layout>].gif`; designs made for CAM's numbers get a `layout` axis (plain names are `dual`).
+- Kraken: the previews play live. `public/live/` is a copy of the renderer's engines plus `play.html`, which
+  plays one design in any colour and CAM layout, exactly as the GIF is recorded; the page embeds it and switches
+  colour or layout with `postMessage`. Each GIF also gets a 480×480 AVIF poster (4:4:4, so thin purple text stays
+  sharp), and each design's featured file a JPEG for social previews. Files are named
+  `<design>-<colour>[-<layout>].gif`; designs made for CAM's numbers get a `layout` axis (plain names are `dual`).
+  The colours and their swatches come from the renderer's `palette.js`.
 - XYZ: the theme's background video with its sample values composited on top (the values layer comes from
   the theme's own generator), at 1280×308, plus a poster.
 
@@ -71,7 +77,9 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 | `src/data/devices.ts` | The screens: name, preview shape (`round` / `strip`), intro text, optional groups, download label, specs |
 | `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple), with labels, swatches and icons |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
-| `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release` and previews, plus CAM's overlay geometry |
+| `src/data/featured.json` | The variant each design's card and page open on (also used for its social-preview image) |
+| `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release` and previews, plus CAM's overlay geometry and the Kraken palette |
+| `public/live/` | Generated: the Kraken live player and engines (`play.html`, `neon.js`, `jarvis.js`, …) |
 | `src/i18n.ts` | Interface text in English and Spanish |
 | `src/pages/[lang]/[device]/[id].astro` | One page per design for every screen; one selector per axis with more than one value |
 

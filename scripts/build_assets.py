@@ -5,8 +5,9 @@
   python -I scripts/build_assets.py --stage-only --release vX.Y.Z  copy that release's files into release/
 
 The manifest is device-agnostic: `files` lists every download with its device, design and variant `axes`
-(e.g. {"colour": "morado-verde", "layout": "single"}), and `cam` carries NZXT CAM's overlay geometry, read
-from kraken-elite-360/cam-layouts.js so the site's sample numbers match the renderer. Names, descriptions and
+(e.g. {"colour": "morado-verde", "layout": "single"}), `cam` carries NZXT CAM's overlay geometry, read
+from kraken-elite-360/cam-layouts.js so the site's sample numbers match the renderer, and `palette` the
+Kraken colours and themes from kraken-elite-360/palette.js (swatches and the colour order). Names, descriptions and
 how designs are grouped live in src/data/ (catalog.ts, devices.ts, axes.ts). A new screen = one adapter here
 (a function returning its files) + one entry in devices.ts.
 
@@ -16,7 +17,10 @@ or changed file is assigned to --release (required when anything changed). --sta
 the files assigned to --release into release/ (gitignored), so publishing one changed theme uploads one file.
 
 Previews are rebuilt only when missing or older than their sources.
-  Kraken Elite 360: out/<design>/<design>-<colour>[-<layout>].gif -> 480x480 mp4 + webp poster.
+  Kraken Elite 360: the designs play live in the page. The engines are copied into public/live/
+  (play.html runs one design in any colour and layout, exactly as render.mjs records it), and each GIF gets
+  a 480x480 AVIF poster (4:4:4, so thin purple text stays sharp) from its frame at 4 s. Each file's `live`
+  is the play.html URL for it.
   XYZ VIEW PRO MSD901: the theme's back.mp4 with its own sample values composited on top (the values layer
   comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
   canvas; nothing under themes/ or dist/ is written).
@@ -32,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
 
 GALLERY = Path(__file__).resolve().parent.parent
 REPO = GALLERY.parent
@@ -39,11 +44,15 @@ KRAKEN = REPO / 'kraken-elite-360'
 KRAKEN_OUT = KRAKEN / 'out'
 XYZ = REPO / 'xyz-viewpro-msd901'
 PUBLIC = GALLERY / 'public' / 'previews'
+LIVE = GALLERY / 'public' / 'live'
+# what play.html needs, copied from kraken-elite-360/ (fonts/ goes too)
+LIVE_FILES = ['play.html', 'palette.js', 'glow.js', 'cam-layouts.js', 'neon.js', 'designs.js', 'designs-temp.js',
+              'jarvis.js', 'fonts.css']
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
+FEATURED = GALLERY / 'src' / 'data' / 'featured.json'   # design -> the variant cards open on (catalog.ts reads it too)
 RELEASE = GALLERY / 'release'
 FFMPEG = 'ffmpeg'
 
-COLOURS = ['verde', 'morado', 'cyan', 'morado-verde', 'morado-cyan', 'cyan-verde']
 # XYZ theme (= .vmax name) -> generator folder, generator variant, gallery design, colour axis value and
 # orientation (horizontal 1920x462 unless `vertical`; a design gets an orientation axis once it has a vertical theme)
 XYZ_THEMES = {
@@ -94,6 +103,11 @@ def webp(img, path, size):
     img.resize(size, Image.LANCZOS).save(path, 'WEBP', quality=82, method=6)
 
 
+def avif(img, path, size):
+    # 4:4:4: lossy WebP and AVIF 4:2:0 halve the colour resolution, which blurs thin purple lines and text
+    img.resize(size, Image.LANCZOS).save(path, 'AVIF', quality=62, subsampling='4:4:4', speed=4)
+
+
 def fresh(outputs, sources):
     """True if every output exists and is newer than every source (so the preview can be kept)."""
     try:
@@ -103,47 +117,98 @@ def fresh(outputs, sources):
     return all(Path(s).stat().st_mtime <= oldest for s in sources)
 
 
+def kraken_js(expr):
+    """A JSON value computed by node in kraken-elite-360/ (read as UTF-8, not the console code page)."""
+    out = subprocess.run(['node', '-e', f'process.stdout.write(JSON.stringify({expr}))'],
+                         cwd=KRAKEN, capture_output=True, encoding='utf-8', check=True).stdout
+    return json.loads(out)
+
+
 def cam_layouts():
     """NZXT CAM overlay geometry, straight from the renderer's cam-layouts.js."""
-    out = subprocess.run(['node', '-e', "process.stdout.write(JSON.stringify(require('./cam-layouts.js').LAYOUTS))"],
-                         cwd=KRAKEN, capture_output=True, encoding='utf-8', check=True).stdout   # not the console code page
-    return json.loads(out)
+    return kraken_js("require('./cam-layouts.js').LAYOUTS")
+
+
+def palette():
+    """Kraken colours (hex), themes ([structure, live]) and their order, from the renderer's palette.js."""
+    p = kraken_js("require('./palette.js')")
+    return {'colors': {k: '#%02x%02x%02x' % tuple(v) for k, v in p['COLORS'].items()},
+            'themes': p['THEMES'], 'order': p['NAMES']}
+
+
+def sync_live():
+    """public/live/ = exactly the engine files play.html needs, copied when they differ."""
+    want = {f: KRAKEN / f for f in LIVE_FILES}
+    want.update({f'fonts/{p.name}': p for p in (KRAKEN / 'fonts').glob('*.woff2')})
+    copied = 0
+    for rel, src in want.items():
+        dst = LIVE / rel
+        if not dst.is_file() or dst.read_bytes() != src.read_bytes():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            copied += 1
+    for f in [p for p in LIVE.rglob('*') if p.is_file()]:
+        if f.relative_to(LIVE).as_posix() not in want:
+            f.unlink()
+    print(f'live player: {len(want)} files, {copied} updated', flush=True)
 
 
 # ---------------------------------------------------------------- Kraken Elite 360
 
-def kraken(layouts):
+def kraken(layouts, colours):
     """out/<design>/<design>-<colour>[-<layout>].gif. Designs built for CAM's numbers (any file with a layout
-    suffix, or a -temp name) get a layout axis; their plain files are 'dual'."""
+    suffix, or a -temp name) get a layout axis; their plain files are 'dual'. Previews play live (play.html);
+    each file gets an AVIF poster, and posters of files that are gone are deleted."""
+    sync_live()
     dest = PUBLIC / 'kraken'
-    dest.mkdir(parents=True, exist_ok=True)
-    files = []
+    (dest / 'og').mkdir(parents=True, exist_ok=True)
+    featured = json.loads(FEATURED.read_text(encoding='utf-8')).get('kraken', {})
+    files, todo = [], []
     for folder in sorted(p for p in KRAKEN_OUT.iterdir() if p.is_dir()):
         design = folder.name
         found = []
         for gif in folder.glob(f'{design}-*.gif'):
             rest = gif.stem[len(design) + 1:]
             colour, _, layout = rest.rpartition('-') if rest.rsplit('-', 1)[-1] in layouts else (rest, '', '')
-            if colour not in COLOURS:
+            if colour not in colours:
                 continue   # e.g. jarvis-temp-*.gif inside out/jarvis/ belongs to another design
             found.append((gif, colour, layout))
         if not found:
             continue
         cam = design.endswith('-temp') or any(layout for _, _, layout in found)
-        for gif, colour, layout in found:
+        for gif, colour, layout in sorted(found):
             key = gif.stem
-            src = folder / f'preview-{key}.mp4'
-            mp4, poster = dest / f'{key}.mp4', dest / f'{key}.webp'
-            if not fresh([mp4, poster], [src]):
-                ffmpeg('-i', str(src), '-vf', f'scale={KRAKEN_PX}:{KRAKEN_PX}:flags=lanczos,format=yuv420p',
-                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-an', '-movflags', '+faststart', str(mp4))
-                webp(frame_at(src, 4.0), poster, (KRAKEN_PX, KRAKEN_PX))   # typing/rain designs fill in late
+            poster = dest / f'{key}.avif'
+            if not fresh([poster], [gif]):
+                todo.append((gif, poster))
             axes = {'colour': colour}
             if cam:
                 axes['layout'] = layout or 'dual'
-            files.append(dict(device='kraken', design=design, axes=axes, file=gif.name,
-                              video=f'/previews/kraken/{key}.mp4', poster=f'/previews/kraken/{key}.webp'))
+            entry = dict(device='kraken', design=design, axes=axes, file=gif.name,
+                         live=f'/live/play.html?design={design}&theme={colour}&cam={layout or "dual"}',
+                         poster=f'/previews/kraken/{key}.avif')
+            if colour == featured.get(design) and not layout:   # social previews can't read AVIF: a JPEG
+                og = dest / 'og' / f'{design}.jpg'
+                if not fresh([og], [gif]):
+                    todo.append((gif, og))
+                entry['og'] = f'/previews/kraken/og/{design}.jpg'
+            files.append(entry)
         print(f'kraken {design}: {len(found)} files' + (' (CAM layouts)' if cam else ''), flush=True)
+    # posters: the GIF's frame at 4 s (typing and rain designs fill in late)
+    def poster(job):
+        gif, out = job
+        img = frame_at(gif, 4.0)
+        if out.suffix == '.jpg':
+            img.resize((KRAKEN_PX, KRAKEN_PX), Image.LANCZOS).save(out, 'JPEG', quality=88, subsampling=0)
+        else:
+            avif(img, out, (KRAKEN_PX, KRAKEN_PX))
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(poster, todo))
+    keep = {f[k].removeprefix('/previews/kraken/') for f in files for k in ('poster', 'og') if k in f}
+    stale = [p for p in dest.rglob('*') if p.is_file() and p.relative_to(dest).as_posix() not in keep]
+    for p in stale:
+        p.unlink()
+    print(f'kraken: {len(files)} files, {len(todo)} posters made, {len(stale)} old previews removed', flush=True)
     return files
 
 
@@ -244,7 +309,7 @@ def xyz():
     return files
 
 
-ADAPTERS = {'kraken': lambda layouts: kraken(layouts), 'xyz': lambda layouts: xyz()}
+ADAPTERS = {'kraken': lambda ctx: kraken(ctx['cam'], ctx['palette']['order']), 'xyz': lambda ctx: xyz()}
 SOURCES = {'kraken': lambda e: KRAKEN_OUT / e['design'] / e['file'], 'xyz': lambda e: XYZ / 'dist' / e['file']}
 
 
@@ -316,14 +381,14 @@ def main():
             raise SystemExit('--stage-only needs --release vX.Y.Z')
         stage(json.loads(MANIFEST.read_text(encoding='utf-8'))['files'], release)
         return
-    layouts = cam_layouts()
+    ctx = {'cam': cam_layouts(), 'palette': palette()}
     if '--retag' in argv:
         data = json.loads(MANIFEST.read_text(encoding='utf-8'))
         if 'files' not in data:
             raise SystemExit('--retag needs a manifest in the current format: run a full build first')
     else:
-        files = [f for name, adapt in ADAPTERS.items() for f in adapt(layouts)]
-        data = {'cam': layouts, 'files': files}
+        files = [f for name, adapt in ADAPTERS.items() for f in adapt(ctx)]
+        data = {'cam': ctx['cam'], 'palette': ctx['palette'], 'files': files}
         total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
         print(f'previews: {total / 1048576:.1f} MB')
     changed = assign_releases(data['files'], release)
