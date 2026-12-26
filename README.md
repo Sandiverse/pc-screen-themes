@@ -27,7 +27,7 @@ this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/rel
 
 - `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts; `v1.13.0`
   adds the Kraken designs in 13 new colours (830 GIFs); `v1.14.0` adds full-screen versions of 8 designs made for
-  CAM's numbers (152 GIFs).
+  CAM's numbers (152 GIFs); `v1.14.1` replaces Dual Core's 57 Dual / Single / Triple GIFs with seamless loops.
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
@@ -78,7 +78,7 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 | `src/data/devices.ts` | The screens: name, preview shape (`round` / `strip`), intro text, optional groups, download label, specs |
 | `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
-| `src/data/featured.json` | The variant each design's card and page open on (also used for its social-preview image) |
+| `src/data/featured.json` | The variant each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
 | `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release` and previews, plus CAM's overlay geometry and the Kraken palette |
 | `public/live/` | Generated: the Kraken live player and engines (`play.html`, `neon.js`, `jarvis.js`, …) |
 | `src/i18n.ts` | Interface text in English and Spanish |

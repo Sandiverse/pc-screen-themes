@@ -1,7 +1,8 @@
 // Designs: names and descriptions (en/es) per device, joined with the generated manifest (files, axes,
 // releases, previews). A design's variants are every manifest file with its device + design id.
 // featured.json picks, per design, the variant that cards and the detail page open on (a variant key or a
-// colour); scripts/build_assets.py reads it too, for each design's social-preview image.
+// colour); scripts/build_assets.py reads it too, for each design's social-preview image. Its krakenFull key
+// picks the colour of the full-screen card that CAM designs with a full layout also get on the home page.
 import manifest from './manifest.json';
 import featured from './featured.json';
 import type { Text } from '../i18n';
@@ -33,6 +34,8 @@ interface DesignDef {
   values?: Record<string, Record<string, AxisValue>>; // this design's own axis value labels/swatches
   featured?: string; // variant key or colour to show first (default: the first variant)
   twin?: string; // a design for CAM's numbers: the id of its full-screen counterpart, if it has one
+  blurbFull?: Text; // a design for CAM's numbers with a full-screen layout: how that version looks (home-page card)
+  featuredFull?: string; // the colour its full-screen card opens on
 }
 
 export interface Design extends DesignDef {
@@ -181,10 +184,32 @@ function build(def: DesignDef): Design {
   return { ...def, variants, featured, axes, cam: present.includes('layout') };
 }
 
+// the full-screen versions of designs made for CAM's numbers, as their home-page cards describe them
+const FULL_BLURB: Record<string, [string, string]> = {
+  synthwave: ['A big retro sun setting behind neon mountains over a scrolling grid.', 'Un gran sol retro poniéndose tras montañas neón sobre una cuadrícula en movimiento.'],
+  orbita: ['A planet’s glowing horizon and a moon arcing across a starry sky.', 'El horizonte brillante de un planeta y una luna cruzando un cielo estrellado.'],
+  dividida: ['A split face, hex cells on one side and a dot grid on the other, with a glowing core in the middle.', 'Una cara dividida, celdas hexagonales de un lado y puntos del otro, con un núcleo brillante en el centro.'],
+  monitor: ['A tall equaliser across the screen, with a scrolling load graph below.', 'Un ecualizador alto a lo ancho de la pantalla, con una gráfica de carga debajo.'],
+  terminal: ['A terminal window typing commands to your cooler.', 'Una ventana de terminal escribiéndole comandos a tu enfriador.'],
+  lluvia: ['Columns of glyphs raining down across the whole screen.', 'Columnas de caracteres cayendo por toda la pantalla.'],
+  git: ['A commit log scrolling above a branching history graph.', 'Un log de commits avanzando sobre un grafo de ramas.'],
+  chip: ['A processor with signals racing along its traces from every side to its glowing cores.', 'Un procesador con señales corriendo por sus pistas desde todos lados hasta sus núcleos encendidos.'],
+};
+for (const d of DEFS) if (d.device === 'kraken' && FULL_BLURB[d.id]) {
+  d.blurbFull = { en: FULL_BLURB[d.id][0], es: FULL_BLURB[d.id][1] };
+  d.featuredFull = FEATURED.krakenFull?.[d.id];
+}
+
 export const DESIGNS: Design[] = DEFS.map(build).filter((d) => d.variants.length > 0);
 
 export const designsOf = (device: DeviceId, group?: string) =>
   DESIGNS.filter((d) => d.device === device && (group === undefined || d.group === group));
+
+/** The variant a design shows in one CAM layout ('full'): its full-screen colour, else its featured colour. */
+export function layoutVariant(design: Design, layout: string): Variant | undefined {
+  const pool = design.variants.filter((v) => v.axes.layout === layout);
+  return pool.find((v) => v.axes.colour === design.featuredFull) ?? pool.find((v) => v.axes.colour === design.featured.axes.colour) ?? pool[0];
+}
 
 /** The distinct values of one axis, in order, with labels (for cards and selectors). */
 export function valuesOf(design: Design, axis: string): { value: string; info: AxisValue }[] {

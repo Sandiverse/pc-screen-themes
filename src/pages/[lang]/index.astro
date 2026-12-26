@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import CamMock from '../../components/CamMock.astro';
 import Live from '../../components/Live.astro';
-import { counts, designsOf } from '../../data/catalog';
+import { counts, designsOf, layoutVariant } from '../../data/catalog';
 import { camColor, axisValue } from '../../data/axes';
 import { DEVICES } from '../../data/devices';
 import { LANGS, t, type Lang } from '../../i18n';
@@ -18,6 +18,12 @@ const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.featu
 const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants
   .filter((v) => v.axes.orientation !== 'vertical')
   .find((v) => v.axes.colour === 'morado-verde');
+// a device's groups are tabs, one grid at a time. The full-screen tab also lists the designs made for CAM's
+// numbers that come in full screen, each card opening on that version
+const groupDesigns = (device: (typeof DEVICES)[number], g: string) => [
+  ...designsOf(device.id, g).map((design) => ({ design, view: undefined as string | undefined })),
+  ...(g === 'full' ? designsOf(device.id).filter((d) => d.group !== 'full' && layoutVariant(d, 'full')).map((design) => ({ design, view: 'full' })) : []),
+];
 const stat = (id: (typeof DEVICES)[number]['id']) => {
   const c = counts(id);
   return t(lang, id === 'kraken' ? 'statKraken' : 'statXyz', { designs: c.designs, files: c.files });
@@ -58,19 +64,65 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
         <p class="muted">{t(lang, device.intro)}</p>
       </header>
       {device.groups ? (
-        device.groups.map((g) => (
-          <div class="group">
-            <h3><span class={`tag ${g.tagClass ?? ''}`}>{t(lang, g.tag)}</span> {t(lang, g.title)}</h3>
-            <p class="muted">{t(lang, g.text)}</p>
-            <div class={`grid grid-${device.shape}`}>{designsOf(device.id, g.id).map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+        <div data-tabs>
+          <div class="tabs" role="tablist" aria-label={device.name}>
+            {device.groups.map((g, i) => (
+              <button type="button" role="tab" class="tab" id={`tab-${device.id}-${g.id}`} aria-controls={`panel-${device.id}-${g.id}`}
+                      data-key={`${device.id}-${g.id}`}
+                      aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                <span>{t(lang, g.tag)}</span> <small class="mono">{groupDesigns(device, g.id).length}</small>
+              </button>
+            ))}
           </div>
-        ))
+          {device.groups.map((g, i) => (
+            <div class="group" role="tabpanel" id={`panel-${device.id}-${g.id}`} aria-labelledby={`tab-${device.id}-${g.id}`} hidden={i !== 0}>
+              <p class="muted">{t(lang, g.text)}</p>
+              <div class={`grid grid-${device.shape}`}>
+                {groupDesigns(device, g.id).map(({ design, view }) => <Card lang={lang} design={design} device={device} view={view} />)}
+              </div>
+            </div>
+          ))}
+        </div>
       ) : (
         <div class={`grid grid-${device.shape}`}>{designsOf(device.id).map((d) => <Card lang={lang} design={d} device={device} />)}</div>
       )}
     </section>
   ))}
 </Layout>
+
+<script>
+  // tabs (WAI-ARIA pattern): click or arrow keys switch; #<device>-<group> (e.g. a design page's back link)
+  // opens that tab and scrolls to the section. No element has that id, so the browser doesn't scroll on its own
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const x of tabs) {
+        const on = x === tab;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { select(tab); history.replaceState(null, '', `#${tab.dataset.key}`); });
+      tab.addEventListener('keydown', (e) => {
+        const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -2;
+        if (j === -2) return;
+        e.preventDefault();
+        const next = tabs[(j + tabs.length) % tabs.length];
+        select(next, true);
+        history.replaceState(null, '', `#${next.dataset.key}`);
+      });
+    });
+    const fromHash = () => {
+      const tab = tabs.find((x) => `#${x.dataset.key}` === location.hash);
+      if (tab) { select(tab); root.closest('section')?.scrollIntoView(); }
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+</script>
 
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 3rem; }
@@ -86,9 +138,16 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
   .device-head { max-width: 70ch; margin-bottom: 2rem; }
   .device-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
   .device-head p:last-child { margin: 0; }
-  .group { margin-top: 2.5rem; }
-  .group h3 { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  .group > p { margin: 0.5rem 0 1.4rem; max-width: 70ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+  .tab { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.1rem; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--panel-2); color: var(--muted); font: 700 0.9rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s; }
+  .tab small { font-weight: 400; font-size: 0.78rem; color: var(--dim); letter-spacing: 0; }
+  .tab:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .tab[aria-selected='true'] { color: var(--text); box-shadow: inset 0 0 0 1px var(--green), 0 0 18px rgba(57, 255, 20, 0.18); }
+  .tab[aria-selected='true'] small { color: var(--green); }
+  .group { margin-top: 1.2rem; }
+  .group > p { margin: 0 0 1.4rem; max-width: 70ch; }
   .grid { display: grid; gap: 1.2rem; }
   .grid-round { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }

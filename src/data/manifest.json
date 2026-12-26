@@ -2168,9 +2168,9 @@
    "file": "dividida-ambar-single.gif",
    "live": "/live/play.html?design=dividida&theme=ambar&cam=single",
    "poster": "/previews/kraken/dividida-ambar-single.avif",
-   "bytes": 15866785,
-   "sha256": "d234ee66b0d2b26fe988cbb64abd47ae8461870c6d600d0d4ebfdd1cb5960688",
-   "release": "v1.13.0"
+   "bytes": 15669945,
+   "sha256": "5875cd7ce7f1d6f62129fde1df923129012ca3084e0706ee03fbc28b100dc483",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2182,9 +2182,9 @@
    "file": "dividida-ambar-triple.gif",
    "live": "/live/play.html?design=dividida&theme=ambar&cam=triple",
    "poster": "/previews/kraken/dividida-ambar-triple.avif",
-   "bytes": 19667854,
-   "sha256": "ba955fb8d524420977727ac10de204c5fa3e4370ab0ed719186a717899c627f0",
-   "release": "v1.13.0"
+   "bytes": 19651293,
+   "sha256": "2ed2972b276fd9253581e9d25ca2ff8f49f15b72832dda23bdfe662edaa103b1",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2196,9 +2196,9 @@
    "file": "dividida-ambar.gif",
    "live": "/live/play.html?design=dividida&theme=ambar&cam=dual",
    "poster": "/previews/kraken/dividida-ambar.avif",
-   "bytes": 17557779,
-   "sha256": "86f74e2aaa79815b63e50aafbf2243f7decb9a5ba66898599a5e82def9180fbf",
-   "release": "v1.13.0"
+   "bytes": 17189482,
+   "sha256": "a77ec431742333c078af8e3723e776502632bb4d55632a9a3273532e19a826ab",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2224,9 +2224,9 @@
    "file": "dividida-azul-cyan-single.gif",
    "live": "/live/play.html?design=dividida&theme=azul-cyan&cam=single",
    "poster": "/previews/kraken/dividida-azul-cyan-single.avif",
-   "bytes": 13377654,
-   "sha256": "8f6cc32d8e73f2caa81c1c78342769800bb97053c470cd704a4e35df8b099611",
-   "release": "v1.13.0"
+   "bytes": 13493108,
+   "sha256": "f032ac3ea8100846d8ec0a42a4d1dec4ba97bdddf0baae78311716b6bfa07b80",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2238,9 +2238,9 @@
    "file": "dividida-azul-cyan-triple.gif",
    "live": "/live/play.html?design=dividida&theme=azul-cyan&cam=triple",
    "poster": "/previews/kraken/dividida-azul-cyan-triple.avif",
-   "bytes": 16221578,
-   "sha256": "4395d94b66a90895886f9d1d66948db5f6771d97ec8a44377e3b4307c81e09de",
-   "release": "v1.13.0"
+   "bytes": 16424453,
+   "sha256": "000fbf4bf43bc62a0d16a2d861c21ec3cf38cc8923efaae76d6e262f371ff992",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2252,9 +2252,9 @@
    "file": "dividida-azul-cyan.gif",
    "live": "/live/play.html?design=dividida&theme=azul-cyan&cam=dual",
    "poster": "/previews/kraken/dividida-azul-cyan.avif",
-   "bytes": 14372366,
-   "sha256": "33a5fe7a03207046594bea4ad960c7a18b030a9209c86c241719b225845d10f4",
-   "release": "v1.13.0"
+   "bytes": 14160868,
+   "sha256": "87897a097f137786b3e64a83e53a10a5fb730ea0619252a808f3505c6007606d",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2294,9 +2294,9 @@
    "file": "dividida-azul-naranja-single.gif",
    "live": "/live/play.html?design=dividida&theme=azul-naranja&cam=single",
    "poster": "/previews/kraken/dividida-azul-naranja-single.avif",
-   "bytes": 13573318,
-   "sha256": "5ea5c3a94b8ef9b7eacf2169b892cc5da977eb09c3f5b84ddb0a78e1c77ba16f",
-   "release": "v1.13.0"
+   "bytes": 13268200,
+   "sha256": "b5195d25bf7f56854b17b081f986ecc24c7c1d968f6fb70ad93cd175136000de",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2308,9 +2308,9 @@
    "file": "dividida-azul-naranja-triple.gif",
    "live": "/live/play.html?design=dividida&theme=azul-naranja&cam=triple",
    "poster": "/previews/kraken/dividida-azul-naranja-triple.avif",
-   "bytes": 16198220,
-   "sha256": "df9ee27578bebcbe16774651d2c3d356d3b981038a9690f13572a3cd084a0c39",
-   "release": "v1.13.0"
+   "bytes": 15921301,
+   "sha256": "e8e4584ec289f8b05c7d32b950312f6917c549b4bc312cc755e67f0c618f113f",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2322,9 +2322,9 @@
    "file": "dividida-azul-naranja.gif",
    "live": "/live/play.html?design=dividida&theme=azul-naranja&cam=dual",
    "poster": "/previews/kraken/dividida-azul-naranja.avif",
-   "bytes": 14126798,
-   "sha256": "72d8c5c49ae7c61282ce84f1358c2c71c5d222278bb88e0ee04e0d366156956d",
-   "release": "v1.13.0"
+   "bytes": 13756243,
+   "sha256": "ac9d5049446efbe06c0cf183a7bc037b26b69993ab5b2543257ca47d18f0a864",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2336,9 +2336,9 @@
    "file": "dividida-azul-single.gif",
    "live": "/live/play.html?design=dividida&theme=azul&cam=single",
    "poster": "/previews/kraken/dividida-azul-single.avif",
-   "bytes": 14920452,
-   "sha256": "e66857ef3067c7186a1f746a4b16f4c904228192c3810e0217abd00b870f8d0f",
-   "release": "v1.13.0"
+   "bytes": 14835640,
+   "sha256": "b7af01900b658b83db17851be20e654dfb45e30696dbd977e343a03c8c2282b8",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2350,9 +2350,9 @@
    "file": "dividida-azul-triple.gif",
    "live": "/live/play.html?design=dividida&theme=azul&cam=triple",
    "poster": "/previews/kraken/dividida-azul-triple.avif",
-   "bytes": 18347271,
-   "sha256": "5627775aad17732185e01451cf9f99c464dc21ba060d04596d836b33c0e3bac3",
-   "release": "v1.13.0"
+   "bytes": 18395975,
+   "sha256": "88cdfc6fc2fdf12d91df96df5d56dd707ab16acce50e36ca4979a22c79ad5899",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2364,9 +2364,9 @@
    "file": "dividida-azul.gif",
    "live": "/live/play.html?design=dividida&theme=azul&cam=dual",
    "poster": "/previews/kraken/dividida-azul.avif",
-   "bytes": 15939515,
-   "sha256": "c97a543d53493469a585104ec650315aa31cc6c5c193fc64319242aa372842ba",
-   "release": "v1.13.0"
+   "bytes": 16073877,
+   "sha256": "2290a1985871da93c41b1452c1fcf9d21d666ae27a339f7e4f27f6902ca12015",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2392,9 +2392,9 @@
    "file": "dividida-blanco-cyan-single.gif",
    "live": "/live/play.html?design=dividida&theme=blanco-cyan&cam=single",
    "poster": "/previews/kraken/dividida-blanco-cyan-single.avif",
-   "bytes": 17011584,
-   "sha256": "95d2d1b125418165a47408a8cf0872b0fe32ed324136c1f3c12969447c07cc3b",
-   "release": "v1.13.0"
+   "bytes": 17062157,
+   "sha256": "c45c277f73cf85efd2f4c8ebbb0208ba25f47311ab73f26fc19bac6a44658608",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2406,9 +2406,9 @@
    "file": "dividida-blanco-cyan-triple.gif",
    "live": "/live/play.html?design=dividida&theme=blanco-cyan&cam=triple",
    "poster": "/previews/kraken/dividida-blanco-cyan-triple.avif",
-   "bytes": 21405530,
-   "sha256": "a4919f5c750804756e25ca30d32c52b262e55fbff55678bc02a8275bd553fceb",
-   "release": "v1.13.0"
+   "bytes": 21192578,
+   "sha256": "9beeac2790156cc328193541a0120c7a84df241dbd60d8c6e67ac385f236813b",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2420,9 +2420,9 @@
    "file": "dividida-blanco-cyan.gif",
    "live": "/live/play.html?design=dividida&theme=blanco-cyan&cam=dual",
    "poster": "/previews/kraken/dividida-blanco-cyan.avif",
-   "bytes": 17337638,
-   "sha256": "450cf1029717ff6df0c73fa6edecf33b0557ee3969ba43c9280082eb8041b58d",
-   "release": "v1.13.0"
+   "bytes": 17713873,
+   "sha256": "1014bb5c6a17e54482a67327509a4f7a9e58dec905b9f44b88f9598ff72156b7",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2462,9 +2462,9 @@
    "file": "dividida-blanco-rojo-single.gif",
    "live": "/live/play.html?design=dividida&theme=blanco-rojo&cam=single",
    "poster": "/previews/kraken/dividida-blanco-rojo-single.avif",
-   "bytes": 16030519,
-   "sha256": "1f0a6b806f1b9518bb5d8ea4875c6fbe00b4dcc735ae86949d7ead9ad498e79b",
-   "release": "v1.13.0"
+   "bytes": 15808283,
+   "sha256": "7a0a64e94cc964aa1e7ff0c8566be4dca60f2032f812fb40e7117f7358f30afb",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2476,9 +2476,9 @@
    "file": "dividida-blanco-rojo-triple.gif",
    "live": "/live/play.html?design=dividida&theme=blanco-rojo&cam=triple",
    "poster": "/previews/kraken/dividida-blanco-rojo-triple.avif",
-   "bytes": 20056427,
-   "sha256": "058bf80d6e2baeaf36b9759d250bc5e185597abe63580fd7974d4499e3097bd5",
-   "release": "v1.13.0"
+   "bytes": 19935482,
+   "sha256": "295682b06fb9e91fb8d3d216fefa0bde8cb41ce9aa31e1c0b68d29177e372361",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2491,9 +2491,9 @@
    "live": "/live/play.html?design=dividida&theme=blanco-rojo&cam=dual",
    "poster": "/previews/kraken/dividida-blanco-rojo.avif",
    "og": "/previews/kraken/og/dividida.jpg",
-   "bytes": 16603849,
-   "sha256": "055c5f85c817c9227cf9e4c9839484ddb6c5275b10059b68691d9affc5363762",
-   "release": "v1.13.0"
+   "bytes": 16261018,
+   "sha256": "72089c180ba66db41b5cd42d4d9ede79889b14e735cd1faed59870198903fed5",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2505,9 +2505,9 @@
    "file": "dividida-blanco-single.gif",
    "live": "/live/play.html?design=dividida&theme=blanco&cam=single",
    "poster": "/previews/kraken/dividida-blanco-single.avif",
-   "bytes": 21989571,
-   "sha256": "851451e88384ea68b9eef5a1b3cac4e7add42eef4afda7f8d6d9f2317152ceaf",
-   "release": "v1.13.0"
+   "bytes": 22134794,
+   "sha256": "ef5b180e1655368ed978573d70667014dbd69dba8551429491002e25c90fb49a",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2519,9 +2519,9 @@
    "file": "dividida-blanco-triple.gif",
    "live": "/live/play.html?design=dividida&theme=blanco&cam=triple",
    "poster": "/previews/kraken/dividida-blanco-triple.avif",
-   "bytes": 26341663,
-   "sha256": "1e34d2f0b5654dada8b277170bdd264f2e8800adefd8c05e461390273556cbfb",
-   "release": "v1.13.0"
+   "bytes": 26044742,
+   "sha256": "0b2a4688ec0ed088567b0056240d160f458f1e61f7d9bb5b104d5ed7975a9469",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2533,9 +2533,9 @@
    "file": "dividida-blanco.gif",
    "live": "/live/play.html?design=dividida&theme=blanco&cam=dual",
    "poster": "/previews/kraken/dividida-blanco.avif",
-   "bytes": 23142888,
-   "sha256": "f150befb1a0667129b7d41cfc72a612b95b0e680fa1f61ba1023764d26db3805",
-   "release": "v1.13.0"
+   "bytes": 22914877,
+   "sha256": "b55941ddc492ea2eaf574ef0c7da1c26848199937028b4d7236756d93755a7eb",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2561,9 +2561,9 @@
    "file": "dividida-cyan-single.gif",
    "live": "/live/play.html?design=dividida&theme=cyan&cam=single",
    "poster": "/previews/kraken/dividida-cyan-single.avif",
-   "bytes": 15802984,
-   "sha256": "17e66e09a0547ace0462fce83160bd35fae45b3dde48a2d4237c1334a14f004f",
-   "release": "v1.13.0"
+   "bytes": 15714760,
+   "sha256": "f706ff27eab6aae69dfb987a2bc81c90a3245f51d34aa556a1f4ef4bd469338f",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2575,9 +2575,9 @@
    "file": "dividida-cyan-triple.gif",
    "live": "/live/play.html?design=dividida&theme=cyan&cam=triple",
    "poster": "/previews/kraken/dividida-cyan-triple.avif",
-   "bytes": 19503913,
-   "sha256": "030dcf1ccd63b2a3743701173e4f865c3b6f63880fe29eeb248723b803c6e842",
-   "release": "v1.13.0"
+   "bytes": 19332356,
+   "sha256": "abc8c306c06513ca668a11283ed9942108400ea8d071e13bb31513bc975f6da3",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2603,9 +2603,9 @@
    "file": "dividida-cyan-verde-single.gif",
    "live": "/live/play.html?design=dividida&theme=cyan-verde&cam=single",
    "poster": "/previews/kraken/dividida-cyan-verde-single.avif",
-   "bytes": 13823412,
-   "sha256": "d2f5575affbd5f35f9e15c52ca019067dfaf03d9e491a084688247e9d68e35d0",
-   "release": "v1.13.0"
+   "bytes": 13690821,
+   "sha256": "8caddadadd3cf612511f9fd4aadf1ade74ca4f908526a85f6c4a67cfbacefaf4",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2617,9 +2617,9 @@
    "file": "dividida-cyan-verde-triple.gif",
    "live": "/live/play.html?design=dividida&theme=cyan-verde&cam=triple",
    "poster": "/previews/kraken/dividida-cyan-verde-triple.avif",
-   "bytes": 16733394,
-   "sha256": "a6eb785c0a590612093d385e108269941f6a029fe7032f40966f5c880a17be32",
-   "release": "v1.13.0"
+   "bytes": 16420149,
+   "sha256": "f9da31fc160e4f2462678400310db95cd0100c685d856711a2efdcbf6b3a1342",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2631,9 +2631,9 @@
    "file": "dividida-cyan-verde.gif",
    "live": "/live/play.html?design=dividida&theme=cyan-verde&cam=dual",
    "poster": "/previews/kraken/dividida-cyan-verde.avif",
-   "bytes": 14771802,
-   "sha256": "948fe0784a90179def3e3e93ca2890753620bccfda7c8e3924d11074de598260",
-   "release": "v1.13.0"
+   "bytes": 14322792,
+   "sha256": "a4e806f01bd3759fd6f5346e1bf5ff90016ae96e7db700355d0c6464c96f2f2b",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2645,9 +2645,9 @@
    "file": "dividida-cyan.gif",
    "live": "/live/play.html?design=dividida&theme=cyan&cam=dual",
    "poster": "/previews/kraken/dividida-cyan.avif",
-   "bytes": 16764669,
-   "sha256": "ad1645bdd6df1b9a198edb3b9d6c46c4f4e9c596c9eeb5608a64e7dd39c3feeb",
-   "release": "v1.13.0"
+   "bytes": 16751765,
+   "sha256": "90ae5fce8f93f18cdb3dba879e1428276e0d0f1e95944da12e43c2eb70126358",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2673,9 +2673,9 @@
    "file": "dividida-morado-cyan-single.gif",
    "live": "/live/play.html?design=dividida&theme=morado-cyan&cam=single",
    "poster": "/previews/kraken/dividida-morado-cyan-single.avif",
-   "bytes": 14114294,
-   "sha256": "3f03b3b4930c49421cbc9e69e6c801b146035b9f70a6ba2fa149a477891b880e",
-   "release": "v1.13.0"
+   "bytes": 13627986,
+   "sha256": "080d266ba4551dd32e7f05d5f988fa67eec826175aff0aff1bc617cc9c447fc7",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2687,9 +2687,9 @@
    "file": "dividida-morado-cyan-triple.gif",
    "live": "/live/play.html?design=dividida&theme=morado-cyan&cam=triple",
    "poster": "/previews/kraken/dividida-morado-cyan-triple.avif",
-   "bytes": 15541531,
-   "sha256": "393db976e872407cc5dbd955a5722958033f1c50836aff5fb1a0ec4c98f6d9d4",
-   "release": "v1.13.0"
+   "bytes": 15561242,
+   "sha256": "3f4b900f9f21bca8afa384ba9d370921ad771ef9074e3fc1d5ec7e42dacb953b",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2701,9 +2701,9 @@
    "file": "dividida-morado-cyan.gif",
    "live": "/live/play.html?design=dividida&theme=morado-cyan&cam=dual",
    "poster": "/previews/kraken/dividida-morado-cyan.avif",
-   "bytes": 14348359,
-   "sha256": "b3c5b4c395008634ca3a0fdb2ca4304762c110f8efb46f52fa3a9ddd3a5f28a4",
-   "release": "v1.13.0"
+   "bytes": 14271463,
+   "sha256": "a39896ca30cabb4bb201700ead5cacf5815a5c219b1cc55ec324bebd141fee3e",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2743,9 +2743,9 @@
    "file": "dividida-morado-rosa-single.gif",
    "live": "/live/play.html?design=dividida&theme=morado-rosa&cam=single",
    "poster": "/previews/kraken/dividida-morado-rosa-single.avif",
-   "bytes": 13464180,
-   "sha256": "30c5723cc9fed9da4e1eae9cc58d836d6782d0bd8f57081dd5e0f852a4946dfc",
-   "release": "v1.13.0"
+   "bytes": 13474876,
+   "sha256": "7800e565515035ced07a926289ffd5f6b83474fdb513fb53970ef9dc1b42ae33",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2757,9 +2757,9 @@
    "file": "dividida-morado-rosa-triple.gif",
    "live": "/live/play.html?design=dividida&theme=morado-rosa&cam=triple",
    "poster": "/previews/kraken/dividida-morado-rosa-triple.avif",
-   "bytes": 16434517,
-   "sha256": "ed131c8de7273e57890d48aef2c6ae7d3692411142f71adb953f2ac68ee5fd08",
-   "release": "v1.13.0"
+   "bytes": 16158465,
+   "sha256": "10770cf3109e54c075aa5863e0691bf58bc7152184de0a2735722a2350dd5bcb",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2771,9 +2771,9 @@
    "file": "dividida-morado-rosa.gif",
    "live": "/live/play.html?design=dividida&theme=morado-rosa&cam=dual",
    "poster": "/previews/kraken/dividida-morado-rosa.avif",
-   "bytes": 14072081,
-   "sha256": "447e435c7cc2d587ca08ef5fcd1ecd3657402ccf95851335f98bfbc275282943",
-   "release": "v1.13.0"
+   "bytes": 13904900,
+   "sha256": "43532986e7df67a419aabcdd7a3b0187dc43e30548d29a4309243328ac7df2aa",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2785,9 +2785,9 @@
    "file": "dividida-morado-single.gif",
    "live": "/live/play.html?design=dividida&theme=morado&cam=single",
    "poster": "/previews/kraken/dividida-morado-single.avif",
-   "bytes": 15739217,
-   "sha256": "1492155e4bb3d4ef15b2da936b03a7bf694137b836f0c19f1feb4297efbae3a6",
-   "release": "v1.13.0"
+   "bytes": 15417701,
+   "sha256": "bde58fd95b4bda946dc320a9ddef5384730cb22da14cb93b650fca4ac79ac64f",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2799,9 +2799,9 @@
    "file": "dividida-morado-triple.gif",
    "live": "/live/play.html?design=dividida&theme=morado&cam=triple",
    "poster": "/previews/kraken/dividida-morado-triple.avif",
-   "bytes": 18550061,
-   "sha256": "86d9b64b10d1a8b214fa4560c8143d09623c814153365f22adaebf50cefcd50b",
-   "release": "v1.13.0"
+   "bytes": 18417138,
+   "sha256": "c4969bdfd64a053653053c01105f0549906f1e3034dfc9773b4482622f21177e",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2827,9 +2827,9 @@
    "file": "dividida-morado-verde-single.gif",
    "live": "/live/play.html?design=dividida&theme=morado-verde&cam=single",
    "poster": "/previews/kraken/dividida-morado-verde-single.avif",
-   "bytes": 13885401,
-   "sha256": "c902a8b8e3a3aa7b57e70c4d0e31f399c31d0d40e8af286088b2a5c0ef1410a0",
-   "release": "v1.1.0"
+   "bytes": 13626711,
+   "sha256": "7b6ffd59de61ec2d8b6d7190d30f242d282d4aa5daf7bb1deb381a51a3d46c97",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2841,9 +2841,9 @@
    "file": "dividida-morado-verde-triple.gif",
    "live": "/live/play.html?design=dividida&theme=morado-verde&cam=triple",
    "poster": "/previews/kraken/dividida-morado-verde-triple.avif",
-   "bytes": 16248057,
-   "sha256": "9407f6d3079e601bb188bb2cbc808447e63de01182fd5a1bea11c5bb84e555e9",
-   "release": "v1.1.0"
+   "bytes": 16269367,
+   "sha256": "a6736d33b2236d4faf4ee1f8699d08d5cefcbde9fffd252d8feb41066def9129",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2855,9 +2855,9 @@
    "file": "dividida-morado-verde.gif",
    "live": "/live/play.html?design=dividida&theme=morado-verde&cam=dual",
    "poster": "/previews/kraken/dividida-morado-verde.avif",
-   "bytes": 14138812,
-   "sha256": "7e11c5693664ecf11c856696aff198a5bd1489d2aa3011f937935d33529057e6",
-   "release": "v1.0.0"
+   "bytes": 14246298,
+   "sha256": "1ecf8c8f49f97a629c6a299a19185781245cdaeb6646399486c560b31cbc9b25",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2869,9 +2869,9 @@
    "file": "dividida-morado.gif",
    "live": "/live/play.html?design=dividida&theme=morado&cam=dual",
    "poster": "/previews/kraken/dividida-morado.avif",
-   "bytes": 16321487,
-   "sha256": "bcc38454eb64ed98003a60bd0549043accd0683b131bcb220b9c95ff0dcfc3d9",
-   "release": "v1.13.0"
+   "bytes": 16050970,
+   "sha256": "68b68abd1ec9d6a54fbc8bc928501f523b921bd1a2fe4dc128a7dc2c89e903fe",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2897,9 +2897,9 @@
    "file": "dividida-naranja-single.gif",
    "live": "/live/play.html?design=dividida&theme=naranja&cam=single",
    "poster": "/previews/kraken/dividida-naranja-single.avif",
-   "bytes": 15137426,
-   "sha256": "20b72630fc24c4d81f70bbd378dd0a4804ba2bd6373cea36b172e1db1bfeba29",
-   "release": "v1.13.0"
+   "bytes": 15408212,
+   "sha256": "1e9279a6020da4994a12a61935e45154e8b5dba42122a2cab8cae92058ce4f55",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2911,9 +2911,9 @@
    "file": "dividida-naranja-triple.gif",
    "live": "/live/play.html?design=dividida&theme=naranja&cam=triple",
    "poster": "/previews/kraken/dividida-naranja-triple.avif",
-   "bytes": 18686145,
-   "sha256": "8c07baf651fb9a82402e7b11877ccdce20ed4ed15d838600eaa33269192bf28e",
-   "release": "v1.13.0"
+   "bytes": 18650642,
+   "sha256": "21f6bdeb4fe8c36b8731422e04830d5de0e8c11b9dff3914c022b1b210d56e91",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2925,9 +2925,9 @@
    "file": "dividida-naranja.gif",
    "live": "/live/play.html?design=dividida&theme=naranja&cam=dual",
    "poster": "/previews/kraken/dividida-naranja.avif",
-   "bytes": 16174985,
-   "sha256": "be858add08990c00bad556f46e3e4c09982095745362e19441ca65dcc0556b39",
-   "release": "v1.13.0"
+   "bytes": 16245062,
+   "sha256": "f00abccce085d1dcf343ed8199d053d9382111d2e9e5573faf7ce03b65d122f3",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2967,9 +2967,9 @@
    "file": "dividida-rojo-naranja-single.gif",
    "live": "/live/play.html?design=dividida&theme=rojo-naranja&cam=single",
    "poster": "/previews/kraken/dividida-rojo-naranja-single.avif",
-   "bytes": 14082239,
-   "sha256": "e5f98256fa96436598d15ce8c0060f8262f0a07d53cb85fff8a89fb8a71f7186",
-   "release": "v1.13.0"
+   "bytes": 13817735,
+   "sha256": "52732dab6ed00f2d9e2416295dd2e9031109b9ccf2fb391d1d8c5e22baff4442",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2981,9 +2981,9 @@
    "file": "dividida-rojo-naranja-triple.gif",
    "live": "/live/play.html?design=dividida&theme=rojo-naranja&cam=triple",
    "poster": "/previews/kraken/dividida-rojo-naranja-triple.avif",
-   "bytes": 16699892,
-   "sha256": "1fb29a780ac6e8e9cffafe6f29958dafa3bf94688b9e10554b6e88abc0167dd0",
-   "release": "v1.13.0"
+   "bytes": 16354527,
+   "sha256": "e47d865142a614aa0689b6d1fcf1bb74f8beadeb5a78425028d4ab70ba76b382",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -2995,9 +2995,9 @@
    "file": "dividida-rojo-naranja.gif",
    "live": "/live/play.html?design=dividida&theme=rojo-naranja&cam=dual",
    "poster": "/previews/kraken/dividida-rojo-naranja.avif",
-   "bytes": 14441177,
-   "sha256": "80a77fb23e834254a3c24994c7fc36f63ab4a3638879e629c41ef5ac5f30c0f2",
-   "release": "v1.13.0"
+   "bytes": 14226050,
+   "sha256": "00344f56050d120a805415a31651d59c0cd9b55cdeb4c118a83a8b93457f98d3",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3009,9 +3009,9 @@
    "file": "dividida-rojo-single.gif",
    "live": "/live/play.html?design=dividida&theme=rojo&cam=single",
    "poster": "/previews/kraken/dividida-rojo-single.avif",
-   "bytes": 14102116,
-   "sha256": "4a9ad287fbb1aad4888b3bdfd8f3d981cd347a2870bd25c1571362fe056f9b7d",
-   "release": "v1.13.0"
+   "bytes": 14713207,
+   "sha256": "c8c4ceb337c0dd7e90420b588710859cbe01932fd483f8bd9cbc93683965d17c",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3023,9 +3023,9 @@
    "file": "dividida-rojo-triple.gif",
    "live": "/live/play.html?design=dividida&theme=rojo&cam=triple",
    "poster": "/previews/kraken/dividida-rojo-triple.avif",
-   "bytes": 17780577,
-   "sha256": "454ae2939f7afcf05dc3eb97802a894a7a2e56a694b849ffcfe64dc386e135b5",
-   "release": "v1.13.0"
+   "bytes": 17984794,
+   "sha256": "f95518f867c147d3b4d990858500a99f6bc7fd762a2bed40e10038f8429b33f1",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3037,9 +3037,9 @@
    "file": "dividida-rojo.gif",
    "live": "/live/play.html?design=dividida&theme=rojo&cam=dual",
    "poster": "/previews/kraken/dividida-rojo.avif",
-   "bytes": 15127771,
-   "sha256": "8704f6a0a0100ad748cea18bbbaf5f0c15e8fcb8acbc8cf7d05c280668a85019",
-   "release": "v1.13.0"
+   "bytes": 15231863,
+   "sha256": "9844ac349480a80f5fc04d05c25c8b5a0d8d008a86b1e4a63092271334afd00b",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3065,9 +3065,9 @@
    "file": "dividida-rosa-cyan-single.gif",
    "live": "/live/play.html?design=dividida&theme=rosa-cyan&cam=single",
    "poster": "/previews/kraken/dividida-rosa-cyan-single.avif",
-   "bytes": 13493482,
-   "sha256": "6d351e26a36f1c7cf9e015decc6079de324efc02afedaeaa1243ff82f5d3fef0",
-   "release": "v1.13.0"
+   "bytes": 13702252,
+   "sha256": "4cedd2a1274c723dcb52987000913280ba44171e1aee56b594f5b3a75f4584df",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3079,9 +3079,9 @@
    "file": "dividida-rosa-cyan-triple.gif",
    "live": "/live/play.html?design=dividida&theme=rosa-cyan&cam=triple",
    "poster": "/previews/kraken/dividida-rosa-cyan-triple.avif",
-   "bytes": 16538379,
-   "sha256": "615980c8612078c15b5b1f965acb3f20003f78b2fa916a3fe85282f530da6f23",
-   "release": "v1.13.0"
+   "bytes": 16642494,
+   "sha256": "99c9a4f7696d8fae620241d3c5e5ed89b5ba4c26d3c365898867f7aa863e46de",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3093,9 +3093,9 @@
    "file": "dividida-rosa-cyan.gif",
    "live": "/live/play.html?design=dividida&theme=rosa-cyan&cam=dual",
    "poster": "/previews/kraken/dividida-rosa-cyan.avif",
-   "bytes": 14464800,
-   "sha256": "7468c282d39a0d33378892eb2f716b4e220717c17c21a0942e2c0a21d57ab314",
-   "release": "v1.13.0"
+   "bytes": 14333322,
+   "sha256": "04c1bf9805c68b9108f51b9aa90156a7b608da423a87d75272e754b65a42a394",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3121,9 +3121,9 @@
    "file": "dividida-rosa-single.gif",
    "live": "/live/play.html?design=dividida&theme=rosa&cam=single",
    "poster": "/previews/kraken/dividida-rosa-single.avif",
-   "bytes": 15606553,
-   "sha256": "3e2fe0e3b2554430b1efba1ab77c77836a47049c52241a70008c19ee007eac24",
-   "release": "v1.13.0"
+   "bytes": 15634671,
+   "sha256": "c81a7955ab5aaeb611b7e38d428c0d5d2acb01dcfbf9cd955b3dc7ea1dc68d6d",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3135,9 +3135,9 @@
    "file": "dividida-rosa-triple.gif",
    "live": "/live/play.html?design=dividida&theme=rosa&cam=triple",
    "poster": "/previews/kraken/dividida-rosa-triple.avif",
-   "bytes": 19068662,
-   "sha256": "7b704e263347c5a0831da2a6357f526d16cb51c21a40ba96e10f3b0ac0896032",
-   "release": "v1.13.0"
+   "bytes": 18872768,
+   "sha256": "f9eff8dfdeca0b740b7f75a0c9dbde78737134603e235a63fc1144aa3d72995a",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3149,9 +3149,9 @@
    "file": "dividida-rosa.gif",
    "live": "/live/play.html?design=dividida&theme=rosa&cam=dual",
    "poster": "/previews/kraken/dividida-rosa.avif",
-   "bytes": 16435103,
-   "sha256": "f0ecb542e493b72396c45e423067181e5c821356013b8a95c7fe57b99d3801ce",
-   "release": "v1.13.0"
+   "bytes": 16139037,
+   "sha256": "4ec1a7a44e8348afa0522dee07b0271a511930678c796747331b82e186897748",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3177,9 +3177,9 @@
    "file": "dividida-verde-single.gif",
    "live": "/live/play.html?design=dividida&theme=verde&cam=single",
    "poster": "/previews/kraken/dividida-verde-single.avif",
-   "bytes": 14849248,
-   "sha256": "9899a6888160d640870d371fb26f6ec000be69c3b30ce100a7254829c085355f",
-   "release": "v1.13.0"
+   "bytes": 14843481,
+   "sha256": "0c3cbf29079020fe7e825742b675d97a92a5a935bcb8a8a075d936fc088e5caf",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3191,9 +3191,9 @@
    "file": "dividida-verde-triple.gif",
    "live": "/live/play.html?design=dividida&theme=verde&cam=triple",
    "poster": "/previews/kraken/dividida-verde-triple.avif",
-   "bytes": 18602704,
-   "sha256": "afc0d8cb32515c81f37eceb124638255bf11cdb976bd3297d193fec7f5f72a37",
-   "release": "v1.13.0"
+   "bytes": 18247939,
+   "sha256": "0de919bd22462443dca2db42ec3383b9b6d6ce414456b2335ac969cd0aba0bfa",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",
@@ -3205,9 +3205,9 @@
    "file": "dividida-verde.gif",
    "live": "/live/play.html?design=dividida&theme=verde&cam=dual",
    "poster": "/previews/kraken/dividida-verde.avif",
-   "bytes": 16138396,
-   "sha256": "f6a44e8492c77070203878a49c5297fd6a046065c4d65d9e04fe3db093028254",
-   "release": "v1.13.0"
+   "bytes": 16134600,
+   "sha256": "2e528aab86b060e213b2d8f23a978956e138917c13d9cf60059632f5e52fa728",
+   "release": "v1.14.1"
   },
   {
    "device": "kraken",

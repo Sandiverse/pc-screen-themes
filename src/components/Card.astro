@@ -5,7 +5,7 @@ import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
 import { href, t, type Lang } from '../i18n';
-import { valuesOf, type Design } from '../data/catalog';
+import { layoutVariant, valuesOf, type Design } from '../data/catalog';
 import { camColor } from '../data/axes';
 import type { Device } from '../data/devices';
 
@@ -13,9 +13,13 @@ interface Props {
   lang: Lang;
   design: Design;
   device: Device;
+  view?: string; // show the design in this CAM layout ('full': the full-screen card of a design made for CAM)
 }
-const { lang, design, device } = Astro.props;
-const first = design.featured;
+const { lang, design, device, view } = Astro.props;
+const shown = view ? layoutVariant(design, view) : undefined;
+const first = shown ?? design.featured;
+const link = href(lang, `${device.id}/${design.id}`) + (shown ? `#${shown.key}` : '');
+const blurb = (shown?.axes.layout === 'full' && design.blurbFull) || design.blurb;
 const colours = valuesOf(design, 'colour');
 const layouts = design.cam ? valuesOf(design, 'layout') : [];
 const upright = valuesOf(design, 'orientation').length > 1;
@@ -24,7 +28,7 @@ const n = colours.length;
 const dots = n > 9 ? colours.filter((c) => (c.info.swatches?.length ?? 0) <= 1) : colours;
 const preview = t(lang, 'playPreview', { name: design.name[lang] });
 ---
-<a class={`card card-${device.shape}`} href={href(lang, `${device.id}/${design.id}`)} data-card-root>
+<a class={`card card-${device.shape}`} href={link} data-card-root>
   <div class={device.shape}>
     {first.live ? (
       <Live src={first.live} poster={first.poster} label={preview} mode="hover" />
@@ -33,13 +37,13 @@ const preview = t(lang, 'playPreview', { name: design.name[lang] });
         <source src={first.video} type="video/mp4" />
       </video>
     )}
-    {design.cam && <CamMock layout={first.axes.layout} color={camColor(colours.find((c) => c.value === first.axes.colour)?.info.swatches)} />}
+    {design.cam && first.axes.layout !== 'full' && <CamMock layout={first.axes.layout} color={camColor(colours.find((c) => c.value === first.axes.colour)?.info.swatches)} />}
   </div>
 
   {device.shape === 'round' ? (
     <>
       <h3>{design.name[lang]}</h3>
-      <p class="muted">{design.blurb[lang]}</p>
+      <p class="muted">{blurb[lang]}</p>
       <div class="meta">
         <span class="dots">{dots.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
         <span class="mono count">

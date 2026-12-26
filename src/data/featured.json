@@ -19,5 +19,15 @@
   "lluvia": "verde",
   "git": "rosa",
   "chip": "cyan-verde"
+ },
+ "krakenFull": {
+  "synthwave": "azul-naranja",
+  "orbita": "morado-cyan",
+  "dividida": "rosa-cyan",
+  "monitor": "cyan",
+  "terminal": "verde",
+  "git": "naranja",
+  "chip": "blanco-cyan",
+  "lluvia": "rosa"
  }
 }

@@ -142,23 +142,21 @@ D.dividida = {
     // number's column and the emblem and title climb above the logo
     // full: no numbers, so the emblem grows into a core in the middle, sitting on the spine, the title under it
     const L = K.lay({
-      dual: { split: 0, emblem: [0, -168], title: -214, clipSpine: false, es: 1, tf: 12, seam: false, et: 1 / 2 },
+      dual: { split: 0, emblem: [0, -168], title: -214, clipSpine: false, es: 1, tf: 12 },
       single: { emblem: [0, -214], title: -254, clipSpine: true },
       triple: { split: 108, emblem: [108, -160], title: -254 },
-      full: { emblem: [0, -12], title: 112, es: 2.8, tf: 15, seam: true, et: 1 },
+      full: { emblem: [0, -12], title: 112, es: 2.8, tf: 15 },
     });
-    // seam: the lit cells follow the drifting grids and the emblem turns a whole turn, so nothing jumps where
-    // the grids snap back (twice / three times per loop) or at the loop point. The released dual / single /
-    // triple GIFs predate this and keep their original pattern.
     const SX = C + L.split;
     c.save(); c.beginPath(); c.arc(C, C, 296, 0, TAU); c.clip();
-    // left: hex cells drifting up, two periods per loop
+    // left: hex cells drifting up, two periods per loop. Lit cells are picked by content row (kr), not screen row,
+    // so they ride with the grid when it snaps back (the dots below too, with kd)
     c.save(); c.beginPath(); c.rect(0, 0, SX - 3, S); c.clip();
     const R = 20, hw = R * Math.sqrt(3), rowH = R * 1.5, per = rowH * 2, up = ((ph * 2) % 1) * per;
     for (let row = -2; row < S / rowH + 3; row++) for (let col = -1; col < SX / hw + 2; col++) {
       const x = col * hw + (row % 2 ? hw / 2 : 0), y = row * rowH - up;
       poly(c, Array.from({ length: 7 }, (_, k) => [x + Math.cos(deg(60 * k + 30)) * R, y + Math.sin(deg(60 * k + 30)) * R]));
-      const kr = L.seam ? row + 2 * Math.floor(ph * 2) : row, rm = ((kr % 4) + 4) % 4, lit = hash(col * 13.1 + rm * 7.3) > 0.8;
+      const kr = row + 2 * Math.floor(ph * 2), rm = ((kr % 4) + 4) % 4, lit = hash(col * 13.1 + rm * 7.3) > 0.8;
       if (lit) { c.fillStyle = g(0.2 * (0.6 + 0.4 * Math.sin(TAU * 2 * ph + col))); c.fill(); }
       c.lineWidth = 1; c.strokeStyle = g(lit ? 0.45 : 0.16); c.stroke();
     }
@@ -167,7 +165,7 @@ D.dividida = {
     c.save(); c.beginPath(); c.rect(SX + 3, 0, S, S); c.clip();
     const sp = 22, dn = ((ph * 3) % 1) * sp;
     for (let row = -1; row < S / sp + 2; row++) for (let col = 0; col < C / sp + 1; col++) {
-      const kd = L.seam ? row - Math.floor(ph * 3) : row, rm = ((kd % 3) + 3) % 3, lit = hash(col * 5.1 + rm * 3.3) > 0.85;
+      const kd = row - Math.floor(ph * 3), rm = ((kd % 3) + 3) % 3, lit = hash(col * 5.1 + rm * 3.3) > 0.85;
       c.fillStyle = g2(lit ? 0.85 : 0.22); c.beginPath(); c.arc(SX + 11 + col * sp, row * sp + dn, lit ? 2.4 : 1.2, 0, TAU); c.fill();
     }
     c.restore();
@@ -208,7 +206,8 @@ D.dividida = {
       }
     }
     arc(c, 26 * es, Math.PI / 2, Math.PI * 1.5, 2 * lw, g(0.9), ex, ey); arc(c, 26 * es, -Math.PI / 2, Math.PI / 2, 2 * lw, g2(0.9), ex, ey);
-    for (let k = 0; k < 2; k++) { const a0 = spin(t, L.et) + k * Math.PI; arc(c, 17 * es, a0, a0 + deg(100), 2.5 * lw, (k ? g2 : g)(0.95), ex, ey); }
+    // the two inner arcs differ in colour, so they turn a whole turn per loop (half a turn would swap them)
+    for (let k = 0; k < 2; k++) { const a0 = spin(t, 1) + k * Math.PI; arc(c, 17 * es, a0, a0 + deg(100), 2.5 * lw, (k ? g2 : g)(0.95), ex, ey); }
     c.fillStyle = hot(0.95); c.beginPath(); c.moveTo(ex, ey - 5 * es); c.lineTo(ex + 5 * es, ey); c.lineTo(ex, ey + 5 * es); c.lineTo(ex - 5 * es, ey); c.fill();
     font(c, L.tf, K.TITLE, 700, 5); c.textAlign = 'center'; c.fillStyle = hot(0.9); c.fillText('DUAL CORE', C + 2, C + L.title); c.textAlign = 'left';
     for (let i = 0; i < 8; i++) for (const [x0, col, o] of [[C - 150, g, 0], [C + 46, g2, 2]]) {

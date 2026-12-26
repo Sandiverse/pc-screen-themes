@@ -25,7 +25,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
 ---
 <Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
   <article class="wrap page">
-    <a class="back mono" href={href(lang) + `#${device.id}`}>← {t(lang, 'allThemes')}</a>
+    <a class="back mono" href={href(lang) + `#${device.id}${design.group ? `-${design.group}` : ''}`}>← {t(lang, 'allThemes')}</a>
     <header>
       <p class="kicker">{device.name} · {device.resolution}</p>
       <h1>{name}</h1>

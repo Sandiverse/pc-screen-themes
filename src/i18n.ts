@@ -41,7 +41,10 @@ export const ui = {
     es: 'LCD redonda de 640×640 en la bomba. Cada diseño es un GIF con loop perfecto cada 6 segundos; se carga en NZXT CAM.',
   },
   krakenFull: { en: 'Full-screen designs', es: 'Diseños de pantalla completa' },
-  krakenFullText: { en: 'Artwork across the whole screen.', es: 'Arte en toda la pantalla.' },
+  krakenFullText: {
+    en: 'Artwork across the whole screen. The eight designs for CAM’s temperatures that also come in this version are here too.',
+    es: 'Arte en toda la pantalla. Aquí también están los ocho diseños para las temperaturas de CAM que vienen en esta versión.',
+  },
   krakenTemp: { en: 'Designs for CAM’s temperatures', es: 'Diseños para las temperaturas de CAM' },
   krakenTempText: {
     en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable. Several also come in a full-screen version, without the dark band.',
