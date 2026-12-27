@@ -1,12 +1,14 @@
 // The downloads (.vmax and GIFs) are GitHub release assets; the site only hosts the light previews.
-// Each file is linked to the release that holds its newest copy (`release` in src/data/manifest.json),
-// so a release only needs the files that changed. PUBLIC_DOWNLOAD_BASE overrides the base if they move.
+// The page links to the site's own /download/ addresses, which redirect to the release that holds each copy
+// (src/pages/download/), so links stay the same if the files ever move. PUBLIC_DOWNLOAD_BASE overrides the base.
 const DEFAULT_BASE = 'https://github.com/Sandiverse/pc-screen-themes/releases/download';
-export const DOWNLOAD_BASE: string = (import.meta.env.PUBLIC_DOWNLOAD_BASE || DEFAULT_BASE).replace(/\/+$/, '');
+const DOWNLOAD_BASE: string = (import.meta.env.PUBLIC_DOWNLOAD_BASE || DEFAULT_BASE).replace(/\/+$/, '');
 
-export function downloadUrl(file: string, release?: string): string | null {
-  return DOWNLOAD_BASE && release ? `${DOWNLOAD_BASE}/${release}/${encodeURIComponent(file)}` : null;
-}
+/** Where a file really is. */
+export const githubUrl = (file: string, release: string) => `${DOWNLOAD_BASE}/${release}/${encodeURIComponent(file)}`;
+
+/** The address the page links to: the current copy, or one version of it (1 = the first). */
+export const downloadUrl = (file: string, version?: number) => `/download/${version ? `v${version}/` : ''}${encodeURIComponent(file)}`;
 
 // Where each screen's own app comes from (linked from the install steps).
 export const XYZ_SOFTWARE_URL = 'https://xyzpcgear.com/product/xyz-viewpro-msd901/';   // "Software" section

@@ -5,7 +5,7 @@
 // picks the colour of the full-screen card that CAM designs with a full layout also get on the home page.
 import manifest from './manifest.json';
 import featured from './featured.json';
-import releasesJson from './releases.json';
+import { versionsOf, type Version } from './versions';
 import type { Text } from '../i18n';
 import { AXIS_ORDER, axisValue, valueRank, type AxisValue } from './axes';
 import type { DeviceId } from './devices';
@@ -24,21 +24,6 @@ export interface Variant {
   versions: Version[]; // oldest first; the last one is the file itself
   fresh: number; // when it was added or reworked: the release's major.minor as one number (a fix, vX.Y.Z, isn't news)
 }
-
-/** One published copy of a file. */
-export interface Version {
-  release: string;
-  bytes: number;
-}
-
-/** A release: its date and, if it replaced files, what changed. `repack`: same themes, only the packaging changed,
- *  so the copies it replaced aren't offered as versions. */
-export interface Release {
-  date: string;
-  note?: Text;
-  repack?: boolean;
-}
-export const RELEASES = releasesJson as Record<string, Release>;
 
 type Field = 'fieldClock' | 'fieldDate' | 'fieldCpu' | 'fieldGpu' | 'fieldNames' | 'fieldRam' | 'fieldNet' | 'fieldSpectrum';
 
@@ -183,12 +168,6 @@ const DEFS: DesignDef[] = [
 ];
 
 const FILES = (manifest.files as ManifestFile[]);
-
-function versionsOf(f: ManifestFile): Version[] {
-  const all = [...(f.history ?? []), { release: f.release, bytes: f.bytes }].map(({ release, bytes }) => ({ release, bytes }));
-  for (const { release } of all) if (!RELEASES[release]) throw new Error(`${release} (${f.file}) is missing from releases.json`);
-  return all.filter((_, i) => !RELEASES[all[i + 1]?.release]?.repack);
-}
 
 function freshness(f: ManifestFile): number {
   const tags = [...(f.history ?? []), f].map((v) => v.release.slice(1).split('.').map(Number));

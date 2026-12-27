@@ -67,7 +67,6 @@ code, kbd { font-family: var(--mono); font-size: 0.95em; }
 .btn:hover { color: #0b0714; background: #dcc4ff; transform: translateY(-1px); box-shadow: 0 0 34px rgba(148, 0, 255, 0.55); }
 .btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn.ghost:hover { color: var(--text); background: transparent; box-shadow: inset 0 0 0 1px var(--accent), 0 0 24px rgba(148, 0, 255, 0.35); }
-.btn[aria-disabled='true'] { background: var(--panel-2); color: var(--dim); box-shadow: inset 0 0 0 1px var(--line); cursor: not-allowed; transform: none; }
 .btn small { font: 500 0.85rem/1.2 var(--body); letter-spacing: 0; text-transform: none; }
 .btn.ghost small { color: var(--muted); }
 

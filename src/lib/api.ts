@@ -1,14 +1,17 @@
 // Server only: what the API routes share.
 import { SUPABASE_SECRET_KEY } from 'astro:env/server';
 import manifest from '../data/manifest.json';
+import { versionsOf } from '../data/versions';
 
-interface Entry { device: string; design: string; file: string; release: string; history?: { release: string }[] }
+interface Entry { device: string; design: string; file: string; release: string; bytes: number; history?: { release: string; bytes: number }[] }
 
-/** Every downloadable file: its design ('kraken/dividida'), current release and all the releases that held it. */
+/** Every downloadable file: its design ('kraken/dividida'), current release, all the releases that held it, and the
+ *  release of each version it is offered in (version 1 first). */
 export const FILES = new Map((manifest.files as Entry[]).map((f) => [f.file, {
   design: `${f.device}/${f.design}`,
   release: f.release,
   releases: [...(f.history ?? []).map((h) => h.release), f.release],
+  versions: versionsOf(f).map((v) => v.release),
 }]));
 
 export const json = (body: unknown, status = 200, cache = 'no-store') =>

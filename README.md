@@ -1,6 +1,6 @@
 # PC Screen Themes: gallery
 
-Live at **https://themes.sandiverse.dev** (Vercel). An Astro site, prerendered except for three small API routes, that showcases animated themes for PC monitoring screens and links to their downloads:
+Live at **https://themes.sandiverse.dev** (Vercel). An Astro site, prerendered except for the API and download routes, that showcases animated themes for PC monitoring screens and links to their downloads:
 
 - **NZXT Kraken Elite 360**: 640×640 round pump LCD, looping GIFs loaded in NZXT CAM.
 - **XYZ VIEW PRO MSD901**: 1920×462 strip, `.vmax` themes for XYZ Nexus Software.
@@ -21,9 +21,11 @@ Node 22.23 or newer (Astro 7). Copy `.env.example` to `.env` for the votes and c
 ## Downloads and versions
 
 The site only hosts light previews (`public/previews/`) and the live player (`public/live/`). The downloads (GIFs and `.vmax`) are assets of
-this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/releases), and each button links to
-`releases/download/<release>/<file>`, where `<release>` is the release that holds that file's newest copy
-(recorded in `src/data/manifest.json` together with the file's SHA-256).
+this repo's [GitHub releases](https://github.com/Sandiverse/pc-screen-themes/releases). The buttons link to the site's
+own `/download/<file>`, which redirects to `releases/download/<release>/<file>`, where `<release>` is the release that
+holds that file's newest copy (recorded in `src/data/manifest.json` together with the file's SHA-256).
+`/download/v1/<file>` is that file's first version. It's only a redirect (`src/lib/download.ts`): the file goes straight
+from GitHub to the visitor and doesn't use Vercel's bandwidth.
 
 - `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts; `v1.13.0`
   adds the Kraken designs in 13 new colours (830 GIFs); `v1.14.0` adds full-screen versions of 8 designs made for

@@ -66,7 +66,6 @@ export const ui = {
   colourPick: { en: 'Colour', es: 'Color' },
   downloadGif: { en: 'Download GIF', es: 'Descargar GIF' },
   downloadVmax: { en: 'Download .vmax', es: 'Descargar .vmax' },
-  comingSoon: { en: 'Downloads coming soon', es: 'Descargas próximamente' },
   details: { en: 'Details', es: 'Detalles' },
   krakenSpecs: { en: '640×640 · 25 fps · 6 s loop · GIF', es: '640×640 · 25 fps · loop de 6 s · GIF' },
   xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
