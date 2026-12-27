@@ -4677,7 +4677,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "ambar"
+    "colour": "ambar",
+    "layout": "full"
    },
    "file": "jarvis-ambar.gif",
    "live": "/live/play.html?design=jarvis&theme=ambar&cam=dual",
@@ -4690,7 +4691,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "azul-cyan"
+    "colour": "azul-cyan",
+    "layout": "full"
    },
    "file": "jarvis-azul-cyan.gif",
    "live": "/live/play.html?design=jarvis&theme=azul-cyan&cam=dual",
@@ -4703,7 +4705,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "azul-naranja"
+    "colour": "azul-naranja",
+    "layout": "full"
    },
    "file": "jarvis-azul-naranja.gif",
    "live": "/live/play.html?design=jarvis&theme=azul-naranja&cam=dual",
@@ -4716,7 +4719,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "azul"
+    "colour": "azul",
+    "layout": "full"
    },
    "file": "jarvis-azul.gif",
    "live": "/live/play.html?design=jarvis&theme=azul&cam=dual",
@@ -4729,7 +4733,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "blanco-cyan"
+    "colour": "blanco-cyan",
+    "layout": "full"
    },
    "file": "jarvis-blanco-cyan.gif",
    "live": "/live/play.html?design=jarvis&theme=blanco-cyan&cam=dual",
@@ -4742,7 +4747,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "blanco-rojo"
+    "colour": "blanco-rojo",
+    "layout": "full"
    },
    "file": "jarvis-blanco-rojo.gif",
    "live": "/live/play.html?design=jarvis&theme=blanco-rojo&cam=dual",
@@ -4755,7 +4761,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "blanco"
+    "colour": "blanco",
+    "layout": "full"
    },
    "file": "jarvis-blanco.gif",
    "live": "/live/play.html?design=jarvis&theme=blanco&cam=dual",
@@ -4768,7 +4775,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "cyan-verde"
+    "colour": "cyan-verde",
+    "layout": "full"
    },
    "file": "jarvis-cyan-verde.gif",
    "live": "/live/play.html?design=jarvis&theme=cyan-verde&cam=dual",
@@ -4781,7 +4789,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "cyan"
+    "colour": "cyan",
+    "layout": "full"
    },
    "file": "jarvis-cyan.gif",
    "live": "/live/play.html?design=jarvis&theme=cyan&cam=dual",
@@ -4794,7 +4803,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "morado-cyan"
+    "colour": "morado-cyan",
+    "layout": "full"
    },
    "file": "jarvis-morado-cyan.gif",
    "live": "/live/play.html?design=jarvis&theme=morado-cyan&cam=dual",
@@ -4807,7 +4817,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "morado-rosa"
+    "colour": "morado-rosa",
+    "layout": "full"
    },
    "file": "jarvis-morado-rosa.gif",
    "live": "/live/play.html?design=jarvis&theme=morado-rosa&cam=dual",
@@ -4820,12 +4831,12 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "morado-verde"
+    "colour": "morado-verde",
+    "layout": "full"
    },
    "file": "jarvis-morado-verde.gif",
    "live": "/live/play.html?design=jarvis&theme=morado-verde&cam=dual",
    "poster": "/previews/kraken/jarvis-morado-verde.avif",
-   "og": "/previews/kraken/og/jarvis.jpg",
    "bytes": 19277418,
    "sha256": "2cb91c982271fcf6aa3ad8f3ab9fe07db25fbc9c583d73c1b1f68cbe9c361e7a",
    "release": "v1.0.0"
@@ -4834,7 +4845,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "morado"
+    "colour": "morado",
+    "layout": "full"
    },
    "file": "jarvis-morado.gif",
    "live": "/live/play.html?design=jarvis&theme=morado&cam=dual",
@@ -4847,7 +4859,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "naranja"
+    "colour": "naranja",
+    "layout": "full"
    },
    "file": "jarvis-naranja.gif",
    "live": "/live/play.html?design=jarvis&theme=naranja&cam=dual",
@@ -4860,7 +4873,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "rojo-naranja"
+    "colour": "rojo-naranja",
+    "layout": "full"
    },
    "file": "jarvis-rojo-naranja.gif",
    "live": "/live/play.html?design=jarvis&theme=rojo-naranja&cam=dual",
@@ -4873,7 +4887,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "rojo"
+    "colour": "rojo",
+    "layout": "full"
    },
    "file": "jarvis-rojo.gif",
    "live": "/live/play.html?design=jarvis&theme=rojo&cam=dual",
@@ -4886,7 +4901,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "rosa-cyan"
+    "colour": "rosa-cyan",
+    "layout": "full"
    },
    "file": "jarvis-rosa-cyan.gif",
    "live": "/live/play.html?design=jarvis&theme=rosa-cyan&cam=dual",
@@ -4899,7 +4915,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "rosa"
+    "colour": "rosa",
+    "layout": "full"
    },
    "file": "jarvis-rosa.gif",
    "live": "/live/play.html?design=jarvis&theme=rosa&cam=dual",
@@ -4912,7 +4929,8 @@
    "device": "kraken",
    "design": "jarvis",
    "axes": {
-    "colour": "verde"
+    "colour": "verde",
+    "layout": "full"
    },
    "file": "jarvis-verde.gif",
    "live": "/live/play.html?design=jarvis&theme=verde&cam=dual",
@@ -4923,7 +4941,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "ambar",
     "layout": "single"
@@ -4937,7 +4955,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "ambar",
     "layout": "triple"
@@ -4951,7 +4969,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "ambar",
     "layout": "dual"
@@ -4965,7 +4983,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-cyan",
     "layout": "single"
@@ -4979,7 +4997,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-cyan",
     "layout": "triple"
@@ -4993,7 +5011,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-cyan",
     "layout": "dual"
@@ -5007,7 +5025,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-naranja",
     "layout": "single"
@@ -5021,7 +5039,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-naranja",
     "layout": "triple"
@@ -5035,7 +5053,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul-naranja",
     "layout": "dual"
@@ -5049,7 +5067,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul",
     "layout": "single"
@@ -5063,7 +5081,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul",
     "layout": "triple"
@@ -5077,7 +5095,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "azul",
     "layout": "dual"
@@ -5091,7 +5109,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "single"
@@ -5105,7 +5123,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "triple"
@@ -5119,7 +5137,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "dual"
@@ -5133,7 +5151,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "single"
@@ -5147,7 +5165,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "triple"
@@ -5161,7 +5179,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "dual"
@@ -5175,7 +5193,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco",
     "layout": "single"
@@ -5189,7 +5207,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco",
     "layout": "triple"
@@ -5203,7 +5221,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "blanco",
     "layout": "dual"
@@ -5217,7 +5235,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan",
     "layout": "single"
@@ -5231,7 +5249,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan",
     "layout": "triple"
@@ -5245,7 +5263,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan-verde",
     "layout": "single"
@@ -5259,7 +5277,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan-verde",
     "layout": "triple"
@@ -5273,7 +5291,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan-verde",
     "layout": "dual"
@@ -5287,7 +5305,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "cyan",
     "layout": "dual"
@@ -5301,7 +5319,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-cyan",
     "layout": "single"
@@ -5315,7 +5333,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-cyan",
     "layout": "triple"
@@ -5329,7 +5347,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-cyan",
     "layout": "dual"
@@ -5343,7 +5361,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-rosa",
     "layout": "single"
@@ -5357,7 +5375,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-rosa",
     "layout": "triple"
@@ -5371,7 +5389,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-rosa",
     "layout": "dual"
@@ -5385,7 +5403,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado",
     "layout": "single"
@@ -5399,7 +5417,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado",
     "layout": "triple"
@@ -5413,7 +5431,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-verde",
     "layout": "single"
@@ -5427,7 +5445,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-verde",
     "layout": "triple"
@@ -5441,7 +5459,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado-verde",
     "layout": "dual"
@@ -5455,7 +5473,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "morado",
     "layout": "dual"
@@ -5463,14 +5481,14 @@
    "file": "jarvis-temp-morado.gif",
    "live": "/live/play.html?design=jarvis-temp&theme=morado&cam=dual",
    "poster": "/previews/kraken/jarvis-temp-morado.avif",
-   "og": "/previews/kraken/og/jarvis-temp.jpg",
+   "og": "/previews/kraken/og/jarvis.jpg",
    "bytes": 21963494,
    "sha256": "b2caa132e626061e337f8d587f2facfec71721fa14779905ba3f596687d06e7e",
    "release": "v1.0.0"
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "naranja",
     "layout": "single"
@@ -5484,7 +5502,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "naranja",
     "layout": "triple"
@@ -5498,7 +5516,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "naranja",
     "layout": "dual"
@@ -5512,7 +5530,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "single"
@@ -5526,7 +5544,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "triple"
@@ -5540,7 +5558,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "dual"
@@ -5554,7 +5572,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo",
     "layout": "single"
@@ -5568,7 +5586,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo",
     "layout": "triple"
@@ -5582,7 +5600,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rojo",
     "layout": "dual"
@@ -5596,7 +5614,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "single"
@@ -5610,7 +5628,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "triple"
@@ -5624,7 +5642,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "dual"
@@ -5638,7 +5656,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa",
     "layout": "single"
@@ -5652,7 +5670,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa",
     "layout": "triple"
@@ -5666,7 +5684,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "rosa",
     "layout": "dual"
@@ -5680,7 +5698,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "verde",
     "layout": "single"
@@ -5694,7 +5712,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "verde",
     "layout": "triple"
@@ -5708,7 +5726,7 @@
   },
   {
    "device": "kraken",
-   "design": "jarvis-temp",
+   "design": "jarvis",
    "axes": {
     "colour": "verde",
     "layout": "dual"
@@ -9718,7 +9736,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "ambar"
+    "colour": "ambar",
+    "layout": "full"
    },
    "file": "reactor-ambar.gif",
    "live": "/live/play.html?design=reactor&theme=ambar&cam=dual",
@@ -9731,12 +9750,12 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "azul-cyan"
+    "colour": "azul-cyan",
+    "layout": "full"
    },
    "file": "reactor-azul-cyan.gif",
    "live": "/live/play.html?design=reactor&theme=azul-cyan&cam=dual",
    "poster": "/previews/kraken/reactor-azul-cyan.avif",
-   "og": "/previews/kraken/og/reactor.jpg",
    "bytes": 17322983,
    "sha256": "4f1a114152b273b792333457217f6ec17efcdf4eed74b0b35977e991df676f93",
    "release": "v1.13.0"
@@ -9745,7 +9764,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "azul-naranja"
+    "colour": "azul-naranja",
+    "layout": "full"
    },
    "file": "reactor-azul-naranja.gif",
    "live": "/live/play.html?design=reactor&theme=azul-naranja&cam=dual",
@@ -9758,7 +9778,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "azul"
+    "colour": "azul",
+    "layout": "full"
    },
    "file": "reactor-azul.gif",
    "live": "/live/play.html?design=reactor&theme=azul&cam=dual",
@@ -9771,7 +9792,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "blanco-cyan"
+    "colour": "blanco-cyan",
+    "layout": "full"
    },
    "file": "reactor-blanco-cyan.gif",
    "live": "/live/play.html?design=reactor&theme=blanco-cyan&cam=dual",
@@ -9784,7 +9806,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "blanco-rojo"
+    "colour": "blanco-rojo",
+    "layout": "full"
    },
    "file": "reactor-blanco-rojo.gif",
    "live": "/live/play.html?design=reactor&theme=blanco-rojo&cam=dual",
@@ -9797,7 +9820,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "blanco"
+    "colour": "blanco",
+    "layout": "full"
    },
    "file": "reactor-blanco.gif",
    "live": "/live/play.html?design=reactor&theme=blanco&cam=dual",
@@ -9810,7 +9834,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "cyan-verde"
+    "colour": "cyan-verde",
+    "layout": "full"
    },
    "file": "reactor-cyan-verde.gif",
    "live": "/live/play.html?design=reactor&theme=cyan-verde&cam=dual",
@@ -9823,7 +9848,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "cyan"
+    "colour": "cyan",
+    "layout": "full"
    },
    "file": "reactor-cyan.gif",
    "live": "/live/play.html?design=reactor&theme=cyan&cam=dual",
@@ -9836,7 +9862,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "morado-cyan"
+    "colour": "morado-cyan",
+    "layout": "full"
    },
    "file": "reactor-morado-cyan.gif",
    "live": "/live/play.html?design=reactor&theme=morado-cyan&cam=dual",
@@ -9849,7 +9876,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "morado-rosa"
+    "colour": "morado-rosa",
+    "layout": "full"
    },
    "file": "reactor-morado-rosa.gif",
    "live": "/live/play.html?design=reactor&theme=morado-rosa&cam=dual",
@@ -9862,7 +9890,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "morado-verde"
+    "colour": "morado-verde",
+    "layout": "full"
    },
    "file": "reactor-morado-verde.gif",
    "live": "/live/play.html?design=reactor&theme=morado-verde&cam=dual",
@@ -9875,7 +9904,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "morado"
+    "colour": "morado",
+    "layout": "full"
    },
    "file": "reactor-morado.gif",
    "live": "/live/play.html?design=reactor&theme=morado&cam=dual",
@@ -9888,7 +9918,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "naranja"
+    "colour": "naranja",
+    "layout": "full"
    },
    "file": "reactor-naranja.gif",
    "live": "/live/play.html?design=reactor&theme=naranja&cam=dual",
@@ -9901,7 +9932,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "rojo-naranja"
+    "colour": "rojo-naranja",
+    "layout": "full"
    },
    "file": "reactor-rojo-naranja.gif",
    "live": "/live/play.html?design=reactor&theme=rojo-naranja&cam=dual",
@@ -9914,7 +9946,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "rojo"
+    "colour": "rojo",
+    "layout": "full"
    },
    "file": "reactor-rojo.gif",
    "live": "/live/play.html?design=reactor&theme=rojo&cam=dual",
@@ -9927,7 +9960,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "rosa-cyan"
+    "colour": "rosa-cyan",
+    "layout": "full"
    },
    "file": "reactor-rosa-cyan.gif",
    "live": "/live/play.html?design=reactor&theme=rosa-cyan&cam=dual",
@@ -9940,7 +9974,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "rosa"
+    "colour": "rosa",
+    "layout": "full"
    },
    "file": "reactor-rosa.gif",
    "live": "/live/play.html?design=reactor&theme=rosa&cam=dual",
@@ -9953,7 +9988,8 @@
    "device": "kraken",
    "design": "reactor",
    "axes": {
-    "colour": "verde"
+    "colour": "verde",
+    "layout": "full"
    },
    "file": "reactor-verde.gif",
    "live": "/live/play.html?design=reactor&theme=verde&cam=dual",
@@ -9964,7 +10000,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "ambar",
     "layout": "single"
@@ -9978,7 +10014,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "ambar",
     "layout": "triple"
@@ -9992,7 +10028,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "ambar",
     "layout": "dual"
@@ -10006,7 +10042,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-cyan",
     "layout": "single"
@@ -10020,7 +10056,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-cyan",
     "layout": "triple"
@@ -10034,7 +10070,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-cyan",
     "layout": "dual"
@@ -10048,7 +10084,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-naranja",
     "layout": "single"
@@ -10062,7 +10098,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-naranja",
     "layout": "triple"
@@ -10076,7 +10112,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul-naranja",
     "layout": "dual"
@@ -10084,14 +10120,14 @@
    "file": "reactor-temp-azul-naranja.gif",
    "live": "/live/play.html?design=reactor-temp&theme=azul-naranja&cam=dual",
    "poster": "/previews/kraken/reactor-temp-azul-naranja.avif",
-   "og": "/previews/kraken/og/reactor-temp.jpg",
+   "og": "/previews/kraken/og/reactor.jpg",
    "bytes": 8998888,
    "sha256": "9278e57e8b181d2753e46fac5c397028a4f36b203194bc7557e71d08da8ecd13",
    "release": "v1.13.0"
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul",
     "layout": "single"
@@ -10105,7 +10141,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul",
     "layout": "triple"
@@ -10119,7 +10155,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "azul",
     "layout": "dual"
@@ -10133,7 +10169,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "single"
@@ -10147,7 +10183,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "triple"
@@ -10161,7 +10197,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "dual"
@@ -10175,7 +10211,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "single"
@@ -10189,7 +10225,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "triple"
@@ -10203,7 +10239,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "dual"
@@ -10217,7 +10253,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco",
     "layout": "single"
@@ -10231,7 +10267,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco",
     "layout": "triple"
@@ -10245,7 +10281,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "blanco",
     "layout": "dual"
@@ -10259,7 +10295,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan",
     "layout": "single"
@@ -10273,7 +10309,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan",
     "layout": "triple"
@@ -10287,7 +10323,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan-verde",
     "layout": "single"
@@ -10301,7 +10337,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan-verde",
     "layout": "triple"
@@ -10315,7 +10351,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan-verde",
     "layout": "dual"
@@ -10329,7 +10365,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "cyan",
     "layout": "dual"
@@ -10343,7 +10379,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-cyan",
     "layout": "single"
@@ -10357,7 +10393,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-cyan",
     "layout": "triple"
@@ -10371,7 +10407,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-cyan",
     "layout": "dual"
@@ -10385,7 +10421,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-rosa",
     "layout": "single"
@@ -10399,7 +10435,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-rosa",
     "layout": "triple"
@@ -10413,7 +10449,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-rosa",
     "layout": "dual"
@@ -10427,7 +10463,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado",
     "layout": "single"
@@ -10441,7 +10477,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado",
     "layout": "triple"
@@ -10455,7 +10491,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-verde",
     "layout": "single"
@@ -10469,7 +10505,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-verde",
     "layout": "triple"
@@ -10483,7 +10519,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado-verde",
     "layout": "dual"
@@ -10497,7 +10533,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "morado",
     "layout": "dual"
@@ -10511,7 +10547,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "naranja",
     "layout": "single"
@@ -10525,7 +10561,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "naranja",
     "layout": "triple"
@@ -10539,7 +10575,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "naranja",
     "layout": "dual"
@@ -10553,7 +10589,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "single"
@@ -10567,7 +10603,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "triple"
@@ -10581,7 +10617,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "dual"
@@ -10595,7 +10631,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo",
     "layout": "single"
@@ -10609,7 +10645,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo",
     "layout": "triple"
@@ -10623,7 +10659,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rojo",
     "layout": "dual"
@@ -10637,7 +10673,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "single"
@@ -10651,7 +10687,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "triple"
@@ -10665,7 +10701,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "dual"
@@ -10679,7 +10715,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa",
     "layout": "single"
@@ -10693,7 +10729,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa",
     "layout": "triple"
@@ -10707,7 +10743,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "rosa",
     "layout": "dual"
@@ -10721,7 +10757,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "verde",
     "layout": "single"
@@ -10735,7 +10771,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "verde",
     "layout": "triple"
@@ -10749,7 +10785,7 @@
   },
   {
    "device": "kraken",
-   "design": "reactor-temp",
+   "design": "reactor",
    "axes": {
     "colour": "verde",
     "layout": "dual"
@@ -13143,7 +13179,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "ambar"
+    "colour": "ambar",
+    "layout": "full"
    },
    "file": "tunel-ambar.gif",
    "live": "/live/play.html?design=tunel&theme=ambar&cam=dual",
@@ -13156,7 +13193,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "azul-cyan"
+    "colour": "azul-cyan",
+    "layout": "full"
    },
    "file": "tunel-azul-cyan.gif",
    "live": "/live/play.html?design=tunel&theme=azul-cyan&cam=dual",
@@ -13169,7 +13207,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "azul-naranja"
+    "colour": "azul-naranja",
+    "layout": "full"
    },
    "file": "tunel-azul-naranja.gif",
    "live": "/live/play.html?design=tunel&theme=azul-naranja&cam=dual",
@@ -13182,7 +13221,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "azul"
+    "colour": "azul",
+    "layout": "full"
    },
    "file": "tunel-azul.gif",
    "live": "/live/play.html?design=tunel&theme=azul&cam=dual",
@@ -13195,7 +13235,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "blanco-cyan"
+    "colour": "blanco-cyan",
+    "layout": "full"
    },
    "file": "tunel-blanco-cyan.gif",
    "live": "/live/play.html?design=tunel&theme=blanco-cyan&cam=dual",
@@ -13208,7 +13249,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "blanco-rojo"
+    "colour": "blanco-rojo",
+    "layout": "full"
    },
    "file": "tunel-blanco-rojo.gif",
    "live": "/live/play.html?design=tunel&theme=blanco-rojo&cam=dual",
@@ -13221,7 +13263,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "blanco"
+    "colour": "blanco",
+    "layout": "full"
    },
    "file": "tunel-blanco.gif",
    "live": "/live/play.html?design=tunel&theme=blanco&cam=dual",
@@ -13234,7 +13277,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "cyan-verde"
+    "colour": "cyan-verde",
+    "layout": "full"
    },
    "file": "tunel-cyan-verde.gif",
    "live": "/live/play.html?design=tunel&theme=cyan-verde&cam=dual",
@@ -13247,7 +13291,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "cyan"
+    "colour": "cyan",
+    "layout": "full"
    },
    "file": "tunel-cyan.gif",
    "live": "/live/play.html?design=tunel&theme=cyan&cam=dual",
@@ -13260,7 +13305,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "morado-cyan"
+    "colour": "morado-cyan",
+    "layout": "full"
    },
    "file": "tunel-morado-cyan.gif",
    "live": "/live/play.html?design=tunel&theme=morado-cyan&cam=dual",
@@ -13273,12 +13319,12 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "morado-rosa"
+    "colour": "morado-rosa",
+    "layout": "full"
    },
    "file": "tunel-morado-rosa.gif",
    "live": "/live/play.html?design=tunel&theme=morado-rosa&cam=dual",
    "poster": "/previews/kraken/tunel-morado-rosa.avif",
-   "og": "/previews/kraken/og/tunel.jpg",
    "bytes": 31646261,
    "sha256": "ba77283ef0f59dcdd233344b9f747650179bcdbd23565e90dd5a0c4b13fcb169",
    "release": "v1.13.0"
@@ -13287,7 +13333,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "morado-verde"
+    "colour": "morado-verde",
+    "layout": "full"
    },
    "file": "tunel-morado-verde.gif",
    "live": "/live/play.html?design=tunel&theme=morado-verde&cam=dual",
@@ -13300,7 +13347,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "morado"
+    "colour": "morado",
+    "layout": "full"
    },
    "file": "tunel-morado.gif",
    "live": "/live/play.html?design=tunel&theme=morado&cam=dual",
@@ -13313,7 +13361,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "naranja"
+    "colour": "naranja",
+    "layout": "full"
    },
    "file": "tunel-naranja.gif",
    "live": "/live/play.html?design=tunel&theme=naranja&cam=dual",
@@ -13326,7 +13375,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "rojo-naranja"
+    "colour": "rojo-naranja",
+    "layout": "full"
    },
    "file": "tunel-rojo-naranja.gif",
    "live": "/live/play.html?design=tunel&theme=rojo-naranja&cam=dual",
@@ -13339,7 +13389,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "rojo"
+    "colour": "rojo",
+    "layout": "full"
    },
    "file": "tunel-rojo.gif",
    "live": "/live/play.html?design=tunel&theme=rojo&cam=dual",
@@ -13352,7 +13403,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "rosa-cyan"
+    "colour": "rosa-cyan",
+    "layout": "full"
    },
    "file": "tunel-rosa-cyan.gif",
    "live": "/live/play.html?design=tunel&theme=rosa-cyan&cam=dual",
@@ -13365,7 +13417,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "rosa"
+    "colour": "rosa",
+    "layout": "full"
    },
    "file": "tunel-rosa.gif",
    "live": "/live/play.html?design=tunel&theme=rosa&cam=dual",
@@ -13378,7 +13431,8 @@
    "device": "kraken",
    "design": "tunel",
    "axes": {
-    "colour": "verde"
+    "colour": "verde",
+    "layout": "full"
    },
    "file": "tunel-verde.gif",
    "live": "/live/play.html?design=tunel&theme=verde&cam=dual",
@@ -13389,7 +13443,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "ambar",
     "layout": "single"
@@ -13403,7 +13457,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "ambar",
     "layout": "triple"
@@ -13417,7 +13471,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "ambar",
     "layout": "dual"
@@ -13431,7 +13485,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-cyan",
     "layout": "single"
@@ -13445,7 +13499,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-cyan",
     "layout": "triple"
@@ -13459,7 +13513,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-cyan",
     "layout": "dual"
@@ -13473,7 +13527,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-naranja",
     "layout": "single"
@@ -13487,7 +13541,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-naranja",
     "layout": "triple"
@@ -13501,7 +13555,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul-naranja",
     "layout": "dual"
@@ -13515,7 +13569,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul",
     "layout": "single"
@@ -13529,7 +13583,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul",
     "layout": "triple"
@@ -13543,7 +13597,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "azul",
     "layout": "dual"
@@ -13557,7 +13611,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "single"
@@ -13571,7 +13625,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "triple"
@@ -13585,7 +13639,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "dual"
@@ -13599,7 +13653,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "single"
@@ -13613,7 +13667,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "triple"
@@ -13627,7 +13681,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "dual"
@@ -13641,7 +13695,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco",
     "layout": "single"
@@ -13655,7 +13709,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco",
     "layout": "triple"
@@ -13669,7 +13723,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "blanco",
     "layout": "dual"
@@ -13683,7 +13737,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan",
     "layout": "single"
@@ -13697,7 +13751,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan",
     "layout": "triple"
@@ -13711,7 +13765,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan-verde",
     "layout": "single"
@@ -13725,7 +13779,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan-verde",
     "layout": "triple"
@@ -13739,7 +13793,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan-verde",
     "layout": "dual"
@@ -13753,7 +13807,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "cyan",
     "layout": "dual"
@@ -13767,7 +13821,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-cyan",
     "layout": "single"
@@ -13781,7 +13835,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-cyan",
     "layout": "triple"
@@ -13795,7 +13849,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-cyan",
     "layout": "dual"
@@ -13803,14 +13857,14 @@
    "file": "tunel-temp-morado-cyan.gif",
    "live": "/live/play.html?design=tunel-temp&theme=morado-cyan&cam=dual",
    "poster": "/previews/kraken/tunel-temp-morado-cyan.avif",
-   "og": "/previews/kraken/og/tunel-temp.jpg",
+   "og": "/previews/kraken/og/tunel.jpg",
    "bytes": 28666806,
    "sha256": "6a957739746ea5460c2a1436dcb6f084fec25ae182dc40b07b73a25bec4ae207",
    "release": "v1.13.0"
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-rosa",
     "layout": "single"
@@ -13824,7 +13878,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-rosa",
     "layout": "triple"
@@ -13838,7 +13892,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-rosa",
     "layout": "dual"
@@ -13852,7 +13906,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado",
     "layout": "single"
@@ -13866,7 +13920,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado",
     "layout": "triple"
@@ -13880,7 +13934,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-verde",
     "layout": "single"
@@ -13894,7 +13948,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-verde",
     "layout": "triple"
@@ -13908,7 +13962,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado-verde",
     "layout": "dual"
@@ -13922,7 +13976,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "morado",
     "layout": "dual"
@@ -13936,7 +13990,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "naranja",
     "layout": "single"
@@ -13950,7 +14004,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "naranja",
     "layout": "triple"
@@ -13964,7 +14018,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "naranja",
     "layout": "dual"
@@ -13978,7 +14032,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "single"
@@ -13992,7 +14046,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "triple"
@@ -14006,7 +14060,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "dual"
@@ -14020,7 +14074,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo",
     "layout": "single"
@@ -14034,7 +14088,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo",
     "layout": "triple"
@@ -14048,7 +14102,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rojo",
     "layout": "dual"
@@ -14062,7 +14116,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "single"
@@ -14076,7 +14130,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "triple"
@@ -14090,7 +14144,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "dual"
@@ -14104,7 +14158,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa",
     "layout": "single"
@@ -14118,7 +14172,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa",
     "layout": "triple"
@@ -14132,7 +14186,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "rosa",
     "layout": "dual"
@@ -14146,7 +14200,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "verde",
     "layout": "single"
@@ -14160,7 +14214,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "verde",
     "layout": "triple"
@@ -14174,7 +14228,7 @@
   },
   {
    "device": "kraken",
-   "design": "tunel-temp",
+   "design": "tunel",
    "axes": {
     "colour": "verde",
     "layout": "dual"
@@ -14190,7 +14244,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "ambar"
+    "colour": "ambar",
+    "layout": "full"
    },
    "file": "turbina-ambar.gif",
    "live": "/live/play.html?design=turbina&theme=ambar&cam=dual",
@@ -14203,7 +14258,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "azul-cyan"
+    "colour": "azul-cyan",
+    "layout": "full"
    },
    "file": "turbina-azul-cyan.gif",
    "live": "/live/play.html?design=turbina&theme=azul-cyan&cam=dual",
@@ -14216,7 +14272,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "azul-naranja"
+    "colour": "azul-naranja",
+    "layout": "full"
    },
    "file": "turbina-azul-naranja.gif",
    "live": "/live/play.html?design=turbina&theme=azul-naranja&cam=dual",
@@ -14229,7 +14286,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "azul"
+    "colour": "azul",
+    "layout": "full"
    },
    "file": "turbina-azul.gif",
    "live": "/live/play.html?design=turbina&theme=azul&cam=dual",
@@ -14242,7 +14300,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "blanco-cyan"
+    "colour": "blanco-cyan",
+    "layout": "full"
    },
    "file": "turbina-blanco-cyan.gif",
    "live": "/live/play.html?design=turbina&theme=blanco-cyan&cam=dual",
@@ -14255,7 +14314,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "blanco-rojo"
+    "colour": "blanco-rojo",
+    "layout": "full"
    },
    "file": "turbina-blanco-rojo.gif",
    "live": "/live/play.html?design=turbina&theme=blanco-rojo&cam=dual",
@@ -14268,7 +14328,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "blanco"
+    "colour": "blanco",
+    "layout": "full"
    },
    "file": "turbina-blanco.gif",
    "live": "/live/play.html?design=turbina&theme=blanco&cam=dual",
@@ -14281,7 +14342,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "cyan-verde"
+    "colour": "cyan-verde",
+    "layout": "full"
    },
    "file": "turbina-cyan-verde.gif",
    "live": "/live/play.html?design=turbina&theme=cyan-verde&cam=dual",
@@ -14294,7 +14356,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "cyan"
+    "colour": "cyan",
+    "layout": "full"
    },
    "file": "turbina-cyan.gif",
    "live": "/live/play.html?design=turbina&theme=cyan&cam=dual",
@@ -14307,7 +14370,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "morado-cyan"
+    "colour": "morado-cyan",
+    "layout": "full"
    },
    "file": "turbina-morado-cyan.gif",
    "live": "/live/play.html?design=turbina&theme=morado-cyan&cam=dual",
@@ -14320,7 +14384,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "morado-rosa"
+    "colour": "morado-rosa",
+    "layout": "full"
    },
    "file": "turbina-morado-rosa.gif",
    "live": "/live/play.html?design=turbina&theme=morado-rosa&cam=dual",
@@ -14333,7 +14398,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "morado-verde"
+    "colour": "morado-verde",
+    "layout": "full"
    },
    "file": "turbina-morado-verde.gif",
    "live": "/live/play.html?design=turbina&theme=morado-verde&cam=dual",
@@ -14346,7 +14412,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "morado"
+    "colour": "morado",
+    "layout": "full"
    },
    "file": "turbina-morado.gif",
    "live": "/live/play.html?design=turbina&theme=morado&cam=dual",
@@ -14359,7 +14426,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "naranja"
+    "colour": "naranja",
+    "layout": "full"
    },
    "file": "turbina-naranja.gif",
    "live": "/live/play.html?design=turbina&theme=naranja&cam=dual",
@@ -14372,12 +14440,12 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "rojo-naranja"
+    "colour": "rojo-naranja",
+    "layout": "full"
    },
    "file": "turbina-rojo-naranja.gif",
    "live": "/live/play.html?design=turbina&theme=rojo-naranja&cam=dual",
    "poster": "/previews/kraken/turbina-rojo-naranja.avif",
-   "og": "/previews/kraken/og/turbina.jpg",
    "bytes": 20197820,
    "sha256": "71aac4ce854e97b94b8d55459185039a90e858a47343650d557f9acd667719d2",
    "release": "v1.13.0"
@@ -14386,7 +14454,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "rojo"
+    "colour": "rojo",
+    "layout": "full"
    },
    "file": "turbina-rojo.gif",
    "live": "/live/play.html?design=turbina&theme=rojo&cam=dual",
@@ -14399,7 +14468,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "rosa-cyan"
+    "colour": "rosa-cyan",
+    "layout": "full"
    },
    "file": "turbina-rosa-cyan.gif",
    "live": "/live/play.html?design=turbina&theme=rosa-cyan&cam=dual",
@@ -14412,7 +14482,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "rosa"
+    "colour": "rosa",
+    "layout": "full"
    },
    "file": "turbina-rosa.gif",
    "live": "/live/play.html?design=turbina&theme=rosa&cam=dual",
@@ -14425,7 +14496,8 @@
    "device": "kraken",
    "design": "turbina",
    "axes": {
-    "colour": "verde"
+    "colour": "verde",
+    "layout": "full"
    },
    "file": "turbina-verde.gif",
    "live": "/live/play.html?design=turbina&theme=verde&cam=dual",
@@ -14436,7 +14508,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "ambar",
     "layout": "single"
@@ -14450,7 +14522,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "ambar",
     "layout": "triple"
@@ -14464,7 +14536,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "ambar",
     "layout": "dual"
@@ -14478,7 +14550,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-cyan",
     "layout": "single"
@@ -14492,7 +14564,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-cyan",
     "layout": "triple"
@@ -14506,7 +14578,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-cyan",
     "layout": "dual"
@@ -14520,7 +14592,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-naranja",
     "layout": "single"
@@ -14534,7 +14606,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-naranja",
     "layout": "triple"
@@ -14548,7 +14620,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul-naranja",
     "layout": "dual"
@@ -14562,7 +14634,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul",
     "layout": "single"
@@ -14576,7 +14648,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul",
     "layout": "triple"
@@ -14590,7 +14662,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "azul",
     "layout": "dual"
@@ -14604,7 +14676,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "single"
@@ -14618,7 +14690,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "triple"
@@ -14632,7 +14704,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-cyan",
     "layout": "dual"
@@ -14640,14 +14712,14 @@
    "file": "turbina-temp-blanco-cyan.gif",
    "live": "/live/play.html?design=turbina-temp&theme=blanco-cyan&cam=dual",
    "poster": "/previews/kraken/turbina-temp-blanco-cyan.avif",
-   "og": "/previews/kraken/og/turbina-temp.jpg",
+   "og": "/previews/kraken/og/turbina.jpg",
    "bytes": 22305435,
    "sha256": "5e39251e8fb010330566b4e4b42d24104852c13824996084e8308094f11e19ed",
    "release": "v1.13.0"
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "single"
@@ -14661,7 +14733,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "triple"
@@ -14675,7 +14747,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco-rojo",
     "layout": "dual"
@@ -14689,7 +14761,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco",
     "layout": "single"
@@ -14703,7 +14775,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco",
     "layout": "triple"
@@ -14717,7 +14789,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "blanco",
     "layout": "dual"
@@ -14731,7 +14803,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan",
     "layout": "single"
@@ -14745,7 +14817,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan",
     "layout": "triple"
@@ -14759,7 +14831,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan-verde",
     "layout": "single"
@@ -14773,7 +14845,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan-verde",
     "layout": "triple"
@@ -14787,7 +14859,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan-verde",
     "layout": "dual"
@@ -14801,7 +14873,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "cyan",
     "layout": "dual"
@@ -14815,7 +14887,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-cyan",
     "layout": "single"
@@ -14829,7 +14901,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-cyan",
     "layout": "triple"
@@ -14843,7 +14915,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-cyan",
     "layout": "dual"
@@ -14857,7 +14929,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-rosa",
     "layout": "single"
@@ -14871,7 +14943,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-rosa",
     "layout": "triple"
@@ -14885,7 +14957,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-rosa",
     "layout": "dual"
@@ -14899,7 +14971,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado",
     "layout": "single"
@@ -14913,7 +14985,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado",
     "layout": "triple"
@@ -14927,7 +14999,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-verde",
     "layout": "single"
@@ -14941,7 +15013,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-verde",
     "layout": "triple"
@@ -14955,7 +15027,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado-verde",
     "layout": "dual"
@@ -14969,7 +15041,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "morado",
     "layout": "dual"
@@ -14983,7 +15055,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "naranja",
     "layout": "single"
@@ -14997,7 +15069,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "naranja",
     "layout": "triple"
@@ -15011,7 +15083,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "naranja",
     "layout": "dual"
@@ -15025,7 +15097,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "single"
@@ -15039,7 +15111,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "triple"
@@ -15053,7 +15125,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo-naranja",
     "layout": "dual"
@@ -15067,7 +15139,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo",
     "layout": "single"
@@ -15081,7 +15153,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo",
     "layout": "triple"
@@ -15095,7 +15167,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rojo",
     "layout": "dual"
@@ -15109,7 +15181,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "single"
@@ -15123,7 +15195,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "triple"
@@ -15137,7 +15209,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa-cyan",
     "layout": "dual"
@@ -15151,7 +15223,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa",
     "layout": "single"
@@ -15165,7 +15237,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa",
     "layout": "triple"
@@ -15179,7 +15251,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "rosa",
     "layout": "dual"
@@ -15193,7 +15265,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "verde",
     "layout": "single"
@@ -15207,7 +15279,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "verde",
     "layout": "triple"
@@ -15221,7 +15293,7 @@
   },
   {
    "device": "kraken",
-   "design": "turbina-temp",
+   "design": "turbina",
    "axes": {
     "colour": "verde",
     "layout": "dual"

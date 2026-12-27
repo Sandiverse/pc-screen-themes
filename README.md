@@ -123,6 +123,9 @@ npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files in
   sharp), and each design's featured file a JPEG for social previews. Files are named
   `<design>-<colour>[-<layout>].gif`; designs made for CAM's numbers get a `layout` axis (plain names are `dual`).
   The colours and their swatches come from the renderer's `palette.js`.
+  The renderer has four pairs of designs, such as `jarvis` (full screen) and `jarvis-temp` (for CAM's numbers). Here each
+  pair is one design whose `full` layout is the first; files, posters and the player keep the renderer's names, and the
+  old `/kraken/jarvis-temp/` addresses redirect (`astro.config.mjs`).
 - XYZ: the theme's background video with its sample values composited on top (the values layer comes from
   the theme's own generator), at 1280×308, plus a poster.
 
@@ -135,7 +138,7 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 | `src/data/devices.ts` | The screens: name, preview shape (`round` / `strip`), intro text, optional groups, download label, specs |
 | `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
-| `src/data/featured.json` | The variant each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
+| `src/data/featured.json` | The colour each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
 | `src/data/releases.json` | Each release's date and, if it replaced files, what changed |
 | `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release`, earlier copies (`history`) and previews, plus CAM's overlay geometry and the Kraken palette |
 | `public/live/` | Generated: the Kraken live player and engines (`play.html`, `neon.js`, `jarvis.js`, …) |

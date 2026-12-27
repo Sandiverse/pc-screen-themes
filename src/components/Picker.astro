@@ -8,12 +8,11 @@ import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
-import LinkedText from './LinkedText.astro';
 import Votes from './Votes.astro';
 import Versions, { type VersionItem } from './Versions.astro';
 import { downloadUrl, formatSize } from '../config';
-import { href, t, type Lang } from '../i18n';
-import { DESIGNS, valuesOf, type Design } from '../data/catalog';
+import { t, type Lang } from '../i18n';
+import { valuesOf, type Design } from '../data/catalog';
 import { RELEASES, assetName } from '../data/versions';
 import { AXES, axisValue, camColor } from '../data/axes';
 import type { Device } from '../data/devices';
@@ -38,10 +37,9 @@ const versions: Record<string, VersionItem[]> = Object.fromEntries(design.varian
     size: formatSize(bytes), url: downloadUrl(v.file, i + 1), name: savedAs(v, i + 1), note: RELEASES[release].note?.[lang] })).reverse()]));
 const tall = first.axes.orientation === 'vertical';
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
-// the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it
-const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.id === design.twin) : undefined;
 ---
-<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}>
+<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
+     data-colour-means={design.wasFull ? 'full' : undefined}>
   <div class="stage">
     <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
       {first.live ? (
@@ -84,9 +82,9 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
         {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
         {axis === 'layout' && design.cam && (
           <p class="hint">
+            {/* the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it */}
             {t(lang, 'camDark')}{' '}
             {layouts.includes('full') && t(lang, 'camDarkFull')}
-            {twin && <LinkedText text={t(lang, 'camDarkTwin')} href={href(lang, `${design.device}/${twin.id}`)} label={twin.name[lang]} external={false} />}
           </p>
         )}
       </div>
@@ -125,14 +123,25 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce && video) { video.pause(); video.controls = true; }
     let cur = variants.find((v) => v.key === root.dataset.first) ?? variants[0];
-    // what the live player is showing: its URL's colour and layout, then whatever we last posted
-    const playing = { theme: cur.axes.colour, cam: cur.axes.layout ?? 'dual' };
+    // what the live player is showing: its URL's design, colour and layout, then whatever we last asked for
+    const player = (v: V) => { const q = new URLSearchParams(v.live.split('?')[1]); return { design: q.get('design'), theme: q.get('theme'), cam: q.get('cam') }; };
+    const playing = player(cur);
     const syncLive = () => {
-      if (!live || !live.dataset.ready) return;
-      const want = { theme: cur.axes.colour, cam: cur.axes.layout ?? 'dual' };
-      if (want.theme === playing.theme && want.cam === playing.cam) return;
+      if (!live) return;
+      const want = player(cur), { design, ...look } = want;
+      if (design !== playing.design) {
+        // a full-screen version that is another drawing (jarvis / jarvis-temp): load it, over its poster.
+        // replace(), so that Back still leaves the page
+        Object.assign(playing, want);
+        delete live.dataset.ready;
+        live.classList.remove('on');
+        if (livePoster) livePoster.src = cur.poster;
+        live.contentWindow!.location.replace(new URL(cur.live, location.href));
+        return;
+      }
+      if (!live.dataset.ready || (want.theme === playing.theme && want.cam === playing.cam)) return;
       Object.assign(playing, want);
-      live.contentWindow!.postMessage(want, location.origin);
+      live.contentWindow!.postMessage(look, location.origin);
     };
     // the player announces itself once (Layout.astro also fades it in); then catch up with the current choice
     addEventListener('message', (e) => {
@@ -172,6 +181,8 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
         cam.style.setProperty('--cam', v.cam);
         for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
       }
+      // the page around it (pages/[lang]/[device]/[id].astro): its description, and the home-page tab Back goes to
+      for (const e of document.querySelectorAll<HTMLElement>('[data-for-full]')) e.hidden = (e.dataset.forFull === 'yes') !== (v.axes.layout === 'full');
       root.dataset.file = v.file;
       root.dispatchEvent(new Event('variant'));   // Votes.astro and Versions.astro follow the choice
       if (updateHash) history.replaceState(null, '', `#${v.key}`);
@@ -185,15 +196,21 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
     // #<key>, or an older link that only named the colour (#morado-verde)
     const fromHash = () => {
       const h = decodeURIComponent(location.hash.slice(1));
-      return h ? (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h)) : undefined;
+      const means = root.dataset.colourMeans;
+      return h ? (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h && (!means || v.axes.layout === means))) : undefined;
     };
     show(fromHash() ?? cur, false);
     addEventListener('hashchange', () => { const v = fromHash(); if (v) show(v, false); });
   }
+  // the page may have been waiting for the variant in its address; settle the buttons first, so they don't fade in
+  void document.documentElement.offsetWidth;
+  document.documentElement.classList.remove('restoring');
 </script>
 
 <style>
   .picker { display: grid; gap: 2rem; align-items: center; }
+  :global(.restoring) .picker { visibility: hidden; }
+  :global(.restoring) .choice { transition: none; }
   .round-picker { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
   .round-picker .round { width: 100%; }
   .strip-picker .stage { display: contents; }

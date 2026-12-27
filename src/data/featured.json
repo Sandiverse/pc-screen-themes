@@ -1,14 +1,10 @@
 {
  "kraken": {
-  "jarvis": "morado-verde",
-  "reactor": "azul-cyan",
-  "turbina": "rojo-naranja",
+  "jarvis": "morado",
+  "reactor": "azul-naranja",
+  "turbina": "blanco-cyan",
   "retina": "rojo",
-  "tunel": "morado-rosa",
-  "jarvis-temp": "morado",
-  "reactor-temp": "azul-naranja",
-  "turbina-temp": "blanco-cyan",
-  "tunel-temp": "morado-cyan",
+  "tunel": "morado-cyan",
   "medidores": "naranja",
   "dividida": "blanco-rojo",
   "orbita": "azul",
@@ -28,6 +24,10 @@
   "terminal": "verde",
   "git": "naranja",
   "chip": "blanco-cyan",
-  "lluvia": "rosa"
+  "lluvia": "rosa",
+  "jarvis": "morado-verde",
+  "reactor": "azul-cyan",
+  "turbina": "rojo-naranja",
+  "tunel": "morado-rosa"
  }
 }

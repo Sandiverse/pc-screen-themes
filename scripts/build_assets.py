@@ -31,6 +31,7 @@ Previews are rebuilt only when missing or older than their sources.
 import datetime
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -162,15 +163,20 @@ def sync_live():
 
 def kraken(layouts, colours):
     """out/<design>/<design>-<colour>[-<layout>].gif. Designs built for CAM's numbers (any file with a layout
-    suffix, or a -temp name) get a layout axis; their plain files are 'dual'. Previews play live (play.html);
-    each file gets an AVIF poster, and posters of files that are gone are deleted."""
+    suffix, or a -temp name) get a layout axis; their plain files are 'dual'. A pair such as jarvis (full screen)
+    and jarvis-temp (for CAM's numbers) is one design in the gallery, 'jarvis', with the first as its 'full'
+    layout; file names and the player keep the renderer's names. Previews play live (play.html); each file gets an AVIF poster, and posters of files that are gone are deleted."""
     sync_live()
     dest = PUBLIC / 'kraken'
     (dest / 'og').mkdir(parents=True, exist_ok=True)
     featured = json.loads(FEATURED.read_text(encoding='utf-8')).get('kraken', {})
     files, todo = [], []
-    for folder in sorted(p for p in KRAKEN_OUT.iterdir() if p.is_dir()):
+    folders = sorted(p for p in KRAKEN_OUT.iterdir() if p.is_dir())
+    names = {p.name for p in folders}
+    for folder in folders:
         design = folder.name
+        shown = design.removesuffix('-temp') if design.removesuffix('-temp') in names else design   # its page
+        plain = 'full' if f'{design}-temp' in names else 'dual'   # what a file without a layout suffix is
         found = []
         for gif in folder.glob(f'{design}-*.gif'):
             rest = gif.stem[len(design) + 1:]
@@ -180,7 +186,7 @@ def kraken(layouts, colours):
             found.append((gif, colour, layout))
         if not found:
             continue
-        cam = design.endswith('-temp') or any(layout for _, _, layout in found)
+        cam = design.endswith('-temp') or plain == 'full' or any(layout for _, _, layout in found)
         for gif, colour, layout in sorted(found):
             key = gif.stem
             poster = dest / f'{key}.avif'
@@ -188,15 +194,15 @@ def kraken(layouts, colours):
                 todo.append((gif, poster))
             axes = {'colour': colour}
             if cam:
-                axes['layout'] = layout or 'dual'
-            entry = dict(device='kraken', design=design, axes=axes, file=gif.name,
+                axes['layout'] = layout or plain
+            entry = dict(device='kraken', design=shown, axes=axes, file=gif.name,
                          live=f'/live/play.html?design={design}&theme={colour}&cam={layout or "dual"}',
                          poster=f'/previews/kraken/{key}.avif')
-            if colour == featured.get(design) and not layout:   # social previews can't read AVIF: a JPEG
-                og = dest / 'og' / f'{design}.jpg'
+            if colour == featured.get(shown) and not layout and plain == 'dual':   # social previews can't read AVIF: a JPEG
+                og = dest / 'og' / f'{shown}.jpg'
                 if not fresh([og], [gif]):
                     todo.append((gif, og))
-                entry['og'] = f'/previews/kraken/og/{design}.jpg'
+                entry['og'] = f'/previews/kraken/og/{shown}.jpg'
             files.append(entry)
         print(f'kraken {design}: {len(found)} files' + (' (CAM layouts)' if cam else ''), flush=True)
     # posters: the GIF's frame at 4 s (typing and rain designs fill in late)
@@ -315,7 +321,9 @@ def xyz():
 
 
 ADAPTERS = {'kraken': lambda ctx: kraken(ctx['cam'], ctx['palette']['order']), 'xyz': lambda ctx: xyz()}
-SOURCES = {'kraken': lambda e: KRAKEN_OUT / e['design'] / e['file'], 'xyz': lambda e: XYZ / 'dist' / e['file']}
+# a Kraken file's folder is the renderer's design (jarvis-temp), which its player address names
+SOURCES = {'kraken': lambda e: KRAKEN_OUT / re.search(r'design=([\w-]+)', e['live'])[1] / e['file'],
+           'xyz': lambda e: XYZ / 'dist' / e['file']}
 
 
 # ---------------------------------------------------------------- releases

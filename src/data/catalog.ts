@@ -36,7 +36,7 @@ interface DesignDef {
   fields?: Field[]; // live data the screen's app fills in (XYZ)
   values?: Record<string, Record<string, AxisValue>>; // this design's own axis value labels/swatches
   featured?: string; // variant key or colour to show first (default: the first variant)
-  twin?: string; // a design for CAM's numbers: the id of its full-screen counterpart, if it has one
+  wasFull?: boolean; // its page used to hold only the full-screen version: old links that name just a colour mean that one
   blurbFull?: Text; // a design for CAM's numbers with a full-screen layout: how that version looks (home-page card)
   featuredFull?: string; // the colour its full-screen card opens on
 }
@@ -72,29 +72,22 @@ export const CAM_LAYOUTS = manifest.cam as Record<string, { name: string; mock: 
 
 const ALL: Field[] = ['fieldClock', 'fieldDate', 'fieldCpu', 'fieldGpu', 'fieldNames', 'fieldRam', 'fieldNet'];
 const FEATURED = featured as Record<string, Record<string, string>>;
-const k = (id: string, group: string, en: [string, string], es: [string, string], twin?: string): DesignDef =>
-  ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] }, twin });
+const k = (id: string, group: string, en: [string, string], es: [string, string], wasFull?: boolean): DesignDef =>
+  ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] }, wasFull });
 
 const DEFS: DesignDef[] = [
   // ── NZXT Kraken Elite 360 ──
-  k('jarvis', 'full', ['J.A.R.V.I.S.', 'Holographic AI interface: counter-rotating rings, a radar sweep and voice bars around the core.'],
-    ['J.A.R.V.I.S.', 'Interfaz holográfica de IA: anillos que giran en sentidos opuestos, un barrido de radar y barras de voz alrededor del núcleo.']),
-  k('reactor', 'full', ['Reactor', 'A plasma core pulsing inside a ring of containment cells, with particles in orbit.'],
-    ['Reactor', 'Un núcleo de plasma que pulsa dentro de un anillo de celdas de contención, con partículas en órbita.']),
-  k('turbina', 'full', ['Turbine', 'A spinning turbine projected as a hologram, with rotor and airflow readouts.'],
-    ['Turbina', 'Una turbina girando proyectada como holograma, con lecturas de rotor y flujo de aire.']),
+  // these four were two designs each (jarvis and jarvis-temp); the renderer and the file names still say so
+  k('jarvis', 'temp', ['J.A.R.V.I.S.', 'Holographic AI interface: counter-rotating rings and a radar sweep around a dark centre for CAM’s temperatures.'],
+    ['J.A.R.V.I.S.', 'Interfaz holográfica de IA: anillos que giran en sentidos opuestos y un barrido de radar alrededor de un centro oscuro para las temperaturas de CAM.'], true),
+  k('reactor', 'temp', ['Reactor', 'The reactor’s containment ring framing the temperatures, with its core beside them.'],
+    ['Reactor', 'El anillo de contención del reactor enmarcando las temperaturas, con su núcleo al lado.'], true),
+  k('turbina', 'temp', ['Turbine', 'The turbine above, its holographic base below, the temperatures in between.'],
+    ['Turbina', 'La turbina arriba, su base holográfica abajo y las temperaturas en medio.'], true),
   k('retina', 'full', ['Retina Scan', 'A biometric eye scan: a living iris, a sweeping scan line and a progress readout.'],
     ['Escáner de retina', 'Un escaneo biométrico del ojo: un iris vivo, una línea de escaneo y un indicador de progreso.']),
-  k('tunel', 'full', ['Hyperspace', 'A hexagonal corridor rushing toward you, endlessly.'],
-    ['Hiperespacio', 'Un corredor hexagonal que viene hacia ti sin parar.']),
-  k('jarvis-temp', 'temp', ['J.A.R.V.I.S. Temp', 'The J.A.R.V.I.S. interface with a dark centre for CAM’s temperatures.'],
-    ['J.A.R.V.I.S. Temp', 'La interfaz J.A.R.V.I.S. con el centro oscuro para las temperaturas de CAM.'], 'jarvis'),
-  k('reactor-temp', 'temp', ['Reactor Temp', 'The reactor’s containment ring framing the temperatures, with its core beside them.'],
-    ['Reactor Temp', 'El anillo de contención del reactor enmarcando las temperaturas, con su núcleo al lado.'], 'reactor'),
-  k('turbina-temp', 'temp', ['Turbine Temp', 'The turbine above, its holographic base below, the temperatures in between.'],
-    ['Turbina Temp', 'La turbina arriba, su base holográfica abajo y las temperaturas en medio.'], 'turbina'),
-  k('tunel-temp', 'temp', ['Hyperspace Temp', 'The hyperspace corridor with a calm area for the temperatures.'],
-    ['Hiperespacio Temp', 'El corredor del hiperespacio con una zona tranquila para las temperaturas.'], 'tunel'),
+  k('tunel', 'temp', ['Hyperspace', 'The hyperspace corridor with a calm area for the temperatures.'],
+    ['Hiperespacio', 'El corredor del hiperespacio con una zona tranquila para las temperaturas.'], true),
   k('medidores', 'temp', ['Gauges', 'A thermal monitor: segmented load bar, side gauges and a performance profile.'],
     ['Medidores', 'Un monitor térmico: barra de carga segmentada, medidores laterales y perfil de rendimiento.']),
   k('dividida', 'temp', ['Dual Core', 'A split face: hex cells drifting up on one side, a dot grid falling on the other.'],
@@ -194,8 +187,12 @@ function build(def: DesignDef): Design {
   return { ...def, variants, featured, axes, cam: present.includes('layout') };
 }
 
-// the full-screen versions of designs made for CAM's numbers, as their home-page cards describe them
+// the full-screen versions of designs made for CAM's numbers, as their home-page cards and pages describe them
 const FULL_BLURB: Record<string, [string, string]> = {
+  jarvis: ['Holographic AI interface: counter-rotating rings, a radar sweep and voice bars around the core.', 'Interfaz holográfica de IA: anillos que giran en sentidos opuestos, un barrido de radar y barras de voz alrededor del núcleo.'],
+  reactor: ['A plasma core pulsing inside a ring of containment cells, with particles in orbit.', 'Un núcleo de plasma que pulsa dentro de un anillo de celdas de contención, con partículas en órbita.'],
+  turbina: ['A spinning turbine projected as a hologram, with rotor and airflow readouts.', 'Una turbina girando proyectada como holograma, con lecturas de rotor y flujo de aire.'],
+  tunel: ['A hexagonal corridor rushing toward you, endlessly.', 'Un corredor hexagonal que viene hacia ti sin parar.'],
   synthwave: ['A big retro sun setting behind neon mountains over a scrolling grid.', 'Un gran sol retro poniéndose tras montañas neón sobre una cuadrícula en movimiento.'],
   orbita: ['A planet’s glowing horizon and a moon arcing across a starry sky.', 'El horizonte brillante de un planeta y una luna cruzando un cielo estrellado.'],
   dividida: ['A split face, hex cells on one side and a dot grid on the other, with a glowing core in the middle.', 'Una cara dividida, celdas hexagonales de un lado y puntos del otro, con un núcleo brillante en el centro.'],

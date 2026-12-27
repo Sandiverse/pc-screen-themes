@@ -42,13 +42,13 @@ export const ui = {
   },
   krakenFull: { en: 'Full-screen designs', es: 'Diseños de pantalla completa' },
   krakenFullText: {
-    en: 'Artwork across the whole screen. The eight designs for CAM’s temperatures that also come in this version are here too.',
-    es: 'Arte en toda la pantalla. Aquí también están los ocho diseños para las temperaturas de CAM que vienen en esta versión.',
+    en: 'Artwork across the whole screen. Almost all of them also come with a dark area for CAM’s temperatures, on the same page.',
+    es: 'Arte en toda la pantalla. Casi todos vienen también con una zona oscura para las temperaturas de CAM, en la misma página.',
   },
   krakenTemp: { en: 'Designs for CAM’s temperatures', es: 'Diseños para las temperaturas de CAM' },
   krakenTempText: {
-    en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable. Several also come in a full-screen version, without the dark band.',
-    es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima. Varios también vienen en versión de pantalla completa, sin la franja oscura.',
+    en: 'The middle band stays dark, so the CPU and GPU temperatures that NZXT CAM draws on top stay readable. Almost all of them also come in full screen, without the dark band, on the same page.',
+    es: 'La franja central queda oscura para que se lean bien las temperaturas de CPU y GPU que NZXT CAM dibuja encima. Casi todos vienen también en pantalla completa, sin la franja oscura, en la misma página.',
   },
   xyzText: {
     en: '9.16″ 1920×462 strip. Each theme is a .vmax file for XYZ Nexus Software: an animated background plus live data that the app fills in. Some also come in a vertical version, for the screen standing upright.',
@@ -85,10 +85,6 @@ export const ui = {
   camDarkFull: {
     en: 'Full screen has no dark area: it’s for CAM’s plain GIF mode, without temperatures.',
     es: 'Pantalla completa no la tiene: es para el modo GIF normal de CAM, sin temperaturas.',
-  },
-  camDarkTwin: {
-    en: 'Without temperatures, use {link}, its full-screen version.',
-    es: 'Sin temperaturas, usa {link}, su versión de pantalla completa.',
   },
   sampleNote: {
     en: 'Preview with sample values. On your screen the app shows your real data.',

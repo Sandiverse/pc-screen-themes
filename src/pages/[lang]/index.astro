@@ -14,17 +14,16 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis-temp')?.featured;
+const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis')?.featured;
 // the horizontal purple + green J.A.R.V.I.S. (the design also has vertical variants, which don't fit this frame)
 const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants
   .filter((v) => v.axes.orientation !== 'vertical')
   .find((v) => v.axes.colour === 'morado-verde');
 // a device's groups are tabs, one grid at a time. The full-screen tab also lists the designs made for CAM's
 // numbers that come in full screen, each card opening on that version
-const groupDesigns = (device: (typeof DEVICES)[number], g: string) => [
-  ...designsOf(device.id, g).map((design) => ({ design, view: undefined as string | undefined })),
-  ...(g === 'full' ? designsOf(device.id).filter((d) => d.group !== 'full' && layoutVariant(d, 'full')).map((design) => ({ design, view: 'full' })) : []),
-];
+const groupDesigns = (device: (typeof DEVICES)[number], g: string) => designsOf(device.id)
+  .map((design) => ({ design, view: g === 'full' && design.group !== 'full' ? 'full' : undefined }))
+  .filter(({ design, view }) => (view ? layoutVariant(design, view) : design.group === g));
 // the colours a screen's cards can all switch to (the Kraken's designs share one palette)
 const sharedColours = (id: (typeof DEVICES)[number]['id']) => {
   const live = designsOf(id).flatMap((d) => d.variants).filter((v) => v.live).map((v) => v.axes.colour);
