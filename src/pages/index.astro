@@ -1,5 +1,6 @@
 ---
-// Root: send visitors to /es/ or /en/ by browser language (meta refresh to /en/ without JavaScript).
+// Root: send visitors to the language they last picked with the page's own switch (Layout.astro remembers it), else to
+// the first of their browser's languages that the site has, else to /en/ (meta refresh to /en/ without JavaScript).
 ---
 <!doctype html>
 <html lang="en">
@@ -12,9 +13,17 @@
     <link rel="alternate" hreflang="es" href="/es/" />
     <script is:inline>
       (function () {
-        var langs = navigator.languages || [navigator.language || 'en'];
-        var es = langs.some(function (l) { return /^es\b/i.test(l); });
-        location.replace(es ? '/es/' : '/en/');
+        var lang;
+        try { lang = localStorage.getItem('pst-lang'); } catch (e) { /* storage blocked */ }
+        if (lang !== 'es' && lang !== 'en') {
+          var langs = navigator.languages || [navigator.language || 'en'];
+          lang = 'en';
+          for (var i = 0; i < langs.length; i++) {
+            var match = /^(es|en)\b/i.exec(langs[i]);   // in the visitor's order of preference
+            if (match) { lang = match[1].toLowerCase(); break; }
+          }
+        }
+        location.replace('/' + lang + '/');
       })();
     </script>
     <meta http-equiv="refresh" content="2;url=/en/" />

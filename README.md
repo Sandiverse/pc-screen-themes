@@ -5,7 +5,7 @@ Live at **https://themes.sandiverse.dev** (Vercel). An Astro site, prerendered e
 - **NZXT Kraken Elite 360**: 640×640 round pump LCD, looping GIFs loaded in NZXT CAM.
 - **XYZ VIEW PRO MSD901**: 1920×462 strip, `.vmax` themes for XYZ Nexus Software.
 
-English and Spanish (`/en/`, `/es/`; the root picks one from the browser language).
+English and Spanish (`/en/`, `/es/`; the root opens the one last picked with the switch, else the first of the browser's languages the site has).
 
 ## Commands
 

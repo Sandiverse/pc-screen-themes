@@ -66,6 +66,12 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     </footer>
 
     <script>
+      // The language switch: remember the choice for the next visit to the site's root (src/pages/index.astro)
+      const switcher = document.querySelector<HTMLAnchorElement>('a.lang');
+      switcher?.addEventListener('click', () => {
+        try { localStorage.setItem('pst-lang', switcher.hreflang); } catch { /* storage blocked */ }
+      });
+
       // Card previews: play on hover with a mouse, or while on screen with touch. Reduced motion: posters only.
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hover = matchMedia('(hover: hover)').matches;
