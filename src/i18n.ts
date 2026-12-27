@@ -100,9 +100,10 @@ export const ui = {
   copy: { en: 'Copy', es: 'Copiar' },
   copied: { en: 'Copied', es: 'Copiado' },
   playPreview: { en: 'Animated preview of {name}', es: 'Vista previa animada de {name}' },
+  liveTitle: { en: 'Live preview', es: 'Vista previa en vivo' },
   liveNote: {
-    en: 'Live preview: the design runs in your browser exactly as it does in the GIF.',
-    es: 'Vista previa en vivo: el diseño corre en tu navegador tal como en el GIF.',
+    en: 'It looks and moves just like the GIF.',
+    es: 'Se ve y se mueve igual que el GIF.',
   },
 
   // votes and downloads (Votes.astro)
@@ -115,10 +116,12 @@ export const ui = {
   voteError: { en: 'Your vote couldn’t be saved. Try again.', es: 'No se pudo guardar tu voto. Prueba de nuevo.' },
 
   // older versions (Versions.astro)
-  versions: { en: 'Versions ({n})', es: 'Versiones ({n})' },
+  versionsTitle: { en: 'Other versions', es: 'Otras versiones' },
+  versionsOpen: { en: 'Version {n}. Choose another version', es: 'Versión {n}. Elegir otra versión' },
   versionsNote: { en: 'The preview shows the current version.', es: 'La vista previa muestra la versión actual.' },
   version: { en: 'Version {n}', es: 'Versión {n}' },
-  versionCurrent: { en: 'current', es: 'actual' },
+  versionCurrent: { en: 'Current', es: 'Actual' },
+  versionFirst: { en: 'The first version.', es: 'La primera versión.' },
   versionDownload: { en: 'Download', es: 'Descargar' },
 
   // home page: colour and order (Toolbar.astro)

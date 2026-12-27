@@ -52,7 +52,8 @@ if the files ever move elsewhere.
 ### Versions of a theme
 
 When a theme changes, its file keeps its name and the previous copy stays in its old release. The manifest lists those
-copies in the entry's `history`, and the design's page offers them under "Versions" (version 1 is the first one).
+copies in the entry's `history`, and the download button offers them in a menu, `V2 ▾`, that only appears on
+variants with older versions (version 1 is the first one).
 `src/data/releases.json` holds each release's date, which `npm run assets` adds, and two things written by hand for a
 release that replaces files:
 
