@@ -1,5 +1,5 @@
 // POST /api/vote/ { file, voter, value } with value 1 (like), -1 (dislike) or 0 (take the vote back)
-// → { vote, likes, at }. The vote belongs to the file and notes which version was current.
+// → { vote, likes, at }. The vote belongs to the variant and notes which version was current.
 import type { APIRoute } from 'astro';
 import { FILES, body, json, networkHash } from '../../lib/api';
 import { db } from '../../lib/db';
@@ -19,7 +19,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ error: 'bad request' }, 400);
   }
   const { data: result, error } = await client.rpc('cast_vote', {
-    p_file: file, p_voter: voter, p_value: value, p_release: entry.release, p_ip_hash: await networkHash(clientAddress),
+    ...entry.variant, p_voter: voter, p_value: value, p_release: entry.release, p_ip_hash: await networkHash(clientAddress),
   }).single();
   if (error) {
     console.error('vote:', error.message);

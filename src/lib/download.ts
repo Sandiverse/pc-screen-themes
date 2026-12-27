@@ -6,15 +6,17 @@
 // that names its extension is served without one. Vercel removes that slash from anything that looks like a file.
 import type { APIRoute } from 'astro';
 import { githubUrl } from '../config';
+import { assetName } from '../data/versions';
 import { FILES } from './api';
 
 export const redirectTo = (extension: string): APIRoute => ({ params }) => {
   const file = `${params.name}.${extension}`;
-  const versions = FILES.get(file)?.versions;
-  const release = params.version === undefined ? versions?.at(-1) : versions?.[Number(params.version) - 1];
+  const versions = FILES.get(file)?.versions ?? [];
+  const n = params.version === undefined ? versions.length : Number(params.version);
+  const release = versions[n - 1];
   if (!release) return new Response('There is no such theme or version.', { status: 404, headers: { 'cache-control': 'no-store' } });
   return new Response(null, {
     status: 302,
-    headers: { location: githubUrl(file, release), 'cache-control': 'public, max-age=0, s-maxage=86400', 'x-robots-tag': 'noindex' },
+    headers: { location: githubUrl(assetName(file, n, versions.length), release), 'cache-control': 'public, max-age=0, s-maxage=86400', 'x-robots-tag': 'noindex' },
   });
 };

@@ -3,14 +3,16 @@
 #
 #   scripts/publish_release.sh <tag> check     verify the account only
 #   scripts/publish_release.sh <tag>           create a DRAFT release with release/* (or upload missing files)
-#   scripts/publish_release.sh <tag> publish   publish the draft, only if its files match release/ exactly
+#   scripts/publish_release.sh <tag> publish   publish the draft, only if its files match release/ exactly, and
+#                                              number the earlier versions of the files it replaces (names)
+#   scripts/publish_release.sh <tag> names     only the numbering (version_names.mjs), for every release
 #   scripts/publish_release.sh <tag> notes     replace an existing release's notes with release-notes/<tag>.md
 #
 # Notes come from release-notes/<tag>.md. Auth: GH_TOKEN if set, else the Sandiverse login stored in
 # Git Credential Manager (never printed). It refuses to run as any account other than Sandiverse.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TAG=${1:?usage: publish_release.sh <tag> [check|publish]}; MODE=${2:-upload}
+TAG=${1:?usage: publish_release.sh <tag> [check|publish|names|notes]}; MODE=${2:-upload}
 REPO=Sandiverse/pc-screen-themes; NOTES=release-notes/$TAG.md; DIR=release
 if [ -z "${GH_TOKEN:-}" ]; then
   export GCM_INTERACTIVE=never GIT_TERMINAL_PROMPT=0
@@ -31,6 +33,8 @@ if [ "$MODE" = notes ]; then
   exit 0
 fi
 
+if [ "$MODE" = names ]; then exec node scripts/version_names.mjs --apply; fi
+
 if [ "$MODE" = publish ]; then
   remote=$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[] | "\(.name) \(.size)"' | sort)
   local_=$(cd "$DIR" && for f in *; do echo "$f $(stat -c %s "$f")"; done | sort)
@@ -40,6 +44,7 @@ if [ "$MODE" = publish ]; then
   echo "all $(echo "$remote" | wc -l) assets match $DIR/ by name and size"
   gh release edit "$TAG" --repo "$REPO" --draft=false --latest >/dev/null
   gh release view "$TAG" --repo "$REPO" --json url --jq '"published: \(.url)"'
+  node scripts/version_names.mjs --apply
   exit 0
 fi
 

@@ -7,113 +7,210 @@ export type Database = {
         Row: {
           created_at: string;
           day: string;
-          file: string;
           ip_hash: string;
           release: string;
+          variant_id: number;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
           day?: string;
-          file: string;
           ip_hash: string;
           release: string;
+          variant_id: number;
         };
         Update: {
           created_at?: string;
           day?: string;
-          file?: string;
           ip_hash?: string;
           release?: string;
+          variant_id?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "downloads_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "ranking";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "downloads_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "variants";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       stats: {
         Row: {
           dislikes: number;
           downloads: number;
-          file: string;
           likes: number;
+          variant_id: number;
         };
         ComputedFields: never;
         Insert: {
           dislikes?: number;
           downloads?: number;
-          file: string;
           likes?: number;
+          variant_id: number;
         };
         Update: {
           dislikes?: number;
           downloads?: number;
-          file?: string;
           likes?: number;
+          variant_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "stats_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: true;
+            referencedRelation: "ranking";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "stats_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: true;
+            referencedRelation: "variants";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      variants: {
+        Row: {
+          colour: string | null;
+          created_at: string;
+          design: string;
+          device: string;
+          file: string;
+          id: number;
+          layout: string | null;
+          orientation: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          colour?: string | null;
+          created_at?: string;
+          design: string;
+          device: string;
+          file: string;
+          id?: never;
+          layout?: string | null;
+          orientation?: string | null;
+        };
+        Update: {
+          colour?: string | null;
+          created_at?: string;
+          design?: string;
+          device?: string;
+          file?: string;
+          id?: never;
+          layout?: string | null;
+          orientation?: string | null;
         };
         Relationships: [];
       };
       votes: {
         Row: {
           created_at: string;
-          file: string;
           ip_hash: string;
           release: string;
           updated_at: string;
           value: number;
+          variant_id: number;
           voter: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
-          file: string;
           ip_hash: string;
           release: string;
           updated_at?: string;
           value: number;
+          variant_id: number;
           voter: string;
         };
         Update: {
           created_at?: string;
-          file?: string;
           ip_hash?: string;
           release?: string;
           updated_at?: string;
           value?: number;
+          variant_id?: number;
           voter?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "votes_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "ranking";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "votes_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "variants";
+            referencedColumns: ["id"];
+          },
+        ];
       };
     };
     Views: {
       ranking: {
         Row: {
+          colour: string | null;
+          design: string;
+          device: string;
           dislikes: number;
           downloads: number;
           file: string;
+          id: number;
+          layout: string | null;
           likes: number;
           net: number | null;
+          orientation: string | null;
         };
         ComputedFields: never;
-        Insert: {
-          dislikes?: number | null;
-          downloads?: number | null;
-          file?: string | null;
-          likes?: number | null;
-          net?: never;
+        Relationships: [];
+      };
+      ranking_by_colour: {
+        Row: {
+          colour: string | null;
+          device: string;
+          dislikes: number | null;
+          downloads: number | null;
+          likes: number | null;
         };
-        Update: {
-          dislikes?: number | null;
-          downloads?: number | null;
-          file?: string | null;
-          likes?: number | null;
-          net?: never;
+        ComputedFields: never;
+        Relationships: [];
+      };
+      ranking_by_design: {
+        Row: {
+          design: string;
+          device: string;
+          dislikes: number | null;
+          downloads: number | null;
+          likes: number | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       ranking_by_version: {
         Row: {
+          colour: string | null;
+          design: string;
+          device: string;
           dislikes: number | null;
           downloads: number | null;
-          file: string | null;
+          layout: string | null;
           likes: number | null;
+          orientation: string | null;
           release: string | null;
         };
         ComputedFields: never;
@@ -124,8 +221,13 @@ export type Database = {
       all_stats: { Args: Record<PropertyKey, never>; Returns: Json };
       cast_vote: {
         Args: {
+          p_colour?: string;
+          p_design: string;
+          p_device: string;
           p_file: string;
           p_ip_hash: string;
+          p_layout?: string;
+          p_orientation?: string;
           p_release: string;
           p_value: number;
           p_voter: string;
@@ -137,8 +239,17 @@ export type Database = {
         }[];
       };
       record_download: {
-        Args: { p_file: string; p_ip_hash: string; p_release: string };
-        Returns: undefined;
+        Args: {
+          p_colour?: string;
+          p_design: string;
+          p_device: string;
+          p_file: string;
+          p_ip_hash: string;
+          p_layout?: string;
+          p_orientation?: string;
+          p_release: string;
+        };
+        Returns: number;
       };
     };
     Enums: {

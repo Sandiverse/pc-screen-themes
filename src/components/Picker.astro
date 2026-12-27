@@ -14,7 +14,7 @@ import Versions, { type VersionItem } from './Versions.astro';
 import { downloadUrl, formatSize } from '../config';
 import { href, t, type Lang } from '../i18n';
 import { DESIGNS, valuesOf, type Design } from '../data/catalog';
-import { RELEASES } from '../data/versions';
+import { RELEASES, assetName } from '../data/versions';
 import { AXES, axisValue, camColor } from '../data/axes';
 import type { Device } from '../data/devices';
 
@@ -26,15 +26,16 @@ interface Props {
 const { lang, design, device } = Astro.props;
 const first = design.featured;
 const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
+const savedAs = (v: typeof first, n = v.versions.length) => assetName(v.file, n, v.versions.length);
 const client = design.variants.map((v) => ({
-  key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, size: formatSize(v.bytes),
+  key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, name: savedAs(v), size: formatSize(v.bytes),
   url: downloadUrl(v.file), release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical',
 }));
 const day = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
 // the files that have older versions, for the download button's menu
 const versions: Record<string, VersionItem[]> = Object.fromEntries(design.variants.filter((v) => v.versions.length > 1).map((v) =>
   [v.file, v.versions.map(({ release, bytes }, i) => ({ n: i + 1, release, date: day.format(new Date(RELEASES[release].date)),
-    size: formatSize(bytes), url: downloadUrl(v.file, i + 1), note: RELEASES[release].note?.[lang] })).reverse()]));
+    size: formatSize(bytes), url: downloadUrl(v.file, i + 1), name: savedAs(v, i + 1), note: RELEASES[release].note?.[lang] })).reverse()]));
 const tall = first.axes.orientation === 'vertical';
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 // the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it
@@ -92,11 +93,11 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
     ))}
 
     <div class="get">
-      <a class="btn download" data-download href={downloadUrl(first.file)} download={first.file} data-release={first.release}>
+      <a class="btn download" data-download href={downloadUrl(first.file)} download={savedAs(first)} data-release={first.release}>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
         <span>
           {t(lang, device.download)}
-          <small><span data-out="file">{first.file}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes)}</span></span></small>
+          <small><span data-out="file">{savedAs(first)}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes)}</span></span></small>
         </span>
       </a>
       {Object.keys(versions).length > 0 && <Versions lang={lang} file={first.file} files={versions} />}
@@ -106,7 +107,7 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
 </div>
 
 <script>
-  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; size: string; url: string; release: string; cam: string; tall: boolean };
+  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; name: string; size: string; url: string; release: string; cam: string; tall: boolean };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
     const video = root.querySelector<HTMLVideoElement>('video[data-main]');
@@ -163,9 +164,9 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
         if (livePoster && !live.dataset.ready) livePoster.src = v.poster;
         syncLive();
       }
-      if (link) { link.href = v.url; link.download = v.file; link.dataset.release = v.release; }
+      if (link) { link.href = v.url; link.download = v.name; link.dataset.release = v.release; }
       if (size) size.textContent = v.size;
-      if (file) file.textContent = v.file;
+      if (file) file.textContent = v.name;
       if (camSwitch) camSwitch.hidden = v.axes.layout === 'full';   // full screen: no CAM numbers to show
       if (cam) {
         cam.style.setProperty('--cam', v.cam);

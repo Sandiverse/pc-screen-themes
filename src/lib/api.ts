@@ -3,15 +3,19 @@ import { SUPABASE_SECRET_KEY } from 'astro:env/server';
 import manifest from '../data/manifest.json';
 import { versionsOf } from '../data/versions';
 
-interface Entry { device: string; design: string; file: string; release: string; bytes: number; history?: { release: string; bytes: number }[] }
+interface Entry { device: string; design: string; axes: Record<string, string | undefined>; file: string; release: string; bytes: number; history?: { release: string; bytes: number }[] }
 
-/** Every downloadable file: its design ('kraken/dividida'), current release, all the releases that held it, and the
- *  release of each version it is offered in (version 1 first). */
+/** Every downloadable file: its design ('kraken/dividida'), current release, all the releases that held it, the
+ *  release of each version it is offered in (version 1 first), and what the database needs to know the variant by. */
 export const FILES = new Map((manifest.files as Entry[]).map((f) => [f.file, {
   design: `${f.device}/${f.design}`,
   release: f.release,
   releases: [...(f.history ?? []).map((h) => h.release), f.release],
   versions: versionsOf(f).map((v) => v.release),
+  variant: {
+    p_file: f.file, p_device: f.device, p_design: f.design,
+    p_colour: f.axes.colour, p_layout: f.axes.layout, p_orientation: f.axes.orientation,
+  },
 }]));
 
 export const json = (body: unknown, status = 200, cache = 'no-store') =>

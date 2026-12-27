@@ -33,7 +33,10 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
-- File names never change: XYZ Nexus Software uses the `.vmax` file name as the theme name. Two versions of a theme
+- The names in the manifest don't change between versions. On GitHub, and so when downloaded, a GIF with more than one
+  version carries its number (`dividida-rojo-v1.gif`, `dividida-rojo-v2.gif`): `--stage` names the new copy, and
+  publishing numbers the first one (`scripts/version_names.mjs`).
+- A `.vmax` never gets a number: XYZ Nexus Software uses the file name as the theme name. Two versions of a theme
   that should coexist are two themes with different names.
 
 Publishing a new release:
@@ -65,8 +68,9 @@ release that replaces files:
 Each variant has a like and a dislike button and a download count. As on YouTube, the dislike count is never shown or
 sent to the browser. The data lives in Supabase (Postgres):
 
-- A row points at a theme by its **file name**, the one thing that never changes. The catalogue isn't copied to the
-  database: the API only accepts files listed in the manifest.
+- `variants` gives each design + colour + layout (or orientation) its own **id**, and votes and downloads point at it. A
+  variant is added by itself with its first vote or download, with the data the API takes from the manifest; files that
+  aren't in the manifest are refused. If a file is ever renamed, update its `file` in `variants` so it keeps its votes.
 - Votes belong to the variant (design + colour + layout or orientation) and carry over to its next versions. Every vote
   and download also stores the version (`release`) it was for.
 - One vote per browser and file, up to 5 voters per network and file, and 100 new votes per network and hour. One
@@ -81,8 +85,8 @@ sent to the browser. The data lives in Supabase (Postgres):
 | `vercel.json` | Calls `stats/` every 4 hours, because Supabase pauses free projects that get almost no queries for a week |
 
 Setup: create a Supabase project, fill in `.env`, run `npm run db push`, and add `SUPABASE_URL` and
-`SUPABASE_SECRET_KEY` to Vercel's environment variables. In the dashboard's Table Editor, `ranking` shows likes, dislikes and downloads per file, and
-`ranking_by_version` splits them by version. Deleting rows from `votes` or `downloads` there corrects the totals.
+`SUPABASE_SECRET_KEY` to Vercel's environment variables. In the dashboard's Table Editor, `ranking` shows likes, dislikes and downloads per variant, and
+`ranking_by_design`, `ranking_by_colour` and `ranking_by_version` add them up that way. Deleting rows from `votes` or `downloads` there corrects the totals.
 
 ### Changing the database
 

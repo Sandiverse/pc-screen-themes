@@ -381,17 +381,25 @@ def date_release(release, replaced):
               '("note": {"en", "es"}, or "repack": true if the themes themselves are the same)')
 
 
+def asset_name(e):
+    """The name a file is published under: a GIF that replaces earlier versions carries its number (-v2). See
+    assetName in src/data/versions.ts and version_names.mjs, which numbers the earlier copies."""
+    n = len(e.get('history', [])) + 1
+    return f'{e["file"][:-4]}-v{n}.gif' if n > 1 and e['file'].endswith('.gif') else e['file']
+
+
 def stage(files, release):
     """release/ = exactly the files assigned to `release` (what that GitHub release must contain)."""
-    src = [SOURCES[e['device']](e) for e in files if e['release'] == release]
+    entries = [e for e in files if e['release'] == release]
+    src = [SOURCES[e['device']](e) for e in entries]
     missing = [str(f) for f in src if not f.is_file()]
     if missing:
         raise SystemExit('missing downloads:\n  ' + '\n  '.join(missing))
     if RELEASE.exists():
         shutil.rmtree(RELEASE)
     RELEASE.mkdir()
-    for f in src:
-        shutil.copy2(f, RELEASE / f.name)
+    for e, f in zip(entries, src):
+        shutil.copy2(f, RELEASE / asset_name(e))
     print(f'staged {len(src)} files for {release} in release/ ({sum(f.stat().st_size for f in src) / 1048576:.1f} MB)')
 
 

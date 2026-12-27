@@ -24,3 +24,11 @@ export function versionsOf(f: Version & { file: string; history?: Version[] }): 
   for (const { release } of all) if (!RELEASES[release]) throw new Error(`${release} (${f.file}) is missing from releases.json`);
   return all.filter((_, i) => !RELEASES[all[i + 1]?.release]?.repack);
 }
+
+/**
+ * The name one version is published, and so downloaded, under: 'dividida-rojo-v2.gif'. A file with a single version
+ * has no number. Nor does a .vmax, ever: XYZ Nexus Software takes the theme's name from the file's. On GitHub,
+ * scripts/version_names.mjs keeps the names this way.
+ */
+export const assetName = (file: string, n: number, total: number) =>
+  total > 1 && file.endsWith('.gif') ? file.replace(/\.gif$/, `-v${n}.gif`) : file;

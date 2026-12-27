@@ -4,7 +4,7 @@
 // download button, and follows the picker's choice.
 import { t, type Lang } from '../i18n';
 
-export interface VersionItem { n: number; release: string; date: string; size: string; url: string; note?: string }
+export interface VersionItem { n: number; release: string; date: string; size: string; url: string; name: string; note?: string }
 interface Props {
   lang: Lang;
   file: string; // the variant shown first
@@ -60,7 +60,7 @@ const { lang, file, files } = Astro.props;
         part('note').textContent = x.note ?? (x.n === 1 ? part('note').dataset.first! : '');
         if (i) part('now').remove();
         const a = li.querySelector('a')!;
-        a.href = x.url; a.download = file; a.dataset.release = x.release;   // data-release: Votes.astro counts it
+        a.href = x.url; a.download = x.name; a.dataset.release = x.release;   // data-release: Votes.astro counts it
         return li;
       }));
     };
