@@ -9,9 +9,11 @@ import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
 import LinkedText from './LinkedText.astro';
+import Votes from './Votes.astro';
+import Versions from './Versions.astro';
 import { downloadUrl, formatSize } from '../config';
 import { href, t, type Lang } from '../i18n';
-import { DESIGNS, valuesOf, type Design } from '../data/catalog';
+import { DESIGNS, RELEASES, valuesOf, type Design } from '../data/catalog';
 import { AXES, axisValue, camColor } from '../data/axes';
 import type { Device } from '../data/devices';
 
@@ -25,15 +27,23 @@ const first = design.featured;
 const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
 const client = design.variants.map((v) => ({
   key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, size: formatSize(v.bytes),
-  url: downloadUrl(v.file, v.release) ?? '', cam: colourOf(v), tall: v.axes.orientation === 'vertical',
+  url: downloadUrl(v.file, v.release) ?? '', release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical',
+  // only listed when there is more than one, newest first
+  versions: v.versions.length < 2 ? undefined
+    : v.versions.map((x, i) => ({ n: i + 1, release: x.release, size: formatSize(x.bytes), url: downloadUrl(v.file, x.release) ?? '' })).reverse(),
 }));
+const day = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
+const releases = Object.fromEntries(client.flatMap((v) => v.versions ?? []).map(({ release }) =>
+  [release, { date: day.format(new Date(RELEASES[release].date)), note: RELEASES[release].note?.[lang] }]));
+const versioned = Object.keys(releases).length > 0;
 const tall = first.axes.orientation === 'vertical';
 const url = downloadUrl(first.file, first.release);
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 // the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it
 const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.id === design.twin) : undefined;
 ---
-<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-variants={JSON.stringify(client)}>
+<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
+     data-releases={versioned ? JSON.stringify(releases) : undefined}>
   <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
     {first.live ? (
       <Live src={first.live} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} />
@@ -80,19 +90,22 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
     ))}
 
     {url ? (
-      <a class="btn" data-download href={url} download={first.file}>
+      <a class="btn" data-download href={url} download={first.file} data-release={first.release}>
         {t(lang, device.download)} <small data-out="size">{formatSize(first.bytes)}</small>
       </a>
     ) : (
       <span class="btn" aria-disabled="true">{t(lang, 'comingSoon')}</span>
     )}
     <p class="file mono"><span data-out="file">{first.file}</span></p>
+    <Votes lang={lang} file={first.file} />
+    {versioned && <Versions lang={lang} />}
     {first.live && <p class="hint live-note">{t(lang, 'liveNote')}</p>}
   </div>
 </div>
 
 <script>
-  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; size: string; url: string; cam: string; tall: boolean };
+  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; size: string; url: string; release: string; cam: string; tall: boolean;
+    versions?: { n: number; release: string; size: string; url: string }[] };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
     const video = root.querySelector<HTMLVideoElement>('video[data-main]');
@@ -106,6 +119,26 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
     const cam = root.querySelector<HTMLElement>('[data-cam-layer]');
     const camToggle = root.querySelector<HTMLInputElement>('[data-cam-toggle]');
     const camSwitch = camToggle?.closest('label');
+    const versions = root.querySelector<HTMLDetailsElement>('[data-versions]');
+    const releases: Record<string, { date: string; note?: string }> = JSON.parse(root.dataset.releases ?? '{}');
+    const showVersions = (v: V) => {
+      if (!versions) return;
+      versions.hidden = !v.versions;
+      if (!v.versions) return;
+      versions.querySelector('summary')!.textContent = versions.dataset.title!.replace('{n}', String(v.versions.length));
+      versions.querySelector('ul')!.replaceChildren(...v.versions.map((x, i) => {
+        const li = versions.querySelector('template')!.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        const part = <T extends HTMLElement = HTMLElement>(k: string) => li.querySelector<T>(`[data-v="${k}"]`)!;
+        part('name').textContent = part('name').dataset.text!.replace('{n}', String(x.n));
+        part('date').textContent = releases[x.release].date;
+        part('size').textContent = x.size;
+        part('note').textContent = releases[x.release].note ?? '';
+        const a = part<HTMLAnchorElement>('link');
+        a.href = x.url; a.download = v.file; a.dataset.release = x.release;
+        part(i ? 'now' : 'link').remove();   // the newest has the big button
+        return li;
+      }));
+    };
     camToggle?.addEventListener('change', () => cam?.classList.toggle('off', !camToggle.checked));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce && video) { video.pause(); video.controls = true; }
@@ -149,7 +182,7 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
         if (livePoster && !live.dataset.ready) livePoster.src = v.poster;
         syncLive();
       }
-      if (link && v.url) { link.href = v.url; link.download = v.file; }
+      if (link && v.url) { link.href = v.url; link.download = v.file; link.dataset.release = v.release; }
       if (size) size.textContent = v.size;
       if (file) file.textContent = v.file;
       if (camSwitch) camSwitch.hidden = v.axes.layout === 'full';   // full screen: no CAM numbers to show
@@ -157,6 +190,9 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
         cam.style.setProperty('--cam', v.cam);
         for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
       }
+      showVersions(v);
+      root.dataset.file = v.file;
+      root.dispatchEvent(new Event('variant'));   // Votes.astro follows the choice
       if (updateHash) history.replaceState(null, '', `#${v.key}`);
     };
     for (const b of buttons) b.addEventListener('click', () => {

@@ -4,6 +4,7 @@ import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
+import CardStats from './CardStats.astro';
 import { href, t, type Lang } from '../i18n';
 import { layoutVariant, valuesOf, type Design } from '../data/catalog';
 import { camColor } from '../data/axes';
@@ -14,8 +15,9 @@ interface Props {
   design: Design;
   device: Device;
   view?: string; // show the design in this CAM layout ('full': the full-screen card of a design made for CAM)
+  home?: boolean; // on the home page: the toolbar can recolour and reorder it (Toolbar.astro)
 }
-const { lang, design, device, view } = Astro.props;
+const { lang, design, device, view, home } = Astro.props;
 const shown = view ? layoutVariant(design, view) : undefined;
 const first = shown ?? design.featured;
 const link = href(lang, `${device.id}/${design.id}`) + (shown ? `#${shown.key}` : '');
@@ -27,8 +29,13 @@ const n = colours.length;
 // many colours: the dots show the single colours and the count says how many there are in all
 const dots = n > 9 ? colours.filter((c) => (c.info.swatches?.length ?? 0) <= 1) : colours;
 const preview = t(lang, 'playPreview', { name: design.name[lang] });
+// for the toolbar: when the design last got something new, and its variant in every colour, in the layout shown
+const fresh = home ? Math.max(...(shown ? design.variants.filter((v) => v.axes.layout === view) : design.variants).map((v) => v.fresh)) : undefined;
+const recolour = home && first.live ? JSON.stringify(Object.fromEntries(design.variants
+  .filter((v) => v.axes.layout === first.axes.layout).map((v) => [v.axes.colour, [v.key, v.poster]]))) : undefined;
 ---
-<a class={`card card-${device.shape}`} href={link} data-card-root>
+<a class={`card card-${device.shape}`} href={link} data-card-root data-design={home ? `${device.id}/${design.id}` : undefined}
+   data-fresh={fresh} data-colours={recolour}>
   <div class={device.shape}>
     {first.live ? (
       <Live src={first.live} poster={first.poster} label={preview} mode="hover" />
@@ -55,6 +62,7 @@ const preview = t(lang, 'playPreview', { name: design.name[lang] });
           )}
         </span>
       </div>
+      {home && <CardStats lang={lang} />}
     </>
   ) : (
     <div class="body">
@@ -63,6 +71,7 @@ const preview = t(lang, 'playPreview', { name: design.name[lang] });
         <span class="dots">{colours.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
       </div>
       <p class="muted">{design.blurb[lang]}</p>
+      {home && <CardStats lang={lang} />}
       <span class="mono more">
         {n > 1 ? `${t(lang, 'colours', { n })} · ` : ''}
         {upright && <><LayoutIcon icon="horizontal" size={13} /><LayoutIcon icon="vertical" size={13} /> {t(lang, 'orientations')} · </>}

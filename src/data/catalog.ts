@@ -5,6 +5,7 @@
 // picks the colour of the full-screen card that CAM designs with a full layout also get on the home page.
 import manifest from './manifest.json';
 import featured from './featured.json';
+import releasesJson from './releases.json';
 import type { Text } from '../i18n';
 import { AXIS_ORDER, axisValue, valueRank, type AxisValue } from './axes';
 import type { DeviceId } from './devices';
@@ -20,7 +21,24 @@ export interface Variant {
   poster: string;
   og?: string; // social-preview image (JPEG), on a design's featured file
   seconds?: number;
+  versions: Version[]; // oldest first; the last one is the file itself
+  fresh: number; // when it was added or reworked: the release's major.minor as one number (a fix, vX.Y.Z, isn't news)
 }
+
+/** One published copy of a file. */
+export interface Version {
+  release: string;
+  bytes: number;
+}
+
+/** A release: its date and, if it replaced files, what changed. `repack`: same themes, only the packaging changed,
+ *  so the copies it replaced aren't offered as versions. */
+export interface Release {
+  date: string;
+  note?: Text;
+  repack?: boolean;
+}
+export const RELEASES = releasesJson as Record<string, Release>;
 
 type Field = 'fieldClock' | 'fieldDate' | 'fieldCpu' | 'fieldGpu' | 'fieldNames' | 'fieldRam' | 'fieldNet' | 'fieldSpectrum';
 
@@ -58,6 +76,7 @@ interface ManifestFile {
   poster: string;
   og?: string;
   seconds?: number;
+  history?: (Version & { sha256: string })[]; // copies in earlier releases, oldest first
 }
 
 export interface CamItem {
@@ -165,6 +184,18 @@ const DEFS: DesignDef[] = [
 
 const FILES = (manifest.files as ManifestFile[]);
 
+function versionsOf(f: ManifestFile): Version[] {
+  const all = [...(f.history ?? []), { release: f.release, bytes: f.bytes }].map(({ release, bytes }) => ({ release, bytes }));
+  for (const { release } of all) if (!RELEASES[release]) throw new Error(`${release} (${f.file}) is missing from releases.json`);
+  return all.filter((_, i) => !RELEASES[all[i + 1]?.release]?.repack);
+}
+
+function freshness(f: ManifestFile): number {
+  const tags = [...(f.history ?? []), f].map((v) => v.release.slice(1).split('.').map(Number));
+  const news = tags.filter(([, , patch]) => !patch);
+  return Math.max(...(news.length ? news : tags).map(([major, minor]) => major * 1000 + minor));
+}
+
 function build(def: DesignDef): Design {
   const files = FILES.filter((f) => f.device === def.device && f.design === def.id);
   const present = AXIS_ORDER.filter((a) => files.some((f) => a in f.axes));
@@ -177,7 +208,7 @@ function build(def: DesignDef): Design {
   const variants: Variant[] = files.map((f) => ({
     key: present.map((a) => f.axes[a]).join('.'),
     axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
-    og: f.og, seconds: f.seconds,
+    og: f.og, seconds: f.seconds, versions: versionsOf(f), fresh: freshness(f),
   }));
   const axes = present.filter((a) => new Set(files.map((f) => f.axes[a])).size > 1);
   const featured = variants.find((v) => v.key === def.featured) ?? variants.find((v) => v.axes.colour === def.featured) ?? variants[0];

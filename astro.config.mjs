@@ -1,9 +1,20 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField, passthroughImageService } from 'astro/config';
+import vercel from '@astrojs/vercel';
 
-// Static gallery. `site` (used for canonical, hreflang and social image URLs): SITE_URL if set, else the
+// Every page is prerendered; only src/pages/api/ runs on the server (votes and download counts), through the
+// Vercel adapter. `site` (used for canonical, hreflang and social image URLs): SITE_URL if set, else the
 // production domain Vercel exposes during its builds, else the local dev server.
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export default defineConfig({
-  site: process.env.SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:4321'),
+  site: process.env.SITE_URL || (domain ? `https://${domain}` : 'http://localhost:4321'),
   trailingSlash: 'always',
+  adapter: vercel(),
+  image: { service: passthroughImageService() },   // no image processing here: keeps sharp (20 MB) out of the function
+  env: {
+    // Supabase (.env locally, project settings on Vercel). Without them the site works and simply hides the votes
+    schema: {
+      SUPABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      SUPABASE_SECRET_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
 });

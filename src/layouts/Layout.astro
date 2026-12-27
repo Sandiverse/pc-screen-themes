@@ -12,7 +12,7 @@ interface Props {
   image?: string;
 }
 
-const { lang, title, description = t(lang, 'metaDescription'), path = '', image = '/previews/kraken/jarvis-temp-morado.webp' } = Astro.props;
+const { lang, title, description = t(lang, 'metaDescription'), path = '', image = '/previews/kraken/og/jarvis-temp.jpg' } = Astro.props;
 const site = t(lang, 'siteName');
 const fullTitle = title ? `${title} · ${site}` : site;
 const other = otherLang(lang);
@@ -61,6 +61,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
       <div class="wrap">
         <p>{t(lang, 'disclaimer')}</p>
         <p class="muted">{t(lang, 'fontsCredit')}</p>
+        <p class="muted">{t(lang, 'privacy')}</p>
       </div>
     </footer>
 

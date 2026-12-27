@@ -3,3 +3,6 @@ dist/
 .astro/
 release/
 .env
+.vercel/
+supabase/.temp/
+supabase/.branches/

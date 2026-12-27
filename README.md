@@ -1,6 +1,6 @@
 # PC Screen Themes: gallery
 
-Live at **https://themes.sandiverse.dev** (Vercel). Static site (Astro) that showcases animated themes for PC monitoring screens and links to their downloads:
+Live at **https://themes.sandiverse.dev** (Vercel). An Astro site, prerendered except for three small API routes, that showcases animated themes for PC monitoring screens and links to their downloads:
 
 - **NZXT Kraken Elite 360**: 640×640 round pump LCD, looping GIFs loaded in NZXT CAM.
 - **XYZ VIEW PRO MSD901**: 1920×462 strip, `.vmax` themes for XYZ Nexus Software.
@@ -11,12 +11,12 @@ English and Spanish (`/en/`, `/es/`; the root picks one from the browser languag
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321
-npm run build      # static site in dist/
-npm run preview    # serve dist/
+npm run dev        # http://localhost:4321, API routes included
+npm run build      # what Vercel serves, in .vercel/output/
 ```
 
-Node 22.23 or newer (Astro 7).
+Node 22.23 or newer (Astro 7). Copy `.env.example` to `.env` for the votes and counts; without it the site works and hides them.
+`astro preview` doesn't work with the Vercel adapter: use `npm run dev`.
 
 ## Downloads and versions
 
@@ -46,6 +46,54 @@ git add -A && git commit -m "v1.1.0" && git push   # the site redeploys with the
 
 `PUBLIC_DOWNLOAD_BASE` overrides the default base (`https://github.com/Sandiverse/pc-screen-themes/releases/download`)
 if the files ever move elsewhere.
+
+### Versions of a theme
+
+When a theme changes, its file keeps its name and the previous copy stays in its old release. The manifest lists those
+copies in the entry's `history`, and the design's page offers them under "Versions" (version 1 is the first one).
+`src/data/releases.json` holds each release's date, which `npm run assets` adds, and two things written by hand for a
+release that replaces files:
+
+- `"note": { "en": "…", "es": "…" }`: what changed, shown next to that version.
+- `"repack": true`: the themes are the same and only the packaging changed, so the copies it replaced aren't offered.
+
+## Votes and downloads
+
+Each variant has a like and a dislike button and a download count. As on YouTube, the dislike count is never shown or
+sent to the browser. The data lives in Supabase (Postgres):
+
+- A row points at a theme by its **file name**, the one thing that never changes. The catalogue isn't copied to the
+  database: the API only accepts files listed in the manifest.
+- Votes belong to the variant (design + colour + layout or orientation) and carry over to its next versions. Every vote
+  and download also stores the version (`release`) it was for.
+- One vote per browser and file, up to 5 voters per network and file, and 100 new votes per network and hour. One
+  download per network, version and day. Networks are stored as a keyed one-way hash, never as an address.
+
+| Where | What |
+| --- | --- |
+| `supabase/migrations/` | The tables, limits and permissions, as SQL |
+| `src/pages/api/` | `stats/` (cached 5 minutes by the CDN; also sets what "popular" weighs), `vote/`, `download/` |
+| `src/lib/` | `db.ts` and `api.ts` for the server, `stats.ts` for the browser, `database.types.ts` generated |
+| `src/components/` | `Votes.astro`, `Versions.astro`, `Toolbar.astro` (colour and order on the home page), `CardStats.astro` |
+| `vercel.json` | Calls `stats/` every 4 hours, because Supabase pauses free projects that get almost no queries for a week |
+
+Setup: create a Supabase project, fill in `.env`, run `npm run db push`, and add `SUPABASE_URL` and
+`SUPABASE_SECRET_KEY` to Vercel's environment variables. In the dashboard's Table Editor, `ranking` shows likes, dislikes and downloads per file, and
+`ranking_by_version` splits them by version. Deleting rows from `votes` or `downloads` there corrects the totals.
+
+### Changing the database
+
+Every change is a SQL file in `supabase/migrations/`, applied with the Supabase CLI. The database records which ones ran,
+so each runs once. Don't change tables in the dashboard or edit a migration that already ran: write a new one.
+
+```sh
+npm run db new add_comments   # creates supabase/migrations/<date>_add_comments.sql: write the change there
+npm run db status             # what the database has and what is pending
+npm run db push               # runs the pending ones (-- --dry-run only lists them)
+npm run db types              # updates src/lib/database.types.ts
+```
+
+`scripts/db.mjs` connects with `DATABASE_URL` from `.env` and refuses unencrypted connections to a remote database.
 
 ## Previews and manifest
 
@@ -79,7 +127,8 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 | `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
 | `src/data/featured.json` | The variant each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
-| `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release` and previews, plus CAM's overlay geometry and the Kraken palette |
+| `src/data/releases.json` | Each release's date and, if it replaced files, what changed |
+| `src/data/manifest.json` | Generated: every file with its `device`, `design`, `axes`, size, SHA-256, `release`, earlier copies (`history`) and previews, plus CAM's overlay geometry and the Kraken palette |
 | `public/live/` | Generated: the Kraken live player and engines (`play.html`, `neon.js`, `jarvis.js`, …) |
 | `src/i18n.ts` | Interface text in English and Spanish |
 | `src/pages/[lang]/[device]/[id].astro` | One page per design for every screen; one selector per axis with more than one value |
@@ -91,5 +140,5 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 
 ## Deploy
 
-Any static host works. On Vercel or Netlify: build command `npm run build`, output directory `dist`, and set
-`SITE_URL` to the final address (used for canonical links).
+Vercel, with the Astro preset and the two Supabase variables. `SITE_URL` overrides the address used for canonical links.
+Another host needs its own Astro adapter for the API routes.

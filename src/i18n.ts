@@ -106,6 +106,32 @@ export const ui = {
     es: 'Vista previa en vivo: el diseño corre en tu navegador tal como en el GIF.',
   },
 
+  // votes and downloads (Votes.astro)
+  voteLabel: { en: 'Do you like this variant?', es: '¿Te gusta esta variante?' },
+  like: { en: 'Like', es: 'Me gusta' },
+  dislike: { en: 'Dislike', es: 'No me gusta' },
+  downloadCountOne: { en: '{n} download', es: '{n} descarga' },
+  downloadCount: { en: '{n} downloads', es: '{n} descargas' },
+  voteLimit: { en: 'Too many votes from your network. Try again later.', es: 'Demasiados votos desde tu red. Prueba más tarde.' },
+  voteError: { en: 'Your vote couldn’t be saved. Try again.', es: 'No se pudo guardar tu voto. Prueba de nuevo.' },
+
+  // older versions (Versions.astro)
+  versions: { en: 'Versions ({n})', es: 'Versiones ({n})' },
+  versionsNote: { en: 'The preview shows the current version.', es: 'La vista previa muestra la versión actual.' },
+  version: { en: 'Version {n}', es: 'Versión {n}' },
+  versionCurrent: { en: 'current', es: 'actual' },
+  versionDownload: { en: 'Download', es: 'Descargar' },
+
+  // home page: colour and order (Toolbar.astro)
+  filterColour: { en: 'Colour', es: 'Color' },
+  filterMix: { en: 'Mixed', es: 'Variados' },
+  sort: { en: 'Sort by', es: 'Ordenar por' },
+  sortFeatured: { en: 'Featured', es: 'Destacados' },
+  sortNew: { en: 'Newest', es: 'Más nuevos' },
+  sortPopular: { en: 'Most popular', es: 'Más populares' },
+  cardLikes: { en: 'likes', es: 'me gusta' },
+  cardDownloads: { en: 'downloads', es: 'descargas' },
+
   krakenSteps: {
     en: [
       'Download the GIF in the colour you like.',
@@ -168,6 +194,10 @@ export const ui = {
   disclaimer: {
     en: 'Fan-made and unofficial. Not affiliated with NZXT, XYZ / Hailian Zhixin or Marvel; NZXT, Kraken, XYZ and J.A.R.V.I.S. belong to their owners.',
     es: 'Hecho por fans, no oficial. Sin relación con NZXT, XYZ / Hailian Zhixin ni Marvel; NZXT, Kraken, XYZ y J.A.R.V.I.S. pertenecen a sus dueños.',
+  },
+  privacy: {
+    en: 'Votes and download counts are anonymous. To limit repeats, we keep a random ID for each voter and a one-way code made from the network address, never the address itself.',
+    es: 'Los votos y los conteos de descargas son anónimos. Para limitar repeticiones guardamos un identificador al azar por votante y un código irreversible hecho a partir de la dirección de red, nunca la dirección.',
   },
   fontsCredit: {
     en: 'Labels use Orbitron and Share Tech Mono (SIL Open Font License). XYZ themes include the Alibaba PuHuiTi font.',

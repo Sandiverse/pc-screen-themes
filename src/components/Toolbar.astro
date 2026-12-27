@@ -1,0 +1,137 @@
+---
+// Above a screen's cards: a colour that every card switches to (screens whose designs share the palette) and the
+// order. "Popular" appears once there are votes or downloads. Both choices last for the visit, so coming back
+// from a design keeps them.
+import Swatches from './Swatches.astro';
+import { t, type Lang } from '../i18n';
+import { AXES, camColor } from '../data/axes';
+
+interface Props { lang: Lang; device: string; colours?: string[] }
+const { lang, device, colours = [] } = Astro.props;
+const info = (c: string) => AXES.colour.values[c];
+---
+<div class="toolbar" data-toolbar={device} data-lang={lang}>
+  {colours.length > 0 && (
+    <div class="colours" role="group" aria-label={t(lang, 'filterColour')}>
+      <span class="label mono">{t(lang, 'filterColour')} <b data-colour-name data-all={t(lang, 'filterMix')}>{t(lang, 'filterMix')}</b></span>
+      <div class="dots">
+        <button type="button" class="all" data-colour="" data-name={t(lang, 'filterMix')} aria-pressed="true">{t(lang, 'filterMix')}</button>
+        {colours.map((c) => (
+          <button type="button" data-colour={c} data-name={info(c).label[lang]} data-cam={camColor(info(c).swatches)} aria-pressed="false"
+                  aria-label={info(c).label[lang]} title={info(c).label[lang]}>
+            <Swatches colors={info(c).swatches ?? []} size={16} />
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="sort" role="group" aria-label={t(lang, 'sort')}>
+    <span class="label mono">{t(lang, 'sort')}</span>
+    <div class="options">
+      <button type="button" data-sort="featured" aria-pressed="true">{t(lang, 'sortFeatured')}</button>
+      <button type="button" data-sort="new" aria-pressed="false">{t(lang, 'sortNew')}</button>
+      <button type="button" data-sort="popular" aria-pressed="false" hidden>{t(lang, 'sortPopular')}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { loadStats } from '../lib/stats';
+
+  const remember = (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch { /* blocked */ } };
+  const recall = (key: string) => { try { return sessionStorage.getItem(key) ?? ''; } catch { return ''; } };
+
+  for (const bar of document.querySelectorAll<HTMLElement>('[data-toolbar]')) {
+    const device = bar.dataset.toolbar!;
+    const section = bar.closest('section')!;
+    const cards = [...section.querySelectorAll<HTMLAnchorElement>('[data-design]')];
+
+    // ── colour: each card shows its design in that colour, and links to it ──
+    const colourButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-colour]')];
+    const name = bar.querySelector<HTMLElement>('[data-colour-name]');
+    const own = new Map(cards.map((c) => [c, {
+      href: c.getAttribute('href')!,
+      poster: c.querySelector<HTMLImageElement>('[data-live-poster]')?.getAttribute('src'),
+      theme: new URLSearchParams(c.querySelector<HTMLIFrameElement>('iframe.live')?.dataset.src?.split('?')[1]).get('theme') ?? '',
+      cam: c.querySelector<HTMLElement>('[data-cam-layer]')?.style.getPropertyValue('--cam'),
+    }]));
+    const post = (f: HTMLIFrameElement) => f.contentWindow?.postMessage({ theme: f.dataset.theme }, location.origin);
+    const paint = (colour: string) => {
+      const button = colourButtons.find((b) => b.dataset.colour === colour) ?? colourButtons[0];
+      for (const b of colourButtons) b.setAttribute('aria-pressed', String(b === button));
+      if (name) name.textContent = button.dataset.name!;
+      for (const card of cards) {
+        if (!card.dataset.colours) continue;
+        const mine = own.get(card)!;
+        const [key, poster] = (JSON.parse(card.dataset.colours) as Record<string, [string, string]>)[colour] ?? [];
+        card.href = key ? `${mine.href.split('#')[0]}#${key}` : mine.href;
+        const img = card.querySelector<HTMLImageElement>('[data-live-poster]');
+        if (img && mine.poster) img.src = poster ?? mine.poster;
+        card.querySelector<HTMLElement>('[data-cam-layer]')?.style.setProperty('--cam', (key && button.dataset.cam) || mine.cam || '');
+        const player = card.querySelector<HTMLIFrameElement>('iframe.live');
+        if (!player) continue;
+        const theme = key ? colour : mine.theme;
+        player.dataset.theme = theme;
+        // not loaded yet: load it in this colour; loading: the listener below catches up; ready: recolour it
+        if (!player.getAttribute('src')) player.dataset.src = player.dataset.src!.replace(/theme=[^&]*/, `theme=${theme}`);
+        else if (player.dataset.ready) post(player);
+      }
+    };
+    addEventListener('message', (e) => {
+      if (e.origin !== location.origin || e.data?.ready !== true) return;
+      const player = cards.map((c) => c.querySelector<HTMLIFrameElement>('iframe.live')).find((f) => f && f.contentWindow === e.source);
+      if (player?.dataset.theme) post(player);
+    });
+    for (const b of colourButtons) b.addEventListener('click', () => { paint(b.dataset.colour!); remember(`colour-${device}`, b.dataset.colour!); });
+    const colour = recall(`colour-${device}`);
+    if (colour) paint(colour);
+
+    // ── order ──
+    const sortButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-sort]')];
+    const grids = new Map<Element, HTMLAnchorElement[]>();   // each grid's cards, in the gallery's own order
+    for (const c of cards) grids.set(c.parentElement!, [...(grids.get(c.parentElement!) ?? []), c]);
+    let place = new Map<string, number>();
+    const sort = (by: string) => {
+      for (const b of sortButtons) b.setAttribute('aria-pressed', String(b.dataset.sort === by));
+      for (const [grid, list] of grids) {
+        const sorted = [...list];
+        if (by === 'new') sorted.sort((a, b) => Number(b.dataset.fresh) - Number(a.dataset.fresh));
+        if (by === 'popular') sorted.sort((a, b) => (place.get(a.dataset.design!) ?? 999) - (place.get(b.dataset.design!) ?? 999));
+        if (sorted.some((c, i) => c !== grid.children[i])) grid.append(...sorted);
+      }
+    };
+    for (const b of sortButtons) b.addEventListener('click', () => { sort(b.dataset.sort!); remember(`sort-${device}`, b.dataset.sort!); });
+    const wanted = recall(`sort-${device}`);
+    if (wanted === 'new') sort('new');
+
+    const number = new Intl.NumberFormat(bar.dataset.lang, { notation: 'compact' });
+    loadStats().then((stats) => {
+      if (!stats || !Object.keys(stats.rank).length) return;
+      place = new Map(Object.entries(stats.rank));
+      sortButtons.find((b) => b.dataset.sort === 'popular')!.hidden = false;
+      if (wanted === 'popular') sort('popular');
+      for (const card of cards) {
+        const out = card.querySelector<HTMLElement>('[data-card-stats]');
+        const totals = stats.designs[card.dataset.design!] ?? [0, 0];
+        if (!out || !(totals[0] || totals[1])) continue;
+        out.querySelectorAll<HTMLElement>('[data-n]').forEach((el, i) => { el.textContent = number.format(totals[i]); });
+        out.hidden = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.2rem 0 1.4rem; }
+  .label { display: block; margin-bottom: 0.55rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; }
+  .label b { font-weight: 400; color: var(--text); letter-spacing: 0.04em; text-transform: none; margin-left: 0.5em; font-size: 0.85rem; }
+  .colours { flex: 1 1 26rem; min-width: 0; }
+  .dots, .options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  button { min-height: 36px; border: 0; border-radius: 10px; cursor: pointer; background: var(--panel-2); color: var(--muted);
+    font: 0.86rem/1 var(--body); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s; }
+  .dots button { min-width: 36px; padding: 0 0.6rem; display: inline-flex; align-items: center; justify-content: center; }
+  .options button { padding: 0 0.85rem; }
+  button[hidden] { display: none; }
+  button:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  button[aria-pressed='true'] { color: var(--text); box-shadow: inset 0 0 0 1px var(--green), 0 0 18px rgba(57, 255, 20, 0.18); }
+</style>

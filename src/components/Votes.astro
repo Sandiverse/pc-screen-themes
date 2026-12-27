@@ -1,0 +1,89 @@
+---
+// Like / dislike and the download count of the variant the picker shows. As on YouTube, only the likes show a
+// number. Invisible (but keeping its place) until the counts arrive, and gone if there are none to be had.
+import Thumb from './Thumb.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; file: string }
+const { lang, file } = Astro.props;
+---
+<div class="votes" data-votes data-file={file} data-lang={lang} data-one={t(lang, 'downloadCountOne')} data-many={t(lang, 'downloadCount')}
+     data-limit={t(lang, 'voteLimit')} data-error={t(lang, 'voteError')}>
+  <div class="row">
+    <div class="pair" role="group" aria-label={t(lang, 'voteLabel')}>
+      <button type="button" data-vote="1" aria-pressed="false" aria-label={t(lang, 'like')} title={t(lang, 'like')}>
+        <Thumb /> <span class="mono" data-likes>0</span>
+      </button>
+      <button type="button" data-vote="-1" aria-pressed="false" aria-label={t(lang, 'dislike')} title={t(lang, 'dislike')}><Thumb down /></button>
+    </div>
+    <span class="mono count" data-downloads></span>
+  </div>
+  <p class="msg" role="status" data-msg></p>
+</div>
+
+<script>
+  import { likes, loadStats, myVote, recordDownload, sendVote, type Stats, type Vote } from '../lib/stats';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-votes]')) {
+    const picker = root.closest<HTMLElement>('[data-picker]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-vote]')];
+    const likesOut = root.querySelector<HTMLElement>('[data-likes]')!;
+    const downloadsOut = root.querySelector<HTMLElement>('[data-downloads]')!;
+    const msg = root.querySelector<HTMLElement>('[data-msg]')!;
+    const number = new Intl.NumberFormat(root.dataset.lang);
+    let stats: Stats | undefined;
+    let busy = false;
+    const current = () => picker.dataset.file ?? root.dataset.file!;   // the picker keeps data-file on its choice
+
+    const draw = () => {
+      const file = current(), mine = myVote(file), n = likes(file, stats), d = stats?.files[file]?.[1] ?? 0;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(Number(b.dataset.vote) === mine));
+      likesOut.textContent = number.format(n);
+      buttons[0].setAttribute('aria-label', `${buttons[0].title} (${number.format(n)})`);
+      downloadsOut.textContent = d ? (d === 1 ? root.dataset.one! : root.dataset.many!).replace('{n}', number.format(d)) : '';
+    };
+    picker.addEventListener('variant', () => { msg.textContent = ''; draw(); });
+
+    for (const b of buttons) b.addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      const file = current(), value = Number(b.dataset.vote) as Vote;
+      const result = await sendVote(file, myVote(file) === value ? 0 : value);   // pressing it again takes it back
+      busy = false;
+      msg.textContent = result === 'ok' ? '' : result === 'limit' ? root.dataset.limit! : root.dataset.error!;
+      draw();
+    });
+
+    // the download button and the links to older versions
+    picker.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-release]');
+      if (a) recordDownload(current(), a.dataset.release!);
+    });
+
+    loadStats().then((s) => {
+      if (!s) { root.hidden = true; return; }
+      stats = s;
+      draw();
+      root.classList.add('on');
+    });
+  }
+</script>
+
+<style>
+  .votes { visibility: hidden; }
+  .votes.on { visibility: visible; }
+  .votes[hidden] { display: none; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .pair { display: inline-flex; border-radius: 10px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
+  button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 0.95rem; border: 0; cursor: pointer;
+    background: none; color: var(--muted); font-size: 0.95rem; border-radius: 10px; transition: color 0.15s; }
+  button + button { box-shadow: -1px 0 0 var(--line); border-radius: 0 10px 10px 0; }
+  button:hover { color: var(--text); }
+  button[aria-pressed='true'] { color: var(--green); }
+  button[data-vote='-1'][aria-pressed='true'] { color: var(--violet); }
+  button[aria-pressed='true'] :global(svg) { fill: currentColor; fill-opacity: 0.25; }
+  .count { color: var(--dim); font-size: 0.85rem; }
+  .msg { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--muted); }
+  .msg:empty { display: none; }
+  @media (max-width: 820px) { .row { justify-content: center; } }
+</style>

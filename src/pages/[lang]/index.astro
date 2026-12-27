@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
 import CamMock from '../../components/CamMock.astro';
 import Live from '../../components/Live.astro';
+import Toolbar from '../../components/Toolbar.astro';
 import { counts, designsOf, layoutVariant } from '../../data/catalog';
-import { camColor, axisValue } from '../../data/axes';
+import { AXES, camColor, axisValue } from '../../data/axes';
 import { DEVICES } from '../../data/devices';
 import { LANGS, t, type Lang } from '../../i18n';
 
@@ -24,6 +25,11 @@ const groupDesigns = (device: (typeof DEVICES)[number], g: string) => [
   ...designsOf(device.id, g).map((design) => ({ design, view: undefined as string | undefined })),
   ...(g === 'full' ? designsOf(device.id).filter((d) => d.group !== 'full' && layoutVariant(d, 'full')).map((design) => ({ design, view: 'full' })) : []),
 ];
+// the colours a screen's cards can all switch to (the Kraken's designs share one palette)
+const sharedColours = (id: (typeof DEVICES)[number]['id']) => {
+  const live = designsOf(id).flatMap((d) => d.variants).filter((v) => v.live).map((v) => v.axes.colour);
+  return AXES.colour.order.filter((c) => live.includes(c));
+};
 const stat = (id: (typeof DEVICES)[number]['id']) => {
   const c = counts(id);
   return t(lang, id === 'kraken' ? 'statKraken' : 'statXyz', { designs: c.designs, files: c.files });
@@ -74,17 +80,21 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
               </button>
             ))}
           </div>
+          <Toolbar lang={lang} device={device.id} colours={sharedColours(device.id)} />
           {device.groups.map((g, i) => (
             <div class="group" role="tabpanel" id={`panel-${device.id}-${g.id}`} aria-labelledby={`tab-${device.id}-${g.id}`} hidden={i !== 0}>
               <p class="muted">{t(lang, g.text)}</p>
               <div class={`grid grid-${device.shape}`}>
-                {groupDesigns(device, g.id).map(({ design, view }) => <Card lang={lang} design={design} device={device} view={view} />)}
+                {groupDesigns(device, g.id).map(({ design, view }) => <Card lang={lang} design={design} device={device} view={view} home />)}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div class={`grid grid-${device.shape}`}>{designsOf(device.id).map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+        <>
+          <Toolbar lang={lang} device={device.id} colours={sharedColours(device.id)} />
+          <div class={`grid grid-${device.shape}`}>{designsOf(device.id).map((d) => <Card lang={lang} design={d} device={device} home />)}</div>
+        </>
       )}
     </section>
   ))}

@@ -15,6 +15,9 @@ Releases: every download is a GitHub release asset, and the manifest records eac
 release that holds its newest copy. A file whose hash matches the previous manifest keeps its release; a new
 or changed file is assigned to --release (required when anything changed). --stage / --stage-only copy only
 the files assigned to --release into release/ (gitignored), so publishing one changed theme uploads one file.
+Versions: when a file changes, its previous copy is kept in the entry's `history` (release, size, SHA-256; oldest
+first), and the site lists it under "Versions". src/data/releases.json holds each release's date (added here for a
+new one) and, written by hand, what changed for the files it replaced.
 
 Previews are rebuilt only when missing or older than their sources.
   Kraken Elite 360: the designs play live in the page. The engines are copied into public/live/
@@ -25,6 +28,7 @@ Previews are rebuilt only when missing or older than their sources.
   comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
   canvas; nothing under themes/ or dist/ is written).
 """
+import datetime
 import hashlib
 import json
 import shutil
@@ -49,6 +53,7 @@ LIVE = GALLERY / 'public' / 'live'
 LIVE_FILES = ['play.html', 'palette.js', 'glow.js', 'cam-layouts.js', 'neon.js', 'designs.js', 'designs-temp.js',
               'jarvis.js', 'fonts.css']
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
+RELEASES = MANIFEST.with_name('releases.json')
 FEATURED = GALLERY / 'src' / 'data' / 'featured.json'   # design -> the variant cards open on (catalog.ts reads it too)
 RELEASE = GALLERY / 'release'
 FFMPEG = 'ffmpeg'
@@ -336,22 +341,44 @@ def previous_entries():
 
 
 def assign_releases(files, release):
-    """Unchanged files keep their release; new or changed ones go to `release`. Returns the changed names."""
+    """Unchanged files keep their release; new or changed ones go to `release`, and a changed file's published copy
+    moves to its `history`. Returns the names of the new or changed files, and of those that replace a copy."""
     old = previous_entries()
-    changed = []
+    changed, replaced = [], []
     for e in files:
         src = SOURCES[e['device']](e)
         digest = sha256(src)
         e['bytes'] = src.stat().st_size
         before = old.get(e['file'])
+        history = list(before.get('history', [])) if before else []
+        e.pop('history', None)
         if before and before['sha256'] == digest:
             e['sha256'], e['release'] = digest, before['release']
+            if history:
+                e['history'] = history
             continue
         if not release:
             raise SystemExit(f'{e["file"]} is new or changed: pass --release vX.Y.Z for the release that will hold it')
         e['sha256'], e['release'] = digest, release
+        # a copy built for this same release was never published, so it isn't a version
+        if before and before['release'] != release:
+            history.append({k: before[k] for k in ('release', 'bytes', 'sha256')})
+            replaced.append(e['file'])
+        if history:
+            e['history'] = history
         changed.append(e['file'])
-    return changed
+    return changed, replaced
+
+
+def date_release(release, replaced):
+    """Adds a new release to releases.json with today's date, and asks for its note if it replaced files."""
+    data = json.loads(RELEASES.read_text(encoding='utf-8'))
+    if release not in data:
+        data[release] = {'date': datetime.date.today().isoformat()}
+        RELEASES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    if replaced and not (data[release].get('note') or data[release].get('repack')):
+        print(f'{release} replaces {len(replaced)} files: write what changed in {RELEASES.name} '
+              '("note": {"en", "es"}, or "repack": true if the themes themselves are the same)')
 
 
 def stage(files, release):
@@ -391,8 +418,10 @@ def main():
         data = {'cam': ctx['cam'], 'palette': ctx['palette'], 'files': files}
         total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
         print(f'previews: {total / 1048576:.1f} MB')
-    changed = assign_releases(data['files'], release)
+    changed, replaced = assign_releases(data['files'], release)
     write_manifest(data)
+    if changed:
+        date_release(release, replaced)
     print(f'manifest: {len(data["files"])} files; '
           + (f'{len(changed)} new or changed -> {release}' if changed else 'no downloads changed'))
     if '--stage' in argv:
