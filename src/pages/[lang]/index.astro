@@ -36,6 +36,24 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
 };
 ---
 <Layout lang={lang}>
+  <script is:inline>
+    // A colour or an order chosen earlier in this visit: keep the cards out of sight, in their place, until
+    // Toolbar.astro applies it, instead of showing the usual ones first. It doesn't wait for the database, and
+    // if that script fails they appear anyway.
+    (function () {
+      try {
+        for (var i = 0; i < sessionStorage.length; i++) {
+          var key = sessionStorage.key(i), value = sessionStorage.getItem(key);
+          if ((/^colour-/.test(key) && value) || (/^sort-/.test(key) && value !== 'featured')) {
+            var root = document.documentElement;
+            root.classList.add('restoring');
+            setTimeout(function () { root.classList.remove('restoring'); }, 1000);
+            return;
+          }
+        }
+      } catch (e) { /* storage blocked: nothing to restore */ }
+    })();
+  </script>
   <section class="hero wrap">
     <div class="copy">
       <p class="kicker">{t(lang, 'heroKicker')}</p>
@@ -159,6 +177,7 @@ const stat = (id: (typeof DEVICES)[number]['id']) => {
   .group { margin-top: 1.2rem; }
   .group > p { margin: 0 0 1.4rem; max-width: 70ch; }
   .grid { display: grid; gap: 1.2rem; }
+  :global(.restoring) .grid { visibility: hidden; }
   .grid-round { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
 

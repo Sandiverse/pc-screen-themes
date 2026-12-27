@@ -1,7 +1,7 @@
 ---
 // Above a screen's cards: a colour that every card switches to (screens whose designs share the palette) and the
-// order. "Popular" appears once there are votes or downloads. Both choices last for the visit, so coming back
-// from a design keeps them.
+// order. Both choices last for the visit, so coming back from a design or reloading keeps them: the home page holds
+// the cards back (.restoring) until this script has applied them, a tenth of a second, never for the database. "Popular" goes away if the counts can't be had.
 import Swatches from './Swatches.astro';
 import { t, type Lang } from '../i18n';
 import { AXES, camColor } from '../data/axes';
@@ -30,7 +30,7 @@ const info = (c: string) => AXES.colour.values[c];
     <div class="options">
       <button type="button" data-sort="featured" aria-pressed="true">{t(lang, 'sortFeatured')}</button>
       <button type="button" data-sort="new" aria-pressed="false">{t(lang, 'sortNew')}</button>
-      <button type="button" data-sort="popular" aria-pressed="false" hidden>{t(lang, 'sortPopular')}</button>
+      <button type="button" data-sort="popular" aria-pressed="false">{t(lang, 'sortPopular')}</button>
     </div>
   </div>
 </div>
@@ -90,8 +90,11 @@ const info = (c: string) => AXES.colour.values[c];
     const sortButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-sort]')];
     const grids = new Map<Element, HTMLAnchorElement[]>();   // each grid's cards, in the gallery's own order
     for (const c of cards) grids.set(c.parentElement!, [...(grids.get(c.parentElement!) ?? []), c]);
-    let place = new Map<string, number>();
-    const sort = (by: string) => {
+    // each design's place by popularity: the one this visit already knows, until the page's own answer arrives
+    let place = new Map<string, number>(Object.entries(JSON.parse(recall('rank') || '{}')));
+    let by = recall(`sort-${device}`) || 'featured';
+    const sort = (to: string) => {
+      by = to;
       for (const b of sortButtons) b.setAttribute('aria-pressed', String(b.dataset.sort === by));
       for (const [grid, list] of grids) {
         const sorted = [...list];
@@ -100,16 +103,22 @@ const info = (c: string) => AXES.colour.values[c];
         if (sorted.some((c, i) => c !== grid.children[i])) grid.append(...sorted);
       }
     };
-    for (const b of sortButtons) b.addEventListener('click', () => { sort(b.dataset.sort!); remember(`sort-${device}`, b.dataset.sort!); });
-    const wanted = recall(`sort-${device}`);
-    if (wanted === 'new') sort('new');
+    const keepRank = () => { if (by === 'popular' && place.size) remember('rank', JSON.stringify(Object.fromEntries(place))); };
+    for (const b of sortButtons) b.addEventListener('click', () => { sort(b.dataset.sort!); remember(`sort-${device}`, by); keepRank(); });
+    if (by !== 'featured') sort(by);
 
     const number = new Intl.NumberFormat(bar.dataset.lang, { notation: 'compact' });
     loadStats().then((stats) => {
-      if (!stats || !Object.keys(stats.rank).length) return;
+      if (!stats || !Object.keys(stats.rank).length) {
+        if (place.size) return;   // the order this visit already knows still works
+        sortButtons.find((b) => b.dataset.sort === 'popular')!.hidden = true;
+        if (by === 'popular') sort('featured');
+        return;
+      }
+      const known = place.size > 0;
       place = new Map(Object.entries(stats.rank));
-      sortButtons.find((b) => b.dataset.sort === 'popular')!.hidden = false;
-      if (wanted === 'popular') sort('popular');
+      if (by === 'popular' && !known) sort('popular');   // already sorted: don't move the cards under the visitor
+      keepRank();
       for (const card of cards) {
         const out = card.querySelector<HTMLElement>('[data-card-stats]');
         const totals = stats.designs[card.dataset.design!] ?? [0, 0];
@@ -119,10 +128,12 @@ const info = (c: string) => AXES.colour.values[c];
       }
     });
   }
+  document.documentElement.classList.remove('restoring');   // never waits for the counts: the cards come first
 </script>
 
 <style>
   .toolbar { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.2rem 0 1.4rem; }
+  :global(.restoring) .toolbar { visibility: hidden; }
   .label { display: block; margin-bottom: 0.55rem; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
   .label b { font-weight: 400; color: var(--text); margin-left: 0.4em; }
   .colours { flex: 1 1 26rem; min-width: 0; }
