@@ -73,6 +73,8 @@ sent to the browser. The data lives in Supabase (Postgres):
   aren't in the manifest are refused. If a file is ever renamed, update its `file` in `variants` so it keeps its votes.
 - Votes belong to the variant (design + colour + layout or orientation) and carry over to its next versions. Every vote
   and download also stores the version (`release`) it was for.
+- A home-page card adds up all its design's variants; the design's page shows the chosen variant, with the total below.
+  Both count this browser's own votes and downloads right away, without waiting for the CDN's copy to renew.
 - One vote per browser and file, up to 5 voters per network and file, and 100 new votes per network and hour. One
   download per network, version and day. Networks are stored as a keyed one-way hash, never as an address.
 

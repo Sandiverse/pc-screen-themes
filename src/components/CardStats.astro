@@ -6,7 +6,7 @@ import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<span class="stats" data-card-stats hidden>
+<span class="stats" data-card-stats title={t(lang, 'cardTotals')} hidden>
   <span><Thumb size={13} /> <span data-n></span> <span class="sr-only">{t(lang, 'cardLikes')}</span></span>
   <span><span aria-hidden="true">↓</span> <span data-n></span> <span class="sr-only">{t(lang, 'cardDownloads')}</span></span>
 </span>

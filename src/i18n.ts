@@ -112,6 +112,9 @@ export const ui = {
   dislike: { en: 'Dislike', es: 'No me gusta' },
   downloadCountOne: { en: '{n} download', es: '{n} descarga' },
   downloadCount: { en: '{n} downloads', es: '{n} descargas' },
+  likeCountOne: { en: '{n} like', es: '{n} me gusta' },
+  likeCount: { en: '{n} likes', es: '{n} me gusta' },
+  allVariants: { en: 'All variants of this design:', es: 'Todas las variantes de este diseño:' },
   voteLimit: { en: 'Too many votes from your network. Try again later.', es: 'Demasiados votos desde tu red. Prueba más tarde.' },
   voteError: { en: 'Your vote couldn’t be saved. Try again.', es: 'No se pudo guardar tu voto. Prueba de nuevo.' },
 
@@ -131,6 +134,7 @@ export const ui = {
   sortFeatured: { en: 'Featured', es: 'Destacados' },
   sortNew: { en: 'Newest', es: 'Más nuevos' },
   sortPopular: { en: 'Most popular', es: 'Más populares' },
+  cardTotals: { en: 'All its variants together', es: 'Todas sus variantes juntas' },
   cardLikes: { en: 'likes', es: 'me gusta' },
   cardDownloads: { en: 'downloads', es: 'descargas' },
 

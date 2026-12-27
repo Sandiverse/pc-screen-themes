@@ -7,7 +7,7 @@ export interface Stats {
   designs: Record<string, [likes: number, downloads: number]>;
   rank: Record<string, number>; // each design's ('kraken/jarvis') place by popularity; empty until something is voted or downloaded
 }
-interface Mine { vote: Vote; likes: number; at: number }
+interface Mine { design?: string; vote: Vote; likes: number; at: number }
 
 let pending: Promise<Stats | undefined> | undefined;
 export const loadStats = () =>
@@ -17,10 +17,6 @@ export const loadStats = () =>
 const VOTER = 'pst-voter', VOTES = 'pst-votes';
 let votes: Record<string, Mine> = {};
 let voter = '';
-try {
-  votes = JSON.parse(localStorage.getItem(VOTES) ?? '{}') ?? {};
-  voter = localStorage.getItem(VOTER) ?? '';
-} catch { /* storage blocked */ }
 
 export const myVote = (file: string): Vote => votes[file]?.vote ?? 0;
 
@@ -51,12 +47,30 @@ export async function sendVote(file: string, value: Vote): Promise<'ok' | 'limit
 
 // The counts this visit's own downloads got back, kept for the visit so a reload doesn't show an older number
 const DOWNLOADS = 'pst-downloads';
-let counted: Record<string, { downloads: number; at: number }> = {};
-try { counted = JSON.parse(sessionStorage.getItem(DOWNLOADS) ?? '{}') ?? {}; } catch { /* storage blocked */ }
+let counted: Record<string, { design?: string; downloads: number; at: number }> = {};
+
+/** Reads what this browser remembers: at first, and again when Back brings a page out of the browser's memory. */
+export function readOwn() {
+  try {
+    votes = JSON.parse(localStorage.getItem(VOTES) ?? '{}') ?? {};
+    voter = localStorage.getItem(VOTER) ?? '';
+    counted = JSON.parse(sessionStorage.getItem(DOWNLOADS) ?? '{}') ?? {};
+  } catch { /* storage blocked */ }
+}
+readOwn();
 
 export function downloads(file: string, stats?: Stats): number {
   const mine = counted[file];
   return mine && mine.at > (stats?.at ?? 0) ? mine.downloads : (stats?.files[file]?.[1] ?? 0);
+}
+
+/** A design's likes and downloads, all its variants together, with this browser's own if they are newer than `stats`. */
+export function designTotals(design: string, stats?: Stats): [likes: number, downloads: number] {
+  let [l, d] = stats?.designs[design] ?? [0, 0];
+  const newer = (x: { design?: string; at: number }) => x.design === design && x.at > (stats?.at ?? 0);
+  for (const [file, x] of Object.entries(votes)) if (newer(x)) l += x.likes - (stats?.files[file]?.[0] ?? 0);
+  for (const [file, x] of Object.entries(counted)) if (newer(x)) d += x.downloads - (stats?.files[file]?.[1] ?? 0);
+  return [l, d];
 }
 
 /** Counts a download beside the click that starts it (keepalive: it arrives even if the page is closed). */

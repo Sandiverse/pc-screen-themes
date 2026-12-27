@@ -36,7 +36,7 @@ const info = (c: string) => AXES.colour.values[c];
 </div>
 
 <script>
-  import { loadStats } from '../lib/stats';
+  import { designTotals, loadStats, readOwn, type Stats } from '../lib/stats';
 
   const remember = (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch { /* blocked */ } };
   const recall = (key: string) => { try { return sessionStorage.getItem(key) ?? ''; } catch { return ''; } };
@@ -108,6 +108,15 @@ const info = (c: string) => AXES.colour.values[c];
     if (by !== 'featured') sort(by);
 
     const number = new Intl.NumberFormat(bar.dataset.lang, { notation: 'compact' });
+    const drawCounts = (stats: Stats) => {
+      for (const card of cards) {
+        const out = card.querySelector<HTMLElement>('[data-card-stats]');
+        if (!out) continue;
+        const totals = designTotals(card.dataset.design!, stats);
+        out.querySelectorAll<HTMLElement>('[data-n]').forEach((el, i) => { el.textContent = number.format(totals[i]); });
+        out.hidden = !(totals[0] || totals[1]);
+      }
+    };
     loadStats().then((stats) => {
       if (!stats || !Object.keys(stats.rank).length) {
         if (place.size) return;   // the order this visit already knows still works
@@ -119,13 +128,8 @@ const info = (c: string) => AXES.colour.values[c];
       place = new Map(Object.entries(stats.rank));
       if (by === 'popular' && !known) sort('popular');   // already sorted: don't move the cards under the visitor
       keepRank();
-      for (const card of cards) {
-        const out = card.querySelector<HTMLElement>('[data-card-stats]');
-        const totals = stats.designs[card.dataset.design!] ?? [0, 0];
-        if (!out || !(totals[0] || totals[1])) continue;
-        out.querySelectorAll<HTMLElement>('[data-n]').forEach((el, i) => { el.textContent = number.format(totals[i]); });
-        out.hidden = false;
-      }
+      drawCounts(stats);
+      addEventListener('pageshow', (e) => { if (e.persisted) { readOwn(); drawCounts(stats); } });
     });
   }
   document.documentElement.classList.remove('restoring');   // never waits for the counts: the cards come first

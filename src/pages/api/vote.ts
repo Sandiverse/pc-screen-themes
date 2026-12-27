@@ -1,5 +1,5 @@
 // POST /api/vote/ { file, voter, value } with value 1 (like), -1 (dislike) or 0 (take the vote back)
-// → { vote, likes, at }. The vote belongs to the variant and notes which version was current.
+// → { design, vote, likes, at }. The vote belongs to the variant and notes which version was current.
 import type { APIRoute } from 'astro';
 import { FILES, body, json, networkHash } from '../../lib/api';
 import { db } from '../../lib/db';
@@ -26,5 +26,5 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ error: 'unavailable' }, 503);
   }
   if (!result.accepted) return json({ error: 'too many votes' }, 429);
-  return json({ vote: result.vote, likes: result.likes, at: Date.now() });
+  return json({ design: entry.design, vote: result.vote, likes: result.likes, at: Date.now() });
 };

@@ -102,7 +102,7 @@ const twin = design.twin ? DESIGNS.find((d) => d.device === design.device && d.i
       </a>
       {Object.keys(versions).length > 0 && <Versions lang={lang} file={first.file} files={versions} />}
     </div>
-    <Votes lang={lang} file={first.file} />
+    <Votes lang={lang} file={first.file} design={`${design.device}/${design.id}`} several={design.variants.length > 1} />
   </div>
 </div>
 
