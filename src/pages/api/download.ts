@@ -1,5 +1,5 @@
-// POST /api/download/ { file, release }: counts a download. The file itself comes straight from GitHub; the page
-// sends this beside it and doesn't wait for the answer.
+// POST /api/download/ { file, release }: counts a download → { downloads, at }, the file's new count. The file itself
+// comes straight from GitHub; the page sends this beside it.
 import type { APIRoute } from 'astro';
 import { FILES, body, json, networkHash } from '../../lib/api';
 import { db } from '../../lib/db';
@@ -18,5 +18,6 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     console.error('download:', error.message);
     return json({ error: 'unavailable' }, 503);
   }
-  return new Response(null, { status: 204 });
+  const { data: total } = await client.from('stats').select('downloads').eq('file', file).maybeSingle();
+  return json({ downloads: total?.downloads ?? 0, at: Date.now() });
 };

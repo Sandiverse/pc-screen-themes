@@ -72,7 +72,7 @@ sent to the browser. The data lives in Supabase (Postgres):
 | Where | What |
 | --- | --- |
 | `supabase/migrations/` | The tables, limits and permissions, as SQL |
-| `src/pages/api/` | `stats/` (cached 5 minutes by the CDN; also sets what "popular" weighs), `vote/`, `download/` |
+| `src/pages/api/` | `stats/` (at most two minutes old, from the CDN; also sets what "popular" weighs), `vote/`, `download/` |
 | `src/lib/` | `db.ts` and `api.ts` for the server, `stats.ts` for the browser, `database.types.ts` generated |
 | `src/components/` | `Votes.astro`, `Versions.astro`, `Toolbar.astro` (colour and order on the home page), `CardStats.astro` |
 | `vercel.json` | Calls `stats/` every 4 hours, because Supabase pauses free projects that get almost no queries for a week |

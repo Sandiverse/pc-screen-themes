@@ -24,7 +24,7 @@ try {
 
 export const myVote = (file: string): Vote => votes[file]?.vote ?? 0;
 
-/** A file's likes: the counts can be some minutes old, so after voting the newer number from the vote is used. */
+/** A file's likes: the counts can be a couple of minutes old, so after voting the newer number from the vote is used. */
 export function likes(file: string, stats?: Stats): number {
   const mine = votes[file];
   return mine && mine.at > (stats?.at ?? 0) ? mine.likes : (stats?.files[file]?.[0] ?? 0);
@@ -49,8 +49,23 @@ export async function sendVote(file: string, value: Vote): Promise<'ok' | 'limit
   return 'ok';
 }
 
-/** Counts a download without holding up the click that starts it. */
-export function recordDownload(file: string, release: string) {
-  const data = JSON.stringify({ file, release });
-  navigator.sendBeacon?.('/api/download/', new Blob([data], { type: 'application/json' }));
+// The counts this visit's own downloads got back, kept for the visit so a reload doesn't show an older number
+const DOWNLOADS = 'pst-downloads';
+let counted: Record<string, { downloads: number; at: number }> = {};
+try { counted = JSON.parse(sessionStorage.getItem(DOWNLOADS) ?? '{}') ?? {}; } catch { /* storage blocked */ }
+
+export function downloads(file: string, stats?: Stats): number {
+  const mine = counted[file];
+  return mine && mine.at > (stats?.at ?? 0) ? mine.downloads : (stats?.files[file]?.[1] ?? 0);
+}
+
+/** Counts a download beside the click that starts it (keepalive: it arrives even if the page is closed). */
+export async function recordDownload(file: string, release: string) {
+  try {
+    const r = await fetch('/api/download/', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ file, release }), keepalive: true,
+    });
+    if (r.ok) counted[file] = await r.json();
+    sessionStorage.setItem(DOWNLOADS, JSON.stringify(counted));
+  } catch { /* not counted, or storage blocked: the download goes on */ }
 }

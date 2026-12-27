@@ -53,7 +53,7 @@ const recolour = home && first.live ? JSON.stringify(Object.fromEntries(design.v
       <p class="muted">{blurb[lang]}</p>
       <div class="meta">
         <span class="dots">{dots.map((c) => <Swatches colors={c.info.swatches ?? []} size={11} />)}</span>
-        <span class="mono count">
+        <span class="count">
           {n === 1 ? t(lang, 'colour') : t(lang, 'colours', { n })}
           {layouts.length > 1 && (
             <span class="lays" title={layouts.map((l) => l.info.label[lang]).join(' · ')}>
@@ -72,7 +72,7 @@ const recolour = home && first.live ? JSON.stringify(Object.fromEntries(design.v
       </div>
       <p class="muted">{design.blurb[lang]}</p>
       {home && <CardStats lang={lang} />}
-      <span class="mono more">
+      <span class="more">
         {n > 1 ? `${t(lang, 'colours', { n })} · ` : ''}
         {upright && <><LayoutIcon icon="horizontal" size={13} /><LayoutIcon icon="vertical" size={13} /> {t(lang, 'orientations')} · </>}
         {t(lang, 'open')} →
@@ -97,12 +97,12 @@ const recolour = home && first.live ? JSON.stringify(Object.fromEntries(design.v
   .card-round p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { margin-top: auto; padding-top: 0.4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 0.5rem 0.6rem; font-size: 0.78rem; color: var(--dim); }
-  .meta .mono { white-space: nowrap; }
+  .meta .count { white-space: nowrap; }
   .count { display: inline-flex; align-items: center; gap: 0.6rem; }
   .dots { display: inline-flex; gap: 0.3rem 0.4rem; flex-wrap: wrap; }
-  .lays { display: inline-flex; gap: 0.3rem; color: var(--green); }
+  .lays { display: inline-flex; gap: 0.3rem; color: var(--muted); }
   .body { display: flex; flex-direction: column; gap: 0.45rem; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .more { font-size: 0.8rem; color: var(--green); letter-spacing: 0.05em; text-transform: uppercase;
+  .more { font-size: 0.88rem; font-weight: 600; color: var(--accent);
     display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
 </style>

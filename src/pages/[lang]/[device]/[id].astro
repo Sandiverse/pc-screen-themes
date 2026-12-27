@@ -25,7 +25,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
 ---
 <Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
   <article class="wrap page">
-    <a class="back mono" href={href(lang) + `#${device.id}${design.group ? `-${design.group}` : ''}`}>← {t(lang, 'allThemes')}</a>
+    <a class="back" href={href(lang) + `#${device.id}${design.group ? `-${design.group}` : ''}`}>← {t(lang, 'allThemes')}</a>
     <header>
       <p class="kicker">{device.name} · {device.resolution}</p>
       <h1>{name}</h1>
@@ -51,7 +51,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
           </>
         )}
         <h2 class={design.fields ? 'gap' : ''}>{t(lang, 'details')}</h2>
-        <p class="mono">{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>
+        <p>{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>
         {design.cam && <p class="muted">{t(lang, 'tempNote')}</p>}
       </section>
     </div>
@@ -67,7 +67,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
 
 <style>
   .page { padding-top: 2rem; }
-  .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.85rem; text-decoration: none; color: var(--muted); }
+  .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
   header { margin-bottom: 2.2rem; max-width: 70ch; }
   h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
   .lead { font-size: 1.05rem; margin: 0 0 1rem; }
@@ -75,10 +75,10 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
   .note { font-size: 0.85rem; margin: 1rem 0 0; }
   .info { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; }
   .info > section { min-width: 0; }   /* lets long paths scroll in their box instead of widening the page */
-  .info h2, .more h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--violet); margin-bottom: 1rem; }
+  .info h2, .more h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1rem; }
   .info h2.gap { margin-top: 2rem; }
   .info :global(ol), .info ul { margin: 0; padding-left: 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-  .info :global(li::marker) { font-family: var(--mono); color: var(--green); }
+  .info :global(li::marker) { color: var(--accent); font-weight: 600; }
   .info p { margin: 0 0 0.7rem; }
   .more { margin-top: 4rem; }
   .grid { display: grid; gap: 1.2rem; }

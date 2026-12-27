@@ -6,13 +6,13 @@ import { t, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<span class="stats mono" data-card-stats hidden>
+<span class="stats" data-card-stats hidden>
   <span><Thumb size={13} /> <span data-n></span> <span class="sr-only">{t(lang, 'cardLikes')}</span></span>
   <span><span aria-hidden="true">↓</span> <span data-n></span> <span class="sr-only">{t(lang, 'cardDownloads')}</span></span>
 </span>
 
 <style>
-  .stats { display: inline-flex; gap: 0.9rem; font-size: 0.78rem; color: var(--muted); }
+  .stats { display: inline-flex; gap: 0.9rem; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   .stats[hidden] { display: none; }
   .stats > span { display: inline-flex; align-items: center; gap: 0.3rem; }
 </style>
