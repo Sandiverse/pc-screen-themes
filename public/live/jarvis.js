@@ -67,9 +67,9 @@ function scene(c, t) {
 
 function dial(c, t) {
   const T = TXT[SCREEN];
-  // 1 — outer dial: 120 ticks, drifting 6° (two ticks) per loop. Every fifth is long, so those jump at the loop point;
-  // the released round GIFs have it, and the square LCDs drift five ticks, which closes
-  c.save(); c.translate(C, C); c.rotate(spin(t, (SCREEN === 'round' ? 6 : 15) / 360));
+  // 1 — outer dial: 120 ticks, drifting 15° (five ticks) per loop: every fifth is long, so the long ones land on each
+  // other (until 2026-12-30 the round LCD's drifted two, and the long ones jumped back at the loop point)
+  c.save(); c.translate(C, C); c.rotate(spin(t, 15 / 360));
   for (let i = 0; i < 120; i++) {
     const a = (i / 120) * TAU, major = i % 5 === 0;
     c.beginPath(); c.moveTo(Math.cos(a) * 300, Math.sin(a) * 300); c.lineTo(Math.cos(a) * (major ? 315 : 307), Math.sin(a) * (major ? 315 : 307));

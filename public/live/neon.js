@@ -35,10 +35,11 @@ const K = {
   arc(c, r, a0, a1, lw, style, cx = C, cy = C) { c.beginPath(); c.arc(cx, cy, r, a0, a1); c.lineWidth = lw; c.strokeStyle = style; c.stroke(); },
   ring(c, r, lw, style, cx = C, cy = C) { K.arc(c, r, 0, TAU, lw, style, cx, cy); },
   font(c, size, family, weight = 400, spacing = 0) { c.font = `${weight} ${size}px ${family}`; c.letterSpacing = `${spacing}px`; },
-  // the outer dial every design shares: ticks drifting two steps per loop
+  // the outer dial every design shares: ticks drifting five steps per loop, so the long ones (every fifth) land on
+  // each other. Until 2026-12-30 it drifted two, and the long ones jumped back at the loop point
   dial(c, t, n = 120) {
     if (K.SQ) { K.frame(c, t); return; }
-    c.save(); c.translate(C, C); c.rotate(K.spin(t, 2 / n));
+    c.save(); c.translate(C, C); c.rotate(K.spin(t, 5 / n));
     for (let i = 0; i < n; i++) {
       const a = (i / n) * TAU, major = i % 5 === 0, r1 = major ? 315 : 307;
       c.beginPath(); c.moveTo(Math.cos(a) * 300, Math.sin(a) * 300); c.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);

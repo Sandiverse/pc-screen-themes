@@ -57,5 +57,19 @@
  },
  "v1.15.0": {
   "date": "2026-12-29"
+ },
+ "v1.15.1": {
+  "date": "2026-12-30",
+  "note": {
+   "en": "The animation no longer jumps when it starts over.",
+   "es": "La animación ya no da un salto al volver a empezar."
+  }
+ },
+ "v1.15.2": {
+  "date": "2026-12-30",
+  "note": {
+   "en": "Nothing vanishes or stops abruptly during the animation.",
+   "es": "Ya nada desaparece ni se frena de golpe en la animación."
+  }
  }
 }

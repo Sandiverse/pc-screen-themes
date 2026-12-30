@@ -199,7 +199,7 @@ D.retina = {
     if (L.mech) ring(c, 262, 1, g(0.3));
     c.save(); c.translate(C, C + L.dy); c.scale(L.z, L.z); c.translate(-C, -C);
     // the blink (last half second) covers the scan restarting
-    const bl = prog(lt, LOOP - 0.5, LOOP), open = 1 - 0.97 * Math.sin(Math.PI * bl);
+    const bl = Math.sin(Math.PI * prog(lt, LOOP - 0.5, LOOP)) ** 2, open = 1 - 0.97 * bl;   // squared, so the lids ease to a stop
     const W2 = 232, up = 300 * open, dn = 270 * open;
     const eye = new Path2D(); eye.moveTo(C - W2, C); eye.quadraticCurveTo(C, C - up, C + W2, C); eye.quadraticCurveTo(C, C + dn, C - W2, C); eye.closePath();
     c.save(); c.clip(eye);
@@ -218,7 +218,7 @@ D.retina = {
     ring(c, pupil, 2 * L.w, hot2(0.9));
     arc(c, pupil + 16, deg(-150), deg(-118), 3 * L.w, hot(0.75));
     // scan line, two sweeps per loop
-    const sy = C + 150 * Math.sin(TAU * 2 * ph), sa = 1 - clamp(Math.sin(Math.PI * bl) * 1.5);
+    const sy = C + 150 * Math.sin(TAU * 2 * ph), sa = 1 - clamp(bl * 1.5);
     const band = c.createLinearGradient(0, sy - 18, 0, sy + 18);
     band.addColorStop(0, g2(0)); band.addColorStop(0.5, g2(0.3 * sa)); band.addColorStop(1, g2(0));
     c.fillStyle = band; c.fillRect(C - 240, sy - 18, 480, 36);
@@ -250,7 +250,7 @@ D.retina = {
     if (L.w === 1) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) { poly(c, [[C + dx * (hs - 8), C + dy * (hs - 8)], [C + dx * (hs + 10), C + dy * (hs + 10)]]); c.lineWidth = 2; c.strokeStyle = g2(0.7); c.stroke(); }
     c.restore();
     // readouts
-    const shut = LOOP - 0.25, fade = 1 - clamp(Math.sin(Math.PI * bl) * 1.5), p = lt >= shut ? 0 : prog(lt, 0.3, 3.8);
+    const shut = LOOP - 0.25, fade = 1 - clamp(bl * 1.5), p = lt >= shut ? 0 : prog(lt, 0.3, 3.8);
     c.textAlign = 'center';
     if (K.SQ) {
       const scanning = lt < 3.9 || lt >= shut, pct = `${String(Math.floor(p * 100)).padStart(2, '0')}%`, blink = Math.floor(lt * 6) % 2 ? 0.45 : 1;

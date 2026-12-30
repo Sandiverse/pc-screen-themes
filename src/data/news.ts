@@ -15,6 +15,16 @@ export interface News {
 
 export const NEWS: News[] = [
   {
+    date: '2026-12-30',
+    title: { en: 'Loops without jumps', es: 'Animaciones sin saltos' },
+    text: {
+      en: 'The outer ring of almost every round design snapped back each time the animation started over. Now it flows, and so do Code, Retina Scan, Digital Rain, Git Graph, Terminal, Chip and the square Dual Core, where other things stopped or vanished at once. If you use one of them, download it again.',
+      es: 'El aro exterior de casi todos los diseños redondos se devolvía de golpe cada vez que la animación volvía a empezar. Ahora fluye, igual que Código, Escáner de retina, Lluvia digital, Git, Terminal, Chip y el Núcleo dual cuadrado, donde otras cosas se frenaban o desaparecían de golpe. Si usas alguno, descárgalo de nuevo.',
+    },
+    releases: ['v1.15.1', 'v1.15.2'],
+    pictures: ['kraken/reactor#morado-verde.full', 'kraken/lluvia#verde.full', 'kraken/retina#azul-cyan', 'kraken/chip#ambar.full', 'kraken/git#rosa-cyan.full'],
+  },
+  {
     date: '2026-12-29',
     title: { en: 'Square screens', es: 'Pantallas cuadradas' },
     text: {

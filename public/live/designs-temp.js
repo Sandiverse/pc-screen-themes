@@ -190,12 +190,13 @@ D.dividida = {
       for (let i = 0; i < 60; i++) { const a = (i / 60) * TAU; poly(c, [[C + Math.cos(a) * 296, C + Math.sin(a) * 296], [C + Math.cos(a) * (i % 5 ? 302 : 310), C + Math.sin(a) * (i % 5 ? 302 : 310)]]); c.lineWidth = i % 5 ? 1 : 2; c.strokeStyle = col(i % 5 ? 0.4 : 0.8); c.stroke(); }
       c.restore();
     }
-    // the spine: particles climb on the CPU side, fall on the GPU side
+    // the spine: particles climb on the CPU side, fall on the GPU side (square: from beyond one edge to beyond the other)
+    const reach = K.SQ ? 322 + 16 * L.pw : 290;
     if (L.clipSpine) { c.save(); K.clipOut(c); }
     poly(c, [[SX, C - 292], [SX, C + 292]]); c.lineWidth = 1.4; c.strokeStyle = hot(0.45); c.stroke();
     for (let i = 0; i < L.parts; i++) {
       for (const [x, col, s] of [[SX - 7 * L.pw, g, -1], [SX + 7 * L.pw, g2, 1]]) {
-        const u = (hash(i + (s > 0 ? 50 : 0)) + ph * 2) % 1, y = s < 0 ? C + 290 - u * 580 : C - 290 + u * 580;
+        const u = (hash(i + (s > 0 ? 50 : 0)) + ph * 2) % 1, y = C - s * reach * (1 - 2 * u);
         poly(c, [[x, y], [x, y - s * 16 * L.pw]]); c.lineWidth = 2 * L.pw; c.strokeStyle = col(0.75); c.stroke();
         c.fillStyle = s < 0 ? K.hot(0.95) : hot2(0.95); c.beginPath(); c.arc(x, y, 2 * L.pw, 0, TAU); c.fill();
       }
@@ -489,9 +490,9 @@ D.terminal = {
     font(c, Y.fs, K.MONO, 400, 0.5);
     c.save();
     if (Y.win) { c.beginPath(); c.rect(WX, WY + W.tb + 1, WW, WH - W.tb - 1 - Y.bar); c.clip(); } else { capTop(c, K, 288); if (Y.clip) K.clipOut(c); }
-    for (let r = 0; r < Y.lines; r++) {
+    for (let r = 0; r <= Y.lines; r++) {   // one more than fits: the top line fades out as the new one pushes it up
       const [kind, text] = log[(((L - r) % log.length) + log.length) % log.length];
-      const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / Y.fadeH);
+      const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / Y.fadeH) * (r === Y.lines ? 1 - clamp(fr / 0.12) : 1);
       const shown = r === 0 ? text.slice(0, Math.floor(clamp(fr / (kind === '$' ? 0.55 : 0.08)) * text.length)) : text;
       if (kind === '$') { c.fillStyle = g2(fade); c.fillText('$', x, y); c.fillStyle = hot(0.92 * fade); c.fillText(shown, x + Y.ind, y); }
       else { c.fillStyle = (kind === 'ok' ? g2 : kind === 'warn' ? hot2 : g)((kind ? 0.85 : 0.65) * fade); c.fillText(shown, x + Y.ind, y); }
@@ -535,7 +536,7 @@ D.codigo = {
   loop: 6,
   scene(c, t, K) {
     const { C, TAU, g, g2, hot, hot2, phase, font, prog, LOOP } = K;
-    const lt = phase(t) * LOOP, out = 1 - prog(lt, 5.45, 5.95);   // it all clears just before the loop restarts
+    const lt = phase(t) * LOOP, out = 1 - prog(lt, 5.45, 5.95);   // the text clears just before the loop restarts; the editor stays
     // single: the editor climbs above the logo and the console drops below the label; triple: the code runs
     // behind the logo (clipped out of CAM's zones)
     const L = K.lay({
@@ -548,9 +549,9 @@ D.codigo = {
     const col = { k: g2(0.95 * out), v: hot(0.95 * out), f: g(out), s: hot2(0.85 * out), p: g(0.6 * out), c: g(0.45 * out) };
     // the tab
     font(c, 11, K.MONO, 400, 1);
-    c.fillStyle = g(0.12 * out); c.fillRect(C - 62, C + L.tab, 124, 22);
-    c.fillStyle = g2(0.9 * out); c.fillRect(C - 62, C + L.tab + 21, 124, 2);
-    c.textAlign = 'center'; c.fillStyle = hot(0.85 * out); c.fillText('kraken.ts  ×', C + 2, C + L.tab + 15); c.textAlign = 'left';
+    c.fillStyle = g(0.12); c.fillRect(C - 62, C + L.tab, 124, 22);
+    c.fillStyle = g2(0.9); c.fillRect(C - 62, C + L.tab + 21, 124, 2);
+    c.textAlign = 'center'; c.fillStyle = hot(0.85); c.fillText('kraken.ts  ×', C + 2, C + L.tab + 15); c.textAlign = 'left';
     const run = lt >= 3.5 && lt < 3.9;
     if (run) { font(c, 10, K.MONO, 400, 2); c.fillStyle = g2(0.95); c.fillText('▶ RUN', C + 74, C + L.tab + 15); }
     // the code, typed in
@@ -562,7 +563,7 @@ D.codigo = {
     CODE.forEach((line, i) => {
       const y = y0 + i * lh;
       if (lt >= 3.5 && i === 3) { c.fillStyle = g2(0.14 * out); c.fillRect(x0 - 26, y - 15, 362, 20); }
-      c.fillStyle = g(0.35 * out); c.textAlign = 'right'; c.fillText(String(i + 1), x0 - 10, y); c.textAlign = 'left';
+      c.fillStyle = g(0.35); c.textAlign = 'right'; c.fillText(String(i + 1), x0 - 10, y); c.textAlign = 'left';
       let x = x0;
       for (const [kind, text] of line) {
         if (budget <= 0) break;
@@ -608,9 +609,10 @@ D.lluvia = {
     const ph = phase(t), cell = this.L.cell, step = Math.floor((ph * LOOP * FPS) / 4);
     c.save(); c.beginPath(); if (K.SQ) c.rect(0, 0, K.S, K.S); else c.arc(C, C, 294, 0, TAU); c.clip();
     font(c, this.L.fs, K.MONO, 400, 0); c.textAlign = 'center';
-    this.cols.forEach((col, ci) => {
+    // round: each column's previous drop, one lap ahead, is still leaving at the bottom, so its tail never vanishes at once
+    for (const lap of K.SQ ? [0] : [0, 1]) this.cols.forEach((col, ci) => {
       const Hh = col.H || 720;
-      const head = Math.floor((((col.off + ph * Hh * col.k) % Hh) - 40) / cell) * cell;   // whole cells: the classic stepping fall
+      const head = Math.floor((((col.off + ph * Hh * col.k) % Hh) + lap * Hh - 40) / cell) * cell;   // whole cells: the classic stepping fall
       for (let j = 0; j < col.len; j++) {
         const y = head - j * cell;
         if (y < -20 || y > 640 + cell) continue;
@@ -670,9 +672,9 @@ D.git = {
     const inside = () => { c.beginPath(); if (K.SQ) c.roundRect(36, 36, S - 72, S - 72, 26); else c.arc(C, C, 288, 0, TAU); c.clip(); };
     if (Y.cap) capTop(c, K, 288); else inside();
     if (Y.clip) K.clipOut(c);
-    for (let r = 0; r < Y.lines; r++) {
+    for (let r = 0; r <= Y.lines; r++) {   // one more than fits: the oldest line fades out as the new one pushes it up
       const [h, msg] = log[(((L - r) % log.length) + log.length) % log.length];
-      const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / 60) * (r === 0 ? clamp(fr / 0.15) : 1);
+      const y = base - r * lh + slide, fade = clamp((y - (C + Y.fadeTop)) / 60) * (r === 0 ? clamp(fr / 0.15) : r === Y.lines ? 1 - clamp(fr / 0.15) : 1);
       c.fillStyle = g2(0.95 * fade); c.fillText(h, x, y);
       c.fillStyle = (r === 0 ? hot : K.gt)((r === 0 ? 0.92 : 0.7) * fade); c.fillText(msg, x + Y.ho, y);
     }
@@ -757,10 +759,11 @@ D.chip = {
       poly(c, tr.p); c.lineWidth = 2 * W; c.lineJoin = 'round'; c.strokeStyle = g(0.42); c.stroke();
       const [ex, ey] = tr.p[tr.p.length - 1];
       c.beginPath(); c.arc(ex, ey, 4 * Math.sqrt(W), 0, TAU); c.lineWidth = 1.5 * W; c.strokeStyle = g(0.75); c.stroke();
-      const d = (1 - ((tr.o + ph * tr.k) % 1)) * tr.L;     // pulses run in from the edge to the pin
+      // pulses run in from the edge to the pin, and the 30-unit trail runs into it too before the next one starts
+      const d = tr.L - ((tr.o + ph * tr.k) % 1) * (tr.L + 30), head = Math.max(0, Math.min(1, (tr.L - d) / 12, 1 + d / 30));
       const trail = []; for (let s = 0; s <= 6; s++) trail.push(at(tr, d + s * 5));
       poly(c, trail); c.lineWidth = 2.6 * W; c.strokeStyle = g2(0.8); c.stroke();
-      const [hx, hy] = at(tr, d); c.fillStyle = hot2(1); c.beginPath(); c.arc(hx, hy, 2.6 * W, 0, TAU); c.fill();
+      const [hx, hy] = at(tr, d); c.fillStyle = hot2(head); c.beginPath(); c.arc(hx, hy, 2.6 * W, 0, TAU); c.fill();
     }
     // the package, which is also the dark plate under the numbers
     const L = this.L, x0 = C - L.x, x1 = C + L.x, y0 = C + L.y0, y1 = C + L.y1, ch = L.ch, pw = L.pin;
