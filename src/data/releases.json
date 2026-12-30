@@ -54,5 +54,8 @@
    "en": "The loop no longer jumps, and the emblem turns twice as fast.",
    "es": "El loop ya no salta y el emblema gira el doble de rápido."
   }
+ },
+ "v1.15.0": {
+  "date": "2026-12-29"
  }
 }

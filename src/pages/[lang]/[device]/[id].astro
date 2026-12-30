@@ -7,6 +7,7 @@ import KrakenSteps from '../../../components/install/KrakenSteps.astro';
 import XyzSteps from '../../../components/install/XyzSteps.astro';
 import { DESIGNS, designsOf, type Design } from '../../../data/catalog';
 import { deviceById } from '../../../data/devices';
+import { SCREENS } from '../../../data/screens';
 import { LANGS, href, t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -21,13 +22,19 @@ const name = design.name[lang];
 const group = device.groups?.find((g) => g.id === design.group);
 const first = design.featured;
 const hasFull = design.cam && design.variants.some((v) => v.axes.layout === 'full');
-const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id).slice(0, device.shape === 'round' ? 4 : 2);
+const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id).slice(0, device.shape === 'lcd' ? 4 : 2);
+// a cooler's design in several screens: the picker shows what goes with the chosen one ([data-for-screen])
+const hasSquare = design.axes.includes('screen');
+const moreSquare = hasSquare ? designsOf(device.id).filter((d) => d.id !== design.id && d.axes.includes('screen')).slice(0, 4) : [];
 ---
-<Layout lang={lang} title={`${name} · ${device.name}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
-  <script is:inline>
-    // A link to one variant (#morado.full): keep the picker out of sight, in its place, until its script shows that
-    // variant instead of the usual one. If the script fails, it appears anyway.
-    if (location.hash.length > 1) {
+<Layout lang={lang} title={`${name} · ${device.title[lang]}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
+  <script is:inline define:vars={{ screenKey: hasSquare ? `screen-${device.id}` : '' }}>
+    // A link to one variant (#morado.full), or a square screen chosen earlier in the visit: keep the picker out of
+    // sight, in its place, until its script shows that variant instead of the usual one. If the script fails, it
+    // appears anyway.
+    var restore = location.hash.length > 1;
+    try { restore = restore || (screenKey && (sessionStorage.getItem(screenKey) || 'round') !== 'round'); } catch (e) { /* storage blocked */ }
+    if (restore) {
       document.documentElement.classList.add('restoring');
       setTimeout(function () { document.documentElement.classList.remove('restoring'); }, 1000);
     }
@@ -36,12 +43,15 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
     <a class="back" href={href(lang) + `#${device.id}${design.group ? `-${design.group}` : ''}`} data-for-full={hasFull ? 'no' : undefined}>← {t(lang, 'allThemes')}</a>
     {hasFull && <a class="back" href={href(lang) + `#${device.id}-full`} data-for-full="yes" hidden>← {t(lang, 'allThemes')}</a>}
     <header>
-      <p class="kicker">{device.name} · {device.resolution}</p>
+      <p class="kicker">{device.name[lang]}{device.resolution && ` · ${device.resolution}`}{device.shape === 'lcd' && SCREENS.slice(0, hasSquare ? undefined : 1).map((s) => <span data-for-screen={hasSquare ? s.id : undefined} hidden={s.id !== 'round'}>{` · ${s.px}×${s.px}`}</span>)}</p>
       <h1>{name}</h1>
       <p class="muted lead" data-for-full={hasFull ? 'no' : undefined}>{design.blurb[lang]}</p>
       {hasFull && <p class="muted lead" data-for-full="yes" hidden>{(design.blurbFull ?? design.blurb)[lang]}</p>}
-      {group && <span class={`tag ${group.tagClass ?? ''}`}>{t(lang, group.tag)}</span>}
-      {hasFull && <span class="tag">+ {t(lang, 'layoutFull')}</span>}
+      <p class="tags" data-for-screen={hasSquare ? 'round' : undefined}>
+        {group && <span class={`tag ${group.tagClass ?? ''}`}>{t(lang, group.tag)}</span>}
+        {hasFull && <span class="tag">+ {t(lang, 'layoutFull')}</span>}
+      </p>
+      {hasSquare && <p class="tags" data-for-screen="square mini" hidden><span class="tag">{t(lang, 'layoutFull')}</span></p>}
     </header>
 
     <Picker lang={lang} design={design} device={device} />
@@ -61,15 +71,24 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
           </>
         )}
         <h2 class={design.fields ? 'gap' : ''}>{t(lang, 'details')}</h2>
-        <p>{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>
-        {design.cam && <p class="muted">{t(lang, 'tempNote')}</p>}
+        {hasSquare
+          ? SCREENS.map((s) => <p data-for-screen={s.id} hidden={s.id !== 'round'}>{device.specs(lang, undefined, undefined, s.px)}</p>)
+          : <p>{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>}
+        {design.cam && <p class="muted" data-for-screen={hasSquare ? 'round' : undefined}>{t(lang, 'tempNote')}</p>}
+        {device.shape === 'lcd' && !hasSquare && <p class="muted">{t(lang, 'roundOnly')}</p>}
       </section>
     </div>
 
     {more.length > 0 && (
-      <section class="more">
+      <section class="more" data-for-screen={hasSquare ? 'round' : undefined}>
         <h2>{t(lang, 'more')}</h2>
         <div class={`grid grid-${device.shape}`}>{more.map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+      </section>
+    )}
+    {moreSquare.length > 0 && (
+      <section class="more" data-for-screen="square mini" data-more-square hidden>
+        <h2>{t(lang, 'more')}</h2>
+        <div class={`grid grid-${device.shape}`}>{moreSquare.map((d) => <Card lang={lang} design={d} device={device} view="full" follow />)}</div>
       </section>
     )}
   </article>
@@ -83,6 +102,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
   header { margin-bottom: 2.2rem; max-width: 70ch; }
   h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
   .lead { font-size: 1.05rem; margin: 0 0 1rem; }
+  .tags { margin: 0; }
   .tag + .tag { margin-left: 0.45rem; }
   .note { font-size: 0.85rem; margin: 1rem 0 0; }
   .info { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; }
@@ -94,7 +114,7 @@ const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id
   .info p { margin: 0 0 0.7rem; }
   .more { margin-top: 4rem; }
   .grid { display: grid; gap: 1.2rem; }
-  .grid-round { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .grid-lcd { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
   @media (max-width: 820px) { .info { grid-template-columns: minmax(0, 1fr); } }
 </style>

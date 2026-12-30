@@ -5,7 +5,7 @@
 //   mode 'hover': loads on hover/focus with a mouse, or while on screen with touch, and pauses when it leaves
 //                 (cards). Reduced motion: hover previews stay posters, auto ones show a still frame.
 // The iframe fades in once its first frame is drawn (Layout.astro listens for { ready }). The picker switches
-// colour and layout by posting { theme, cam } to the iframe ([data-live]).
+// colour, layout and screen by posting { theme, cam, screen } to the iframe ([data-live]).
 interface Props {
   src: string;
   poster: string;

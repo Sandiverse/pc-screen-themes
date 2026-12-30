@@ -1,6 +1,6 @@
 ---
 // Above a screen's cards: a colour that every card switches to (screens whose designs share the palette) and the
-// order. Both choices last for the visit, so coming back from a design or reloading keeps them: the home page holds
+// order. Its script also applies the cooler's screen chosen above it (ScreenPicker.astro). The choices last for the visit, so coming back from a design or reloading keeps them: the home page holds
 // the cards back (.restoring) until this script has applied them, a tenth of a second, never for the database. "Popular" goes away if the counts can't be had.
 import Swatches from './Swatches.astro';
 import { t, type Lang } from '../i18n';
@@ -36,55 +36,49 @@ const info = (c: string) => AXES.colour.values[c];
 </div>
 
 <script>
+  import { dress, followPlayers } from '../lib/cards';
   import { designTotals, loadStats, readOwn, type Stats } from '../lib/stats';
-
-  const remember = (key: string, value: string) => { try { sessionStorage.setItem(key, value); } catch { /* blocked */ } };
-  const recall = (key: string) => { try { return sessionStorage.getItem(key) ?? ''; } catch { return ''; } };
+  import { recall, remember } from '../lib/visit';
 
   for (const bar of document.querySelectorAll<HTMLElement>('[data-toolbar]')) {
     const device = bar.dataset.toolbar!;
     const section = bar.closest('section')!;
     const cards = [...section.querySelectorAll<HTMLAnchorElement>('[data-design]')];
 
-    // ── colour: each card shows its design in that colour, and links to it ──
+    // ── colour and screen: each card shows its design that way, and links to it ──
     const colourButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-colour]')];
     const name = bar.querySelector<HTMLElement>('[data-colour-name]');
-    const own = new Map(cards.map((c) => [c, {
-      href: c.getAttribute('href')!,
-      poster: c.querySelector<HTMLImageElement>('[data-live-poster]')?.getAttribute('src'),
-      theme: new URLSearchParams(c.querySelector<HTMLIFrameElement>('iframe.live')?.dataset.src?.split('?')[1]).get('theme') ?? '',
-      cam: c.querySelector<HTMLElement>('[data-cam-layer]')?.style.getPropertyValue('--cam'),
-    }]));
-    const post = (f: HTMLIFrameElement) => f.contentWindow?.postMessage({ theme: f.dataset.theme }, location.origin);
+    const tiles = [...section.querySelectorAll<HTMLInputElement>(`input[name="screen-${device}"]`)];
+    let screen = 'round';
+    let button: HTMLButtonElement | undefined = colourButtons[0];
+    const draw = () => { for (const card of cards) dress(card, screen, button?.dataset.colour, button?.dataset.cam); };
+    followPlayers(cards);
     const paint = (colour: string) => {
-      const button = colourButtons.find((b) => b.dataset.colour === colour) ?? colourButtons[0];
+      button = colourButtons.find((b) => b.dataset.colour === colour) ?? colourButtons[0];
       for (const b of colourButtons) b.setAttribute('aria-pressed', String(b === button));
       if (name) name.textContent = button.dataset.name!;
-      for (const card of cards) {
-        if (!card.dataset.colours) continue;
-        const mine = own.get(card)!;
-        const [key, poster] = (JSON.parse(card.dataset.colours) as Record<string, [string, string]>)[colour] ?? [];
-        card.href = key ? `${mine.href.split('#')[0]}#${key}` : mine.href;
-        const img = card.querySelector<HTMLImageElement>('[data-live-poster]');
-        if (img && mine.poster) img.src = poster ?? mine.poster;
-        card.querySelector<HTMLElement>('[data-cam-layer]')?.style.setProperty('--cam', (key && button.dataset.cam) || mine.cam || '');
-        const player = card.querySelector<HTMLIFrameElement>('iframe.live');
-        if (!player) continue;
-        const theme = key ? colour : mine.theme;
-        player.dataset.theme = theme;
-        // not loaded yet: load it in this colour; loading: the listener below catches up; ready: recolour it
-        if (!player.getAttribute('src')) player.dataset.src = player.dataset.src!.replace(/theme=[^&]*/, `theme=${theme}`);
-        else if (player.dataset.ready) post(player);
-      }
+      draw();
     };
-    addEventListener('message', (e) => {
-      if (e.origin !== location.origin || e.data?.ready !== true) return;
-      const player = cards.map((c) => c.querySelector<HTMLIFrameElement>('iframe.live')).find((f) => f && f.contentWindow === e.source);
-      if (player?.dataset.theme) post(player);
-    });
     for (const b of colourButtons) b.addEventListener('click', () => { paint(b.dataset.colour!); remember(`colour-${device}`, b.dataset.colour!); });
     const colour = recall(`colour-${device}`);
     if (colour) paint(colour);
+
+    const setScreen = (to: string) => {
+      const tile = tiles.find((x) => x.value === to) ?? tiles[0];
+      tile.checked = true;
+      screen = tile.value;
+      remember(`screen-${device}`, screen);
+      draw();
+      for (const e of section.querySelectorAll<HTMLElement>('[data-for-screen]')) e.hidden = !e.dataset.forScreen!.split(' ').includes(screen);
+      section.dataset.screen = screen;
+      section.dispatchEvent(new Event('screen'));   // the tabs follow (pages/[lang]/index.astro)
+      if (by === 'new') sort(by);
+    };
+    // the address can name a screen (#kraken-square), or the tab with CAM's temperatures, which only round ones have
+    const fromAddress = () => {
+      const part = location.hash.slice(1).split(`${device}-`)[1] ?? '';
+      return tiles.some((x) => x.value === part) ? part : part === 'temp' ? 'round' : '';
+    };
 
     // ── order ──
     const sortButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-sort]')];
@@ -106,6 +100,18 @@ const info = (c: string) => AXES.colour.values[c];
     const keepRank = () => { if (by === 'popular' && place.size) remember('rank', JSON.stringify(Object.fromEntries(place))); };
     for (const b of sortButtons) b.addEventListener('click', () => { sort(b.dataset.sort!); remember(`sort-${device}`, by); keepRank(); });
     if (by !== 'featured') sort(by);
+
+    if (tiles.length) {
+      const start = fromAddress() || recall(`screen-${device}`) || 'round';
+      if (start !== 'round') setScreen(start); else { tiles[0].checked = true; remember(`screen-${device}`, 'round'); }
+      for (const x of tiles) x.addEventListener('change', () => {
+        setScreen(x.value);
+        history.replaceState(null, '', `#${device}-${x.value === 'round' ? 'full' : x.value}`);
+      });
+      addEventListener('hashchange', () => { const to = fromAddress(); if (to && to !== screen) setScreen(to); });
+      // Back from a design's page, where another screen may have been chosen
+      addEventListener('pageshow', (e) => { const to = recall(`screen-${device}`); if (e.persisted && to && to !== screen) setScreen(to); });
+    }
 
     const number = new Intl.NumberFormat(bar.dataset.lang, { notation: 'compact' });
     const drawCounts = (stats: Stats) => {
@@ -132,7 +138,8 @@ const info = (c: string) => AXES.colour.values[c];
       addEventListener('pageshow', (e) => { if (e.persisted) { readOwn(); drawCounts(stats); } });
     });
   }
-  document.documentElement.classList.remove('restoring');   // never waits for the counts: the cards come first
+  void document.documentElement.offsetWidth;   // settle the frames first, so they don't change shape in view
+  document.documentElement.classList.remove('restoring', 'restoring-square');   // never waits for the counts: the cards come first
 </script>
 
 <style>

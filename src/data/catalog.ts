@@ -7,17 +7,17 @@ import manifest from './manifest.json';
 import featured from './featured.json';
 import { versionsOf, type Version } from './versions';
 import type { Text } from '../i18n';
-import { AXIS_ORDER, axisValue, valueRank, type AxisValue } from './axes';
+import { AXIS_ORDER, KEY_ORDER, axisValue, valueRank, type AxisValue } from './axes';
 import type { DeviceId } from './devices';
 
 export interface Variant {
-  key: string; // axis values joined with '.', e.g. 'morado-verde.single' (the URL hash)
+  key: string; // axis values joined with '.', e.g. 'morado-verde.single' or 'rojo.square' (the URL hash)
   axes: Record<string, string>;
   file: string;
   bytes: number;
   release: string; // GitHub release tag that holds this file's newest copy
   video?: string; // preview video (XYZ)
-  live?: string; // live player URL (Kraken: /live/play.html?design=…&theme=…&cam=…)
+  live?: string; // live player URL (Kraken: /live/play.html?design=…&theme=…&cam=…[&screen=…])
   poster: string;
   og?: string; // social-preview image (JPEG), on a design's featured file
   seconds?: number;
@@ -76,7 +76,7 @@ const k = (id: string, group: string, en: [string, string], es: [string, string]
   ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] }, wasFull });
 
 const DEFS: DesignDef[] = [
-  // ── NZXT Kraken Elite 360 ──
+  // ── AIO coolers (device 'kraken') ──
   // these four were two designs each (jarvis and jarvis-temp); the renderer and the file names still say so
   k('jarvis', 'temp', ['J.A.R.V.I.S.', 'Holographic AI interface: counter-rotating rings and a radar sweep around a dark centre for CAM’s temperatures.'],
     ['J.A.R.V.I.S.', 'Interfaz holográfica de IA: anillos que giran en sentidos opuestos y un barrido de radar alrededor de un centro oscuro para las temperaturas de CAM.'], true),
@@ -171,14 +171,18 @@ function freshness(f: ManifestFile): number {
 function build(def: DesignDef): Design {
   const files = FILES.filter((f) => f.device === def.device && f.design === def.id);
   const present = AXIS_ORDER.filter((a) => files.some((f) => a in f.axes));
-  const rank = (f: ManifestFile) => present.map((a) => valueRank(a, f.axes[a] ?? ''));
+  const keyed = KEY_ORDER.filter((a) => present.includes(a));
+  const rank = (f: ManifestFile) => keyed.map((a) => valueRank(a, f.axes[a] ?? ''));
+  // a square version has a single layout, and the round ones keep the keys they had before square ones existed
+  const key = ({ axes: { screen, ...axes } }: ManifestFile) =>
+    (screen && screen !== 'round' ? [axes.colour, screen] : keyed.filter((a) => a !== 'screen').map((a) => axes[a])).join('.');
   files.sort((a, b) => {
     const ra = rank(a), rb = rank(b);
     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
     return 0;
   });
   const variants: Variant[] = files.map((f) => ({
-    key: present.map((a) => f.axes[a]).join('.'),
+    key: key(f),
     axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
     og: f.og, seconds: f.seconds, versions: versionsOf(f), fresh: freshness(f),
   }));
@@ -212,9 +216,12 @@ export const DESIGNS: Design[] = DEFS.map(build).filter((d) => d.variants.length
 export const designsOf = (device: DeviceId, group?: string) =>
   DESIGNS.filter((d) => d.device === device && (group === undefined || d.group === group));
 
-/** The variant a design shows in one CAM layout ('full'): its full-screen colour, else its featured colour. */
+/** The screen a variant is for: 'round' unless it says otherwise (only Kraken designs with square versions do). */
+export const screenOf = (v: Variant): string => v.axes.screen ?? 'round';
+
+/** The variant a design shows in one CAM layout ('full') on a round screen: its full-screen colour, else its featured colour. */
 export function layoutVariant(design: Design, layout: string): Variant | undefined {
-  const pool = design.variants.filter((v) => v.axes.layout === layout);
+  const pool = design.variants.filter((v) => v.axes.layout === layout && screenOf(v) === 'round');
   return pool.find((v) => v.axes.colour === design.featuredFull) ?? pool.find((v) => v.axes.colour === design.featured.axes.colour) ?? pool[0];
 }
 

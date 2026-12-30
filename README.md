@@ -2,7 +2,8 @@
 
 Live at **https://themes.sandiverse.dev** (Vercel). An Astro site, prerendered except for the API and download routes, that showcases animated themes for PC monitoring screens and links to their downloads:
 
-- **NZXT Kraken Elite 360**: 640×640 round pump LCD, looping GIFs loaded in NZXT CAM.
+- **AIO coolers with a screen**: looping GIFs for the pump's LCD, round (640×640, made for the NZXT Kraken Elite 360) or
+  square (480×480 and 240×240, for other Krakens, Lian Li and Thermaltake). The visitor picks a screen and every preview takes its shape.
 - **XYZ VIEW PRO MSD901**: 1920×462 strip, `.vmax` themes for XYZ Nexus Software.
 
 English and Spanish (`/en/`, `/es/`; the root opens the one last picked with the switch, else the first of the browser's languages the site has).
@@ -29,7 +30,8 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
 
 - `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts; `v1.13.0`
   adds the Kraken designs in 13 new colours (830 GIFs); `v1.14.0` adds full-screen versions of 8 designs made for
-  CAM's numbers (152 GIFs); `v1.14.1` replaces Dual Core's 57 Dual / Single / Triple GIFs with seamless loops.
+  CAM's numbers (152 GIFs); `v1.14.1` replaces Dual Core's 57 Dual / Single / Triple GIFs with seamless loops;
+  `v1.15.0` adds square versions of the 13 full-screen designs, in two sizes (494 GIFs).
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
@@ -69,7 +71,8 @@ Each variant has a like and a dislike button and a download count. As on YouTube
 sent to the browser. The data lives in Supabase (Postgres):
 
 - `variants` gives each design + colour + layout (or orientation) its own **id**, and votes and downloads point at it. A
-  variant is added by itself with its first vote or download, with the data the API takes from the manifest; files that
+  variant is added by itself with its first vote or download, with the data the API takes from the manifest (a square
+  version's `layout` there is `square` or `mini`); files that
   aren't in the manifest are refused. If a file is ever renamed, update its `file` in `variants` so it keeps its votes.
 - Votes belong to the variant (design + colour + layout or orientation) and carry over to its next versions. Every vote
   and download also stores the version (`release`) it was for.
@@ -118,10 +121,11 @@ npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files in
 
 - Previews are only rebuilt when missing or older than their sources.
 - Kraken: the previews play live. `public/live/` is a copy of the renderer's engines plus `play.html`, which
-  plays one design in any colour and CAM layout, exactly as the GIF is recorded; the page embeds it and switches
-  colour or layout with `postMessage`. Each GIF also gets a 480×480 AVIF poster (4:4:4, so thin purple text stays
+  plays one design in any colour, CAM layout and screen, exactly as the GIF is recorded; the page embeds it and switches
+  them with `postMessage`. Each GIF also gets an AVIF poster, 480×480 or 240×240 (4:4:4, so thin purple text stays
   sharp), and each design's featured file a JPEG for social previews. Files are named
   `<design>-<colour>[-<layout>].gif`; designs made for CAM's numbers get a `layout` axis (plain names are `dual`).
+  `<design>-<colour>-square.gif` and `-mini.gif` are for square screens, always full screen, and give the design a `screen` axis.
   The colours and their swatches come from the renderer's `palette.js`.
   The renderer has four pairs of designs, such as `jarvis` (full screen) and `jarvis-temp` (for CAM's numbers). Here each
   pair is one design whose `full` layout is the first; files, posters and the player keep the renderer's names, and the
@@ -135,8 +139,9 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 
 | File | What it holds |
 | --- | --- |
-| `src/data/devices.ts` | The screens: name, preview shape (`round` / `strip`), intro text, optional groups, download label, specs |
-| `src/data/axes.ts` | Variant axes: `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
+| `src/data/devices.ts` | The sections: name, preview shape (`lcd` / `strip`), intro text, optional groups, download label, specs |
+| `src/data/screens.ts` | The LCDs of AIO coolers (`round`, `square`, `mini`) and which cooler has which. Check a cooler's shape on the maker's page or photos before adding it |
+| `src/data/axes.ts` | Variant axes: `screen`, `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
 | `src/data/featured.json` | The colour each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
 | `src/data/releases.json` | Each release's date and, if it replaced files, what changed |
@@ -148,6 +153,7 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 - **New design on an existing screen:** render its files, add it to `catalog.ts`, run `npm run assets -- --release vX.Y.Z --stage`.
 - **New kind of variant** (say, a size): give the files that axis in their `axes` (from the screen's adapter in `build_assets.py`) and add the axis to `axes.ts`. The selector appears by itself.
 - **New CAM layout:** add it to the renderer's `cam-layouts.js` and lay the designs out for it. The geometry reaches the site through the manifest; add its label and icon to `axes.ts` and `LayoutIcon.astro`.
+- **New cooler:** a line in `COOLERS` in `screens.ts`. A new LCD size or shape also needs an entry in the renderer's `SCREENS` and in `SCREENS` there.
 - **New screen:** an adapter in `build_assets.py` (a function returning its files), an entry in `devices.ts`, its install steps in `src/components/install/`, and its designs in `catalog.ts`.
 
 ## Deploy

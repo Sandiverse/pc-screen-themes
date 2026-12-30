@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import { DEVICES } from '../data/devices';
 import { LANGS, LANG_NAMES, href, otherLang, t, type Lang } from '../i18n';
 
 interface Props {
@@ -46,8 +47,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           <span>PC Screen <b>Themes</b></span>
         </a>
         <nav aria-label="Main">
-          <a href={href(lang) + '#kraken'}>Kraken Elite 360</a>
-          <a href={href(lang) + '#xyz'}>XYZ ViewPro MSD901</a>
+          {DEVICES.map((d) => <a href={`${href(lang)}#${d.id}`}>{d.short[lang]}</a>)}
           <a class="lang" href={href(other, path)} hreflang={other} lang={other}>{LANG_NAMES[other]}</a>
         </nav>
       </div>

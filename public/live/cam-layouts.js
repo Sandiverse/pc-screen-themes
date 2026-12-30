@@ -53,6 +53,26 @@
     full: { name: 'GIF (full screen)', zones: [], mock: [] },
   };
 
+  /* The LCD a frame is for. Designs always draw in 640×640 units; `px` is the real output size and the engines
+   * scale to it, so text and lines land on the LCD's own pixels.
+   *   round:  Kraken Elite 360. Smaller round LCDs (Kraken Plus 360 RGB of 2026, 360×360) take the same GIFs.
+   *   square: the 480×480 square LCDs (Lian Li HydroShift II LCD-S, Thermaltake MAGFloe Ultra).
+   *   mini:   1.54" 240×240 (Kraken 240/280/360 of 2023, Kraken Plus before 2026). Few, big parts; strokes never go under
+   *           `minLine` units, or they would fade to less than a pixel. */
+  const SCREENS = {
+    round: { px: 640, square: false, minLine: 0 },
+    square: { px: 480, square: true, minLine: 0 },
+    mini: { px: 240, square: true, minLine: 2.67 },
+  };
+
+  /** Keep a context's strokes at `min` units or more (shadows its lineWidth setter; 0 = leave it alone). */
+  function floorLines(ctx, min) {
+    if (!min) return ctx;
+    const own = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth');
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return own.get.call(this); }, set(v) { own.set.call(this, Math.max(v, min)); } });
+    return ctx;
+  }
+
   /** CAM-like numbers on top of a frame, to judge legibility. Never part of a GIF. */
   function drawMock(ctx, layout, color, C = 320) {
     const L = LAYOUTS[layout] || LAYOUTS.dual;
@@ -88,7 +108,7 @@
     c.restore();
   }
 
-  const api = { LAYOUTS, NAMES: Object.keys(LAYOUTS), drawMock, darken };
+  const api = { LAYOUTS, NAMES: Object.keys(LAYOUTS), SCREENS, SCREEN_NAMES: Object.keys(SCREENS), floorLines, drawMock, darken };
   if (typeof module === 'object' && module.exports) module.exports = api;   // node (render.mjs, tooling)
   else root.CamLayouts = api;                                               // browser
 })(typeof window !== 'undefined' ? window : globalThis);

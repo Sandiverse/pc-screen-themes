@@ -3,6 +3,7 @@
 // A new kind of variant = one entry here (plus files whose `axes` use it).
 import type { Text } from '../i18n';
 import manifest from './manifest.json';
+import { SCREENS } from './screens';
 
 export interface AxisValue {
   label: Text;
@@ -56,12 +57,14 @@ function themeValue(key: string): AxisValue {
 }
 const THEME_KEYS = [...ORDER.filter((k) => k in PALETTE.themes), ...PALETTE.order.filter((k) => !ORDER.includes(k))];
 
+// in the order the detail page lists the selectors
 export const AXES: Record<string, Axis> = {
-  colour: {
-    id: 'colour',
-    label: { en: 'Colour', es: 'Color' },
-    order: THEME_KEYS,
-    values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
+  // the cooler's LCD (screens.ts). Square versions are full-screen only, so CAM's layouts belong to round ones
+  screen: {
+    id: 'screen',
+    label: { en: 'Your screen', es: 'Tu pantalla' },
+    order: SCREENS.map((s) => s.id),
+    values: Object.fromEntries(SCREENS.map((s) => [s.id, { label: s.name, icon: s.id }])),
   },
   layout: {
     id: 'layout',
@@ -79,6 +82,12 @@ export const AXES: Record<string, Axis> = {
       full: { label: { en: 'Full screen', es: 'Pantalla completa' }, icon: 'full' },
     },
   },
+  colour: {
+    id: 'colour',
+    label: { en: 'Colour', es: 'Color' },
+    order: THEME_KEYS,
+    values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
+  },
   orientation: {
     id: 'orientation',
     label: { en: 'Orientation', es: 'Orientación' },
@@ -95,6 +104,8 @@ export const AXES: Record<string, Axis> = {
 };
 
 export const AXIS_ORDER = Object.keys(AXES);
+/** How a variant's values are joined into its key, the address of the detail page (#morado.full), and how variants sort. */
+export const KEY_ORDER = ['colour', 'layout', 'orientation', 'screen'];
 
 /** A value's label/swatches, with a design's own overrides (e.g. XYZ colour schemes) taking precedence. */
 export function axisValue(axis: string, value: string, overrides?: Record<string, Record<string, AxisValue>>): AxisValue {

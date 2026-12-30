@@ -22,23 +22,43 @@ export function fill(text: string, values: Record<string, string | number>): str
 export const ui = {
   siteName: { en: 'PC Screen Themes', es: 'PC Screen Themes' },
   metaDescription: {
-    en: 'Free animated themes for the NZXT Kraken Elite 360 LCD and the XYZ VIEW PRO MSD901 monitoring strip.',
-    es: 'Temas animados gratuitos para la LCD del NZXT Kraken Elite 360 y la pantalla de monitoreo XYZ VIEW PRO MSD901.',
+    en: 'Free animated themes for AIO cooler LCDs, round and square (NZXT Kraken, Corsair, Lian Li, Thermaltake), and the XYZ VIEW PRO MSD901 monitoring strip.',
+    es: 'Temas animados gratuitos para las pantallas de coolers AIO, redondas y cuadradas (NZXT Kraken, Corsair, Lian Li, Thermaltake), y la pantalla de monitoreo XYZ VIEW PRO MSD901.',
   },
   skip: { en: 'Skip to content', es: 'Saltar al contenido' },
 
   heroKicker: { en: 'Neon themes · free downloads', es: 'Temas neón · descargas gratis' },
   heroTitle: { en: 'Animated themes for PC monitoring screens', es: 'Temas animados para pantallas de monitoreo de PC' },
   heroText: {
-    en: 'Seamless looping themes for the NZXT Kraken Elite 360 pump screen and the XYZ VIEW PRO MSD901 strip, in neon colours: green, purple, cyan, red, orange, pink and more.',
-    es: 'Temas con loop perfecto para la pantalla de la bomba del NZXT Kraken Elite 360 y la pantalla alargada XYZ VIEW PRO MSD901, en colores neón: verde, morado, cian, rojo, naranja, rosa y más.',
+    en: 'Seamless looping themes for the screens of AIO coolers, round or square (NZXT Kraken and other brands), and the XYZ VIEW PRO MSD901 strip, in neon colours: green, purple, cyan, red, orange, pink and more.',
+    es: 'Temas con loop perfecto para las pantallas de coolers AIO, redondas o cuadradas (NZXT Kraken y otras marcas), y la pantalla alargada XYZ VIEW PRO MSD901, en colores neón: verde, morado, cian, rojo, naranja, rosa y más.',
   },
   statKraken: { en: '{designs} designs · {files} GIFs', es: '{designs} diseños · {files} GIFs' },
   statXyz: { en: '{designs} designs · {files} themes', es: '{designs} diseños · {files} temas' },
 
   krakenText: {
-    en: 'Round 640×640 LCD on the pump head. Every design is a GIF that loops seamlessly every 6 seconds; you load it in NZXT CAM.',
-    es: 'LCD redonda de 640×640 en la bomba. Cada diseño es un GIF con loop perfecto cada 6 segundos; se carga en NZXT CAM.',
+    en: 'GIFs that loop seamlessly every 6 seconds, for the screen on your liquid cooler’s pump. Pick yours and every design takes its shape.',
+    es: 'GIF con loop perfecto cada 6 segundos para la pantalla de la bomba de tu refrigeración líquida. Elige la tuya y cada diseño toma su forma.',
+  },
+  // which screen the visitor's cooler has (ScreenPicker.astro; the screens and coolers are in data/screens.ts)
+  screenAsk: { en: 'Which screen do you have?', es: '¿Qué pantalla tienes?' },
+  screenFind: { en: 'Not sure? Look up your cooler', es: '¿No sabes cuál es la tuya? Busca tu cooler' },
+  coolerName: { en: 'Cooler', es: 'Cooler' },
+  coolerScreen: { en: 'Screen', es: 'Pantalla' },
+  coolerPick: { en: 'Choose', es: 'Elige' },
+  coolerStatus: { en: 'Status', es: 'Estado' },
+  untested: { en: 'Not tested', es: 'Sin probar' },
+  untestedNote: {
+    en: '“Not tested” means the shape matches, but nobody has told us yet how it looks on that cooler.',
+    es: '«Sin probar» quiere decir que la forma coincide, pero nadie nos ha confirmado cómo se ve en ese cooler.',
+  },
+  squareText: {
+    en: 'Every full-screen design, redrawn for your screen. There are no square versions with room for temperatures yet.',
+    es: 'Todos los diseños de pantalla completa, redibujados para tu pantalla. Por ahora no hay versiones cuadradas con espacio para las temperaturas.',
+  },
+  roundOnly: {
+    en: 'For round screens only: this design is built around CAM’s temperatures.',
+    es: 'Solo para pantallas redondas: este diseño está hecho alrededor de las temperaturas de CAM.',
   },
   krakenFull: { en: 'Full-screen designs', es: 'Diseños de pantalla completa' },
   krakenFullText: {
@@ -67,7 +87,7 @@ export const ui = {
   downloadGif: { en: 'Download GIF', es: 'Descargar GIF' },
   downloadVmax: { en: 'Download .vmax', es: 'Descargar .vmax' },
   details: { en: 'Details', es: 'Detalles' },
-  krakenSpecs: { en: '640×640 · 25 fps · 6 s loop · GIF', es: '640×640 · 25 fps · loop de 6 s · GIF' },
+  krakenSpecs: { en: '{px}×{px} · 25 fps · 6 s loop · GIF', es: '{px}×{px} · 25 fps · loop de 6 s · GIF' },
   xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
   xyzSpecsBoth: {
     en: '1920×462 or 462×1920 (vertical) · {s} s loop · .vmax for XYZ Nexus Software',
@@ -100,6 +120,10 @@ export const ui = {
   liveNote: {
     en: 'It looks and moves just like the GIF.',
     es: 'Se ve y se mueve igual que el GIF.',
+  },
+  liveMini: {
+    en: 'Enlarged here: on your 1.54″ screen it will look smaller and sharper.',
+    es: 'Aquí está ampliada: en tu pantalla de 1.54″ se verá más pequeña y nítida.',
   },
 
   // votes and downloads (Votes.astro)
@@ -134,18 +158,20 @@ export const ui = {
   cardLikes: { en: 'likes', es: 'me gusta' },
   cardDownloads: { en: 'downloads', es: 'descargas' },
 
-  krakenSteps: {
-    en: [
-      'Download the GIF in the colour you like.',
-      'Open NZXT CAM ({link}), select your Kraken Elite and go to its LCD screen settings.',
-      'Choose the GIF / image option and upload the file.',
-    ].join('|'),
-    es: [
-      'Descarga el GIF en el color que prefieras.',
-      'Abre NZXT CAM ({link}), selecciona tu Kraken Elite y entra a la configuración de su pantalla LCD.',
-      'Elige la opción de GIF / imagen y sube el archivo.',
-    ].join('|'),
+  krakenStepGet: { en: 'Download the GIF for your screen, in the colour you like.', es: 'Descarga el GIF de tu pantalla, en el color que prefieras.' },
+  krakenStepCam: {
+    en: 'With a Kraken: open NZXT CAM ({link}), select your cooler and go to its LCD screen settings.',
+    es: 'Con un Kraken: abre NZXT CAM ({link}), selecciona tu cooler y entra a la configuración de su pantalla LCD.',
   },
+  krakenStepRound: {
+    en: 'With another brand: open its app (iCUE for Corsair, L‑Connect 3 for Lian Li) and go to the cooler’s screen settings.',
+    es: 'Con otra marca: abre su app (iCUE en Corsair, L‑Connect 3 en Lian Li) y entra a la configuración de la pantalla del cooler.',
+  },
+  krakenStepSquare: {
+    en: 'Open your cooler’s app (L‑Connect 3 for Lian Li, TT RGB PLUS for Thermaltake) and go to its screen settings.',
+    es: 'Abre la app de tu cooler (L‑Connect 3 en Lian Li, TT RGB PLUS en Thermaltake) y entra a la configuración de su pantalla.',
+  },
+  krakenStepUpload: { en: 'Choose the GIF / image option and upload the file.', es: 'Elige la opción de GIF / imagen y sube el archivo.' },
   camLink: { en: 'download it from NZXT if you don’t have it', es: 'descárgalo desde NZXT si no lo tienes' },
   xyzStep0: {
     en: 'Install XYZ Nexus Software, the app that runs this screen: download it from {link}, in its Software section.',
@@ -194,8 +220,8 @@ export const ui = {
   },
 
   disclaimer: {
-    en: 'Fan-made and unofficial. Not affiliated with NZXT, XYZ / Hailian Zhixin or Marvel; NZXT, Kraken, XYZ and J.A.R.V.I.S. belong to their owners.',
-    es: 'Hecho por fans, no oficial. Sin relación con NZXT, XYZ / Hailian Zhixin ni Marvel; NZXT, Kraken, XYZ y J.A.R.V.I.S. pertenecen a sus dueños.',
+    en: 'Fan-made and unofficial. Not affiliated with NZXT, Corsair, Lian Li, Thermaltake, XYZ / Hailian Zhixin or Marvel; their names, and Kraken and J.A.R.V.I.S., belong to their owners.',
+    es: 'Hecho por fans, no oficial. Sin relación con NZXT, Corsair, Lian Li, Thermaltake, XYZ / Hailian Zhixin ni Marvel; sus nombres, y Kraken y J.A.R.V.I.S., pertenecen a sus dueños.',
   },
   privacy: {
     en: 'Votes and download counts are anonymous. To limit repeats, we keep a random ID for each voter and a one-way code made from the network address, never the address itself.',

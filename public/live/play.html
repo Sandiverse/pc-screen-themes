@@ -16,12 +16,13 @@
 <script>
 /* Live player for the gallery: plays one design in the browser with the same engines render.mjs records,
  * so the preview is the GIF itself, at full sharpness and in any colour.
- *   play.html?design=reactor-temp&theme=rosa-cyan&cam=single[&paused=1][&still=1]
+ *   play.html?design=reactor-temp&theme=rosa-cyan&cam=single[&screen=square|mini][&paused=1][&still=1]
+ * The canvas has the LCD's own size (SCREENS in cam-layouts.js) and the page scales it.
  * paused=1 starts on the poster frame (t = 4 s) until told to play; still=1 (or reduced motion) never moves.
  * The embedding page talks to it with postMessage (same origin only):
- *   → { theme, cam }        switch colour or CAM layout
- *   → { play: true|false }  play or pause
- *   ← { ready: true }       after the first frame is drawn */
+ *   → { theme, cam, screen }  switch colour, CAM layout or screen (any of them)
+ *   → { play: true|false }    play or pause
+ *   ← { ready: true }         after the first frame is drawn */
 (async () => {
   const q = new URLSearchParams(location.search);
   const design = q.get('design') || 'reactor';
@@ -32,19 +33,22 @@
   for (const src of ['cam-layouts.js', 'palette.js', 'glow.js', ...(jarvis ? ['jarvis.js'] : ['neon.js', 'designs.js', 'designs-temp.js'])]) await load(src);
   const E = jarvis ? window.Jarvis : window.Neon;
   const ctx = document.getElementById('c').getContext('2d');
-  let theme = q.get('theme') || 'verde', cam = q.get('cam') || 'dual';
-  const init = () => (jarvis ? E.init(theme, { clean: design === 'jarvis-temp', cam }) : E.init(design, theme, cam));
+  let theme = q.get('theme') || 'verde', cam = q.get('cam') || 'dual', screen = q.get('screen') || 'round';
+  const init = async () => {
+    await (jarvis ? E.init(theme, { clean: design === 'jarvis-temp', cam, screen }) : E.init(design, theme, cam, screen));
+    if (ctx.canvas.width !== E.PX) ctx.canvas.width = ctx.canvas.height = E.PX;
+  };
   await init();
 
   const still = q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 4, playing = !still && !q.has('paused'), visible = true, last = 0;
+  let t = 4, playing = !still && !q.has('paused'), visible = true, last = 0, busy = false;
   E.render(ctx, t);
   parent.postMessage({ ready: true }, location.origin);
 
   // 25 fps, like the GIF; time only runs while playing and on screen
   const tick = now => {
     requestAnimationFrame(tick);
-    if (!playing || !visible) { last = 0; return; }
+    if (!playing || !visible || busy) { last = 0; return; }
     if (!last) { last = now; return; }
     if (now - last < 1000 / 25 - 2) return;
     t = (t + Math.min(now - last, 120) / 1000) % E.LOOP;
@@ -57,9 +61,11 @@
   addEventListener('message', async e => {
     if (e.origin !== location.origin || !e.data || typeof e.data !== 'object') return;
     const m = e.data;
-    if (m.theme || m.cam) {
-      theme = m.theme || theme; cam = m.cam || cam;
+    if (m.theme || m.cam || m.screen) {
+      theme = m.theme || theme; cam = m.cam || cam; screen = m.screen || screen;
+      busy = true;   // no frames while the canvas changes size
       await init();
+      busy = false;
       E.render(ctx, t);
     }
     if ('play' in m) playing = !!m.play && !still;

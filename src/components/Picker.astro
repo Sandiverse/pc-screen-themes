@@ -1,9 +1,10 @@
 ---
-// Big preview + one selector per variant axis (colour, CAM layout, …) + download button, for one design.
+// Big preview + one selector per variant axis (screen, CAM layout, colour, …) + download button, for one design.
 // Choosing a value finds the variant with that value that keeps the most of the other choices; values that
 // don't exist with the current choices are dimmed (still clickable). The URL hash is the variant's key.
 // A vertical XYZ theme switches the frame to a tall strip beside the controls. Kraken designs play live
-// (Live.astro): switching colour or layout re-colours the running player instead of loading a video.
+// (Live.astro): switching colour, layout or screen changes the running player instead of loading a video.
+// The screen is remembered for the visit: the home page and the other designs open on it too.
 import Swatches from './Swatches.astro';
 import CamMock from './CamMock.astro';
 import LayoutIcon from './LayoutIcon.astro';
@@ -15,6 +16,7 @@ import { t, type Lang } from '../i18n';
 import { valuesOf, type Design } from '../data/catalog';
 import { RELEASES, assetName } from '../data/versions';
 import { AXES, axisValue, camColor } from '../data/axes';
+import { SCREENS } from '../data/screens';
 import type { Device } from '../data/devices';
 
 interface Props {
@@ -38,7 +40,7 @@ const versions: Record<string, VersionItem[]> = Object.fromEntries(design.varian
 const tall = first.axes.orientation === 'vertical';
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
 ---
-<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
+<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-device={device.id} data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
      data-colour-means={design.wasFull ? 'full' : undefined}>
   <div class="stage">
     <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
@@ -53,19 +55,14 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       {design.cam && <CamMock layout={first.axes.layout} layouts={layouts} color={colourOf(first)} />}
     </div>
     {first.live && (
-      <p class="live-note"><i aria-hidden="true"></i><span><b>{t(lang, 'liveTitle')}.</b> {t(lang, 'liveNote')}</span></p>
+      <p class="live-note"><i aria-hidden="true"></i><span><b>{t(lang, 'liveTitle')}.</b> {t(lang, 'liveNote')}{' '}
+        {design.axes.includes('screen') && <span data-for-screen="mini" hidden>{t(lang, 'liveMini')}</span>}</span></p>
     )}
   </div>
 
   <div class="controls">
-    {design.cam && (
-      <label class="switch" hidden={first.axes.layout === 'full'}>
-        <input type="checkbox" checked data-cam-toggle />
-        <span>{t(lang, 'camToggle')}</span>
-      </label>
-    )}
     {design.axes.map((axis) => (
-      <div class="choices" role="group" aria-label={AXES[axis]?.label[lang] ?? axis}>
+      <div class="choices" role="group" aria-label={AXES[axis]?.label[lang] ?? axis} data-group={axis}>
         <span class="label">{AXES[axis]?.label[lang] ?? axis}</span>
         {valuesOf(design, axis).map(({ value, info }, i, all) => (
           <>
@@ -80,12 +77,19 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
           </>
         ))}
         {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
+        {axis === 'screen' && SCREENS.map((s) => <p class="hint fits" data-for-screen={s.id} hidden={s.id !== 'round'}>{s.fits[lang]}</p>)}
         {axis === 'layout' && design.cam && (
           <p class="hint">
             {/* the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it */}
             {t(lang, 'camDark')}{' '}
             {layouts.includes('full') && t(lang, 'camDarkFull')}
           </p>
+        )}
+        {axis === 'layout' && design.cam && (
+          <label class="switch" hidden={first.axes.layout === 'full'}>
+            <input type="checkbox" checked data-cam-toggle />
+            <span>{t(lang, 'camToggle')}</span>
+          </label>
         )}
       </div>
     ))}
@@ -105,6 +109,9 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
 </div>
 
 <script>
+  import { dress, followPlayers } from '../lib/cards';
+  import { recall, remember } from '../lib/visit';
+
   type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; name: string; size: string; url: string; release: string; cam: string; tall: boolean };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
@@ -123,8 +130,13 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce && video) { video.pause(); video.controls = true; }
     let cur = variants.find((v) => v.key === root.dataset.first) ?? variants[0];
-    // what the live player is showing: its URL's design, colour and layout, then whatever we last asked for
-    const player = (v: V) => { const q = new URLSearchParams(v.live.split('?')[1]); return { design: q.get('design'), theme: q.get('theme'), cam: q.get('cam') }; };
+    const screenKey = `screen-${root.dataset.device}`;
+    const screenOf = (v: V) => v.axes.screen ?? 'round';
+    // the square designs under the page follow the chosen square screen
+    const more = [...document.querySelectorAll<HTMLAnchorElement>('[data-more-square] [data-looks]')];
+    followPlayers(more);
+    // what the live player is showing: its URL's design, colour, layout and screen, then whatever we last asked for
+    const player = (v: V) => { const q = new URLSearchParams(v.live.split('?')[1]); return { design: q.get('design'), theme: q.get('theme'), cam: q.get('cam'), screen: q.get('screen') ?? 'round' }; };
     const playing = player(cur);
     const syncLive = () => {
       if (!live) return;
@@ -139,7 +151,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
         live.contentWindow!.location.replace(new URL(cur.live, location.href));
         return;
       }
-      if (!live.dataset.ready || (want.theme === playing.theme && want.cam === playing.cam)) return;
+      if (!live.dataset.ready || (want.theme === playing.theme && want.cam === playing.cam && want.screen === playing.screen)) return;
       Object.assign(playing, want);
       live.contentWindow!.postMessage(look, location.origin);
     };
@@ -151,18 +163,25 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     });
 
     const matches = (v: V, want: Record<string, string>) => Object.keys(want).filter((a) => v.axes[a] === want[a]).length;
+    let roundLayout: string | undefined;   // the CAM layout to come back to from a square screen
     const show = (v: V, updateHash: boolean) => {
       const changed = v !== cur;
       cur = v;
+      const screen = screenOf(v);
+      if (screen === 'round') roundLayout = v.axes.layout;
       for (const b of buttons) {
         const a = b.dataset.axis!, x = b.dataset.value!;
         b.setAttribute('aria-pressed', String(v.axes[a] === x));
-        // available = some variant has this value and agrees with every other current choice
-        const ok = variants.some((w) => w.axes[a] === x && Object.keys(v.axes).every((o) => o === a || w.axes[o] === v.axes[o]));
+        // available = some variant has this value and agrees with every other current choice (CAM's layouts belong to
+        // round screens, so they don't count when choosing the screen)
+        const ok = variants.some((w) => w.axes[a] === x && Object.keys(v.axes).every((o) => o === a || (a === 'screen' && o === 'layout') || w.axes[o] === v.axes[o]));
         b.classList.toggle('unavailable', !ok);
       }
       root.classList.toggle('is-tall', v.tall);
       frame.classList.toggle('tall', v.tall);
+      frame.dataset.screen = screen;
+      const layouts = root.querySelector<HTMLElement>('[data-group="layout"]');
+      if (layouts) layouts.hidden = screen !== 'round';
       if (changed && video) {
         video.poster = v.poster;
         video.querySelector('source')!.src = v.video;
@@ -181,7 +200,13 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
         cam.style.setProperty('--cam', v.cam);
         for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
       }
-      // the page around it (pages/[lang]/[device]/[id].astro): its description, and the home-page tab Back goes to
+      // the page around it (pages/[lang]/[device]/[id].astro): what is said about each screen, the other square designs,
+      // its description, and the home-page tab Back goes to
+      if (v.axes.screen) {
+        for (const e of document.querySelectorAll<HTMLElement>('[data-for-screen]')) e.hidden = !e.dataset.forScreen!.split(' ').includes(screen);
+        for (const c of more) if (screen !== 'round') dress(c, screen);
+        if (updateHash || location.hash.length > 1) remember(screenKey, screen);
+      }
       for (const e of document.querySelectorAll<HTMLElement>('[data-for-full]')) e.hidden = (e.dataset.forFull === 'yes') !== (v.axes.layout === 'full');
       root.dataset.file = v.file;
       root.dispatchEvent(new Event('variant'));   // Votes.astro and Versions.astro follow the choice
@@ -189,6 +214,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     };
     for (const b of buttons) b.addEventListener('click', () => {
       const want = { ...cur.axes, [b.dataset.axis!]: b.dataset.value! };
+      if (b.dataset.axis === 'screen' && b.dataset.value === 'round' && screenOf(cur) !== 'round' && roundLayout) want.layout = roundLayout;
       const pool = variants.filter((v) => v.axes[b.dataset.axis!] === b.dataset.value);
       const best = pool.reduce((a, v) => (matches(v, want) > matches(a, want) ? v : a), pool[0]);
       if (best) show(best, true);
@@ -199,7 +225,9 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       const means = root.dataset.colourMeans;
       return h ? (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h && (!means || v.axes.layout === means))) : undefined;
     };
-    show(fromHash() ?? cur, false);
+    // no variant in the address: the usual one, on the screen chosen earlier in this visit
+    const known = recall(screenKey);
+    show(fromHash() ?? variants.find((v) => known && v.axes.screen === known && known !== 'round' && v.axes.colour === cur.axes.colour) ?? cur, false);
     addEventListener('hashchange', () => { const v = fromHash(); if (v) show(v, false); });
   }
   // the page may have been waiting for the variant in its address; settle the buttons first, so they don't fade in
@@ -211,8 +239,12 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   .picker { display: grid; gap: 2rem; align-items: center; }
   :global(.restoring) .picker { visibility: hidden; }
   :global(.restoring) .choice { transition: none; }
-  .round-picker { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
-  .round-picker .round { width: 100%; }
+  .lcd-picker { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
+  .lcd-picker .lcd { width: 100%; }
+  @media (min-width: 821px) {   /* the controls are taller than the screen: keep the preview in sight while choosing */
+    .lcd-picker { align-items: start; }
+    .lcd-picker .stage { position: sticky; top: 5.5rem; padding: 0.6rem; }
+  }
   .strip-picker .stage { display: contents; }
   .live-note { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; margin: 1.7rem 0 0; font-size: 0.95rem; color: var(--muted); }
   .live-note b { color: var(--text); font-weight: 600; }
@@ -227,6 +259,7 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
   .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
   .label { width: 100%; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
   .hint { width: 100%; margin: 0; font-size: 0.82rem; color: var(--dim); }
+  .fits { max-width: 62ch; font-size: 0.88rem; color: var(--muted); }
   .break { flex-basis: 100%; height: 0; }
   .choice { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.85rem; border-radius: 10px;
     border: 0; cursor: pointer; background: var(--panel-2); color: var(--muted); font: 0.88rem/1 var(--body);
@@ -256,8 +289,8 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     .download small { font-size: 0.8rem; }
   }
   @media (max-width: 820px) {
-    .round-picker { grid-template-columns: 1fr; justify-items: center; }
-    .round-picker .stage { width: 100%; max-width: 420px; }
+    .lcd-picker { grid-template-columns: 1fr; justify-items: center; }
+    .lcd-picker .stage { width: 100%; max-width: 420px; }
     .strip-picker.is-tall { grid-template-columns: 1fr; justify-items: center; }
     .strip-picker.is-tall .strip { height: min(70vh, 640px); }
     .strip-picker.is-tall .controls { position: static; padding-top: 0; }

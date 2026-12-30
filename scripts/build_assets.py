@@ -21,8 +21,8 @@ new one) and, written by hand, what changed for the files it replaced.
 
 Previews are rebuilt only when missing or older than their sources.
   Kraken Elite 360: the designs play live in the page. The engines are copied into public/live/
-  (play.html runs one design in any colour and layout, exactly as render.mjs records it), and each GIF gets
-  a 480x480 AVIF poster (4:4:4, so thin purple text stays sharp) from its frame at 4 s. Each file's `live`
+  (play.html runs one design in any colour, layout and screen, exactly as render.mjs records it), and each GIF
+  gets an AVIF poster, 480x480 or 240x240 for the smallest screen (4:4:4, so thin purple text stays sharp) from its frame at 4 s. Each file's `live`
   is the play.html URL for it.
   XYZ VIEW PRO MSD901: the theme's back.mp4 with its own sample values composited on top (the values layer
   comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
@@ -90,7 +90,8 @@ XYZ_THEMES = {
     'WalnutV': dict(gen='walnut-v', design='walnut', colour='walnut', vertical=True),
 }
 XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 308x1280)
-KRAKEN_PX = 480
+# a square Kraken file's suffix is its screen (SCREENS in cam-layouts.js); posters are as big as the LCD at most
+KRAKEN_PX = {'round': 480, 'square': 480, 'mini': 240}
 
 
 def ffmpeg(*args):
@@ -162,7 +163,8 @@ def sync_live():
 # ---------------------------------------------------------------- Kraken Elite 360
 
 def kraken(layouts, colours):
-    """out/<design>/<design>-<colour>[-<layout>].gif. Designs built for CAM's numbers (any file with a layout
+    """out/<design>/<design>-<colour>[-<layout>].gif, and <design>-<colour>-square / -mini for square LCDs: those are
+    always the full-screen layout, and a design that has them gets a `screen` axis. Designs built for CAM's numbers (any file with a layout
     suffix, or a -temp name) get a layout axis; their plain files are 'dual'. A pair such as jarvis (full screen)
     and jarvis-temp (for CAM's numbers) is one design in the gallery, 'jarvis', with the first as its 'full'
     layout; file names and the player keep the renderer's names. Previews play live (play.html); each file gets an AVIF poster, and posters of files that are gone are deleted."""
@@ -180,41 +182,53 @@ def kraken(layouts, colours):
         found = []
         for gif in folder.glob(f'{design}-*.gif'):
             rest = gif.stem[len(design) + 1:]
-            colour, _, layout = rest.rpartition('-') if rest.rsplit('-', 1)[-1] in layouts else (rest, '', '')
+            colour, _, last = rest.rpartition('-')
+            screen = last if last in ('square', 'mini') else 'round'
+            layout = last if last in layouts else ''
+            if screen == 'round' and not layout:
+                colour = rest
             if colour not in colours:
                 continue   # e.g. jarvis-temp-*.gif inside out/jarvis/ belongs to another design
-            found.append((gif, colour, layout))
+            found.append((gif, colour, layout, screen))
         if not found:
             continue
-        cam = design.endswith('-temp') or plain == 'full' or any(layout for _, _, layout in found)
-        for gif, colour, layout in sorted(found):
+        cam = design.endswith('-temp') or plain == 'full' or any(layout for _, _, layout, _ in found)
+        own_full = any(layout == 'full' for _, _, layout, _ in found)   # its full screen is a layout, not another drawing
+        for gif, colour, layout, screen in sorted(found):
             key = gif.stem
             poster = dest / f'{key}.avif'
             if not fresh([poster], [gif]):
-                todo.append((gif, poster))
+                todo.append((gif, poster, KRAKEN_PX[screen]))
             axes = {'colour': colour}
             if cam:
-                axes['layout'] = layout or plain
+                axes['layout'] = 'full' if screen != 'round' else layout or plain
+            axes['screen'] = screen
+            mode = 'full' if screen != 'round' and own_full else layout or 'dual'
             entry = dict(device='kraken', design=shown, axes=axes, file=gif.name,
-                         live=f'/live/play.html?design={design}&theme={colour}&cam={layout or "dual"}',
+                         live=f'/live/play.html?design={design}&theme={colour}&cam={mode}'
+                              + (f'&screen={screen}' if screen != 'round' else ''),
                          poster=f'/previews/kraken/{key}.avif')
-            if colour == featured.get(shown) and not layout and plain == 'dual':   # social previews can't read AVIF: a JPEG
+            if colour == featured.get(shown) and not layout and plain == 'dual' and screen == 'round':   # social previews can't read AVIF: a JPEG
                 og = dest / 'og' / f'{shown}.jpg'
                 if not fresh([og], [gif]):
-                    todo.append((gif, og))
+                    todo.append((gif, og, KRAKEN_PX[screen]))
                 entry['og'] = f'/previews/kraken/og/{shown}.jpg'
             files.append(entry)
         print(f'kraken {design}: {len(found)} files' + (' (CAM layouts)' if cam else ''), flush=True)
     # posters: the GIF's frame at 4 s (typing and rain designs fill in late)
     def poster(job):
-        gif, out = job
+        gif, out, px = job
         img = frame_at(gif, 4.0)
         if out.suffix == '.jpg':
-            img.resize((KRAKEN_PX, KRAKEN_PX), Image.LANCZOS).save(out, 'JPEG', quality=88, subsampling=0)
+            img.resize((px, px), Image.LANCZOS).save(out, 'JPEG', quality=88, subsampling=0)
         else:
-            avif(img, out, (KRAKEN_PX, KRAKEN_PX))
+            avif(img, out, (px, px))
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(poster, todo))
+    square = {f['design'] for f in files if f['axes']['screen'] != 'round'}
+    for f in files:
+        if f['design'] not in square:
+            del f['axes']['screen']
     keep = {f[k].removeprefix('/previews/kraken/') for f in files for k in ('poster', 'og') if k in f}
     stale = [p for p in dest.rglob('*') if p.is_file() and p.relative_to(dest).as_posix() not in keep]
     for p in stale:
