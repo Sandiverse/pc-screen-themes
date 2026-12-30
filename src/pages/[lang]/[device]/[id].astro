@@ -3,11 +3,12 @@
 import Layout from '../../../layouts/Layout.astro';
 import Card from '../../../components/Card.astro';
 import Picker from '../../../components/Picker.astro';
+import ScreenFinder from '../../../components/ScreenFinder.astro';
 import KrakenSteps from '../../../components/install/KrakenSteps.astro';
 import XyzSteps from '../../../components/install/XyzSteps.astro';
-import { DESIGNS, designsOf, type Design } from '../../../data/catalog';
+import { DESIGNS, designsOf, valuesOf, type Design } from '../../../data/catalog';
 import { deviceById } from '../../../data/devices';
-import { SCREENS } from '../../../data/screens';
+import { ALL_SCREENS, SCREENS } from '../../../data/screens';
 import { LANGS, href, t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -19,49 +20,53 @@ const { design } = Astro.props;
 const lang = Astro.params.lang as Lang;
 const device = deviceById(design.device);
 const name = design.name[lang];
-const group = device.groups?.find((g) => g.id === design.group);
 const first = design.featured;
+const cooler = device.shape === 'lcd';
 const hasFull = design.cam && design.variants.some((v) => v.axes.layout === 'full');
-const more = designsOf(device.id, design.group).filter((d) => d.id !== design.id).slice(0, device.shape === 'lcd' ? 4 : 2);
+const upright = design.axes.includes('orientation');
 // a cooler's design in several screens: the picker shows what goes with the chosen one ([data-for-screen])
 const hasSquare = design.axes.includes('screen');
-const moreSquare = hasSquare ? designsOf(device.id).filter((d) => d.id !== design.id && d.axes.includes('screen')).slice(0, 4) : [];
+const others = designsOf(device.id).filter((d) => d.id !== design.id);
+const more = cooler ? others.filter((d) => d.group === design.group || design.group === 'full').slice(0, 5) : others.slice(0, 2);
+const moreSquare = hasSquare ? others.filter((d) => d.axes.includes('screen')).slice(0, 5) : [];
+const screenName = (id: string) => t(lang, 'back', { screen: ALL_SCREENS.find((s) => s.id === id)!.name[lang].toLowerCase() });
 ---
 <Layout lang={lang} title={`${name} · ${device.title[lang]}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
-  <script is:inline define:vars={{ screenKey: hasSquare ? `screen-${device.id}` : '' }}>
-    // A link to one variant (#morado.full), or a square screen chosen earlier in the visit: keep the picker out of
-    // sight, in its place, until its script shows that variant instead of the usual one. If the script fails, it
-    // appears anyway.
+  <script is:inline define:vars={{ hasSquare }}>
+    // A link to one variant (#morado.full), or a square screen: keep the picker out of sight, in its place, until its
+    // script shows that variant instead of the usual one. If the script fails, it appears anyway.
     var restore = location.hash.length > 1;
-    try { restore = restore || (screenKey && (sessionStorage.getItem(screenKey) || 'round') !== 'round'); } catch (e) { /* storage blocked */ }
+    try { restore = restore || (hasSquare && /square|mini/.test(localStorage.getItem('pst-screen') || '')); } catch (e) { /* storage blocked */ }
     if (restore) {
       document.documentElement.classList.add('restoring');
       setTimeout(function () { document.documentElement.classList.remove('restoring'); }, 1000);
     }
   </script>
   <article class="wrap page">
-    <a class="back" href={href(lang) + `#${device.id}${design.group ? `-${design.group}` : ''}`} data-for-full={hasFull ? 'no' : undefined}>← {t(lang, 'allThemes')}</a>
-    {hasFull && <a class="back" href={href(lang) + `#${device.id}-full`} data-for-full="yes" hidden>← {t(lang, 'allThemes')}</a>}
-    <header>
-      <p class="kicker">{device.name[lang]}{device.resolution && ` · ${device.resolution}`}{device.shape === 'lcd' && SCREENS.slice(0, hasSquare ? undefined : 1).map((s) => <span data-for-screen={hasSquare ? s.id : undefined} hidden={s.id !== 'round'}>{` · ${s.px}×${s.px}`}</span>)}</p>
-      <h1>{name}</h1>
-      <p class="muted lead" data-for-full={hasFull ? 'no' : undefined}>{design.blurb[lang]}</p>
-      {hasFull && <p class="muted lead" data-for-full="yes" hidden>{(design.blurbFull ?? design.blurb)[lang]}</p>}
-      <p class="tags" data-for-screen={hasSquare ? 'round' : undefined}>
-        {group && <span class={`tag ${group.tagClass ?? ''}`}>{t(lang, group.tag)}</span>}
-        {hasFull && <span class="tag">+ {t(lang, 'layoutFull')}</span>}
-      </p>
-      {hasSquare && <p class="tags" data-for-screen="square mini" hidden><span class="tag">{t(lang, 'layoutFull')}</span></p>}
-    </header>
+    {/* back to the same cards of the home page: they follow the screen and the CAM mode */}
+    <nav class="back" aria-label={t(lang, 'viewLabel')}>
+      {!cooler && <a href={`${href(lang)}#xyz`}>← {screenName('xyz')}</a>}
+      {cooler && SCREENS.filter((s) => hasSquare || s.id === 'round').map((s) => (
+        <span data-for-screen={hasSquare ? s.id : undefined} hidden={s.id !== 'round'}>
+          {s.id !== 'round' || !hasFull
+            ? <a href={`${href(lang)}#kraken-${s.id !== 'round' ? s.id : design.cam ? 'temp' : 'full'}`}>← {screenName(s.id)}</a>
+            : ['no', 'yes'].map((f) => <a href={`${href(lang)}#kraken-${f === 'yes' ? 'full' : 'temp'}`} data-for-full={f} hidden={f === 'yes'}>← {screenName(s.id)}</a>)}
+        </span>
+      ))}
+    </nav>
 
-    <Picker lang={lang} design={design} device={device} />
-    {design.fields && <p class="note muted">{t(lang, 'sampleNote')}</p>}
+    <Picker lang={lang} design={design} device={device}>
+      <h1>{name}</h1>
+      <p class="lead" data-for-full={hasFull ? 'no' : undefined}>{design.blurb[lang]}</p>
+      {hasFull && <p class="lead" data-for-full="yes" hidden>{(design.blurbFull ?? design.blurb)[lang]}</p>}
+    </Picker>
 
     <div class="info">
       <section>
         <h2>{t(lang, 'howTo')}</h2>
-        {device.id === 'kraken' && <KrakenSteps lang={lang} cam={design.cam} full={hasFull} />}
-        {device.id === 'xyz' && <XyzSteps lang={lang} names={design.variants.map((v) => v.file.replace(/\.vmax$/, ''))} />}
+        {cooler
+          ? <KrakenSteps lang={lang} layouts={design.cam ? valuesOf(design, 'layout').map((l) => l.value) : undefined} follow />
+          : <XyzSteps lang={lang} names={design.variants.map((v) => v.file.replace(/\.vmax$/, ''))} />}
       </section>
       <section>
         {design.fields && (
@@ -73,48 +78,47 @@ const moreSquare = hasSquare ? designsOf(device.id).filter((d) => d.id !== desig
         <h2 class={design.fields ? 'gap' : ''}>{t(lang, 'details')}</h2>
         {hasSquare
           ? SCREENS.map((s) => <p data-for-screen={s.id} hidden={s.id !== 'round'}>{device.specs(lang, undefined, undefined, s.px)}</p>)
-          : <p>{device.specs(lang, first.seconds, design.axes.includes('orientation'))}</p>}
+          : <p>{device.specs(lang, first.seconds, upright)}</p>}
         {design.cam && <p class="muted" data-for-screen={hasSquare ? 'round' : undefined}>{t(lang, 'tempNote')}</p>}
-        {device.shape === 'lcd' && !hasSquare && <p class="muted">{t(lang, 'roundOnly')}</p>}
       </section>
     </div>
 
     {more.length > 0 && (
       <section class="more" data-for-screen={hasSquare ? 'round' : undefined}>
         <h2>{t(lang, 'more')}</h2>
-        <div class={`grid grid-${device.shape}`}>{more.map((d) => <Card lang={lang} design={d} device={device} />)}</div>
+        <div class={`grid ${cooler ? 'lcds' : 'strips'}`}>{more.map((d) => <Card lang={lang} design={d} device={device} view={design.group === 'full' ? 'full' : undefined} />)}</div>
       </section>
     )}
     {moreSquare.length > 0 && (
       <section class="more" data-for-screen="square mini" data-more-square hidden>
         <h2>{t(lang, 'more')}</h2>
-        <div class={`grid grid-${device.shape}`}>{moreSquare.map((d) => <Card lang={lang} design={d} device={device} view="full" follow />)}</div>
+        <div class="grid lcds">{moreSquare.map((d) => <Card lang={lang} design={d} device={device} view="full" follow />)}</div>
       </section>
     )}
   </article>
+  {cooler && <ScreenFinder lang={lang} />}
 </Layout>
 
 <style>
-  .page { padding-top: 2rem; }
-  .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.92rem; text-decoration: none; color: var(--muted); }
-  .back[hidden], .lead[hidden] { display: none; }
-  :global(.restoring) .lead { visibility: hidden; }
-  header { margin-bottom: 2.2rem; max-width: 70ch; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
-  .lead { font-size: 1.05rem; margin: 0 0 1rem; }
-  .tags { margin: 0; }
-  .tag + .tag { margin-left: 0.45rem; }
-  .note { font-size: 0.85rem; margin: 1rem 0 0; }
+  .back { margin: 1.3rem 0 1rem; font-size: 0.92rem; min-height: 1.6em; }
+  .back a { color: var(--muted); text-decoration: none; }
+  .back a:hover { color: var(--text); }
+  h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; text-transform: uppercase; overflow-wrap: anywhere; }
+  .lead { margin: 0.45rem 0 0; max-width: 60ch; color: var(--muted); }
   .info { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; }
   .info > section { min-width: 0; }   /* lets long paths scroll in their box instead of widening the page */
-  .info h2, .more h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 1rem; }
+  .info h2, .more h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
   .info h2.gap { margin-top: 2rem; }
-  .info :global(ol), .info ul { margin: 0; padding-left: 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .info :global(ol), .info ul { padding-left: 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+  .info ul { margin: 0; }
   .info :global(li::marker) { color: var(--accent); font-weight: 600; }
   .info p { margin: 0 0 0.7rem; }
-  .more { margin-top: 4rem; }
-  .grid { display: grid; gap: 1.2rem; }
-  .grid-lcd { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
-  @media (max-width: 820px) { .info { grid-template-columns: minmax(0, 1fr); } }
+  .more { margin-top: 3rem; }
+  @media (max-width: 1080px) { .more .lcds > :global(:nth-child(5)) { display: none; } }
+  @media (max-width: 760px) {
+    .page { padding-bottom: 5rem; }   /* room for the download, which stays at the bottom */
+    .back { margin: 0.8rem 0 0.5rem; }
+    .lead { font-size: 0.92rem; }
+    .info { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
+  }
 </style>

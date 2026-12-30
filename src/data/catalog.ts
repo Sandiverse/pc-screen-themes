@@ -225,6 +225,12 @@ export function layoutVariant(design: Design, layout: string): Variant | undefin
   return pool.find((v) => v.axes.colour === design.featuredFull) ?? pool.find((v) => v.axes.colour === design.featured.axes.colour) ?? pool[0];
 }
 
+/** A design's variant in one orientation, in its featured colour (XYZ). */
+export const orientationVariant = (design: Design, orientation: string): Variant | undefined => {
+  const pool = design.variants.filter((v) => v.axes.orientation === orientation);
+  return pool.find((v) => v.axes.colour === design.featured.axes.colour) ?? pool[0];
+};
+
 /** The distinct values of one axis, in order, with labels (for cards and selectors). */
 export function valuesOf(design: Design, axis: string): { value: string; info: AxisValue }[] {
   const seen: string[] = [];
@@ -232,7 +238,5 @@ export function valuesOf(design: Design, axis: string): { value: string; info: A
   return seen.map((value) => ({ value, info: axisValue(axis, value, design.values) }));
 }
 
-export function counts(device: DeviceId) {
-  const ds = designsOf(device);
-  return { designs: ds.length, files: ds.reduce((n, d) => n + d.variants.length, 0) };
-}
+/** How many files each release holds, earlier versions included (news.ts). */
+export const filesIn = (release: string) => FILES.filter((f) => f.release === release || f.history?.some((h) => h.release === release)).length;

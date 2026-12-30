@@ -14,6 +14,12 @@ export const downloadUrl = (file: string, version?: number) => `/download/${vers
 export const XYZ_SOFTWARE_URL = 'https://xyzpcgear.com/product/xyz-viewpro-msd901/';   // "Software" section
 export const NZXT_CAM_URL = 'https://nzxt.com/software/cam';
 
-export function formatSize(bytes: number): string {
-  return `${(bytes / 1048576).toFixed(1)} MB`;
+// The gallery's public repository: its code, and where people report how a theme looks or ask for one (issue forms in
+// .github/ISSUE_TEMPLATE/)
+export const REPO_URL = 'https://github.com/Sandiverse/pc-screen-themes';
+export const TRIED_URL = `${REPO_URL}/issues/new?template=tested.yml`;
+export const IDEA_URL = `${REPO_URL}/issues/new?template=idea.yml`;
+
+export function formatSize(bytes: number, lang: string): string {
+  return `${(bytes / 1048576).toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB`;
 }

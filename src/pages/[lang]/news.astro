@@ -1,0 +1,73 @@
+---
+// What's new: the entries of data/news.ts, newest first, with pictures that lead to those very themes.
+import Layout from '../../layouts/Layout.astro';
+import { DESIGNS, filesIn, screenOf } from '../../data/catalog';
+import { NEWS } from '../../data/news';
+import { LANGS, href, t, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const day = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+const count = new Intl.NumberFormat(lang);
+const entries = NEWS.map((n) => ({
+  ...n,
+  files: (n.releases ?? []).reduce((sum, r) => sum + filesIn(r), 0),
+  pictures: (n.pictures ?? []).map((p) => {
+    const [at, key] = p.split('#');
+    const design = DESIGNS.find((d) => `${d.device}/${d.id}` === at), v = design?.variants.find((x) => x.key === key);
+    if (!design || !v?.versions.some((x) => n.releases?.includes(x.release))) throw new Error(`news.ts: ${p} isn't in ${n.releases}`);
+    return { name: design.name[lang], to: `${href(lang, at)}#${key}`, poster: v.poster, shape: v.live ? 'lcd' : 'strip', screen: v.live ? screenOf(v) : undefined };
+  }),
+}));
+---
+<Layout lang={lang} title={t(lang, 'navNews')} description={t(lang, 'newsText')} path="news">
+  <div class="wrap page" data-latest={NEWS[0].date} data-news-page>
+    <h1>{t(lang, 'navNews')}</h1>
+    <p class="muted">{t(lang, 'newsText')}</p>
+    <ol>
+      {entries.map((n) => (
+        <li>
+          <p class="when"><time datetime={n.date}>{day.format(new Date(n.date))}</time>{n.files > 0 && <span>{t(lang, 'newsGifs', { n: count.format(n.files) })}</span>}</p>
+          <div>
+            <h2>{n.title[lang]}</h2>
+            <p>{n.text[lang]}</p>
+            {n.pictures.length > 0 && (
+              <div class={n.pictures[0].shape === 'lcd' ? 'lcds' : 'strips'}>
+                {n.pictures.map((p) => <a href={p.to} aria-label={p.name} title={p.name}><span class={p.shape} data-screen={p.screen}><img src={p.poster} alt="" width={p.shape === 'lcd' ? 480 : 1280} height={p.shape === 'lcd' ? 480 : 308} loading="lazy" decoding="async" /></span></a>)}
+              </div>
+            )}
+            {n.link && <p><a href={href(lang) + n.link.to}>{n.link.label[lang]} →</a></p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-top: 1.7rem; }
+  h1 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 900; text-transform: uppercase; }
+  .page > p { margin: 0.45rem 0 0; }
+  ol { list-style: none; margin: 2.2rem 0 0; padding: 0; }
+  li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.5rem 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--line); }
+  .when { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .when span { display: block; }
+  h2 { font-size: 1.1rem; }
+  li div > p { margin: 0.5rem 0 0; max-width: 68ch; color: var(--muted); }
+  .lcds, .strips { display: grid; gap: 1.2rem; margin-top: 1.4rem; }
+  .lcds { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 46rem; }
+  .strips { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; }
+  li a:has(img) { display: block; border-radius: 12px; }
+  .lcd, .strip { display: block; margin: 6px; transition: scale 0.2s; }
+  a:hover .lcd, a:hover .strip { scale: 1.04; }
+  @media (max-width: 760px) {
+    li { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 0; }
+    .lcds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .lcds > :nth-child(n + 4) { display: none; }
+    .strips { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+    .strips > :nth-child(n + 3) { display: none; }
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-// A card's likes and downloads, all the design's variants together. Toolbar.astro fills it in when there are any.
+// A card's likes, all the design's variants together. Filters.astro fills it in when there are any.
 import Thumb from './Thumb.astro';
 import { t, type Lang } from '../i18n';
 
@@ -7,12 +7,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <span class="stats" data-card-stats title={t(lang, 'cardTotals')} hidden>
-  <span><Thumb size={13} /> <span data-n></span> <span class="sr-only">{t(lang, 'cardLikes')}</span></span>
-  <span><span aria-hidden="true">↓</span> <span data-n></span> <span class="sr-only">{t(lang, 'cardDownloads')}</span></span>
+  <Thumb size={13} /> <span data-n></span> <span class="sr-only">{t(lang, 'cardLikes')}</span>
 </span>
 
 <style>
-  .stats { display: inline-flex; gap: 0.9rem; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .stats[hidden] { display: none; }
-  .stats > span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .stats { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 </style>

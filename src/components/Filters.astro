@@ -1,0 +1,226 @@
+---
+// The home page's bar, and the script behind the page: the screen chosen above (ScreenPicker.astro) decides which cards
+// show; the bar adds the kind of design (with or without room for temperatures) or the orientation, the colour and the
+// order. It stays at the top while scrolling, where it also says which screen is chosen.
+//
+// The address says what is shown, so it can be shared: #kraken-full, #kraken-temp, #kraken-square, #kraken-mini, #xyz,
+// #xyz-vertical. Without it, the page opens as the visitor left it: the screen is remembered in this browser, the rest
+// for the visit. The page holds the cards back (.restoring) until this script has applied all that, never for the database.
+import { t, type Lang } from '../i18n';
+import { AXES, camColor } from '../data/axes';
+import { ALL_SCREENS } from '../data/screens';
+
+interface Props { lang: Lang; colours: string[] }
+const { lang, colours } = Astro.props;
+const info = (c: string) => AXES.colour.values[c];
+const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
+---
+<div class="filters" data-filters data-lang={lang} data-names={JSON.stringify(names)}>
+  <div class="wrap">
+    <button type="button" class="pill" data-screen-pill hidden aria-label={t(lang, 'screenChange')}><i class="shape round" aria-hidden="true"></i><span></span></button>
+    <div class="seg" role="group" aria-label={t(lang, 'viewLabel')} data-views="round">
+      <button type="button" data-view="full" aria-pressed="true">{t(lang, 'viewFull')}</button>
+      <button type="button" data-view="temp" aria-pressed="false">{t(lang, 'viewTemp')}</button>
+    </div>
+    <div class="seg" role="group" aria-label={AXES.orientation.label[lang]} data-views="xyz" hidden>
+      <button type="button" data-view="horizontal" aria-pressed="true">{AXES.orientation.values.horizontal.label[lang]}</button>
+      <button type="button" data-view="vertical" aria-pressed="false">{AXES.orientation.values.vertical.label[lang]}</button>
+    </div>
+    <div class="dots" role="group" aria-label={t(lang, 'filterColour')} data-colours>
+      <button type="button" class="dot mix" data-colour="" aria-pressed="true" aria-label={t(lang, 'filterMix')} title={t(lang, 'filterMix')}><i></i></button>
+      {colours.map((c) => (
+        <button type="button" class="dot" data-colour={c} data-cam={camColor(info(c).swatches)} aria-pressed="false" aria-label={info(c).label[lang]}
+                title={info(c).label[lang]} style={`--a:${info(c).swatches![0]};--b:${info(c).swatches!.at(-1)}`}><i></i></button>
+      ))}
+    </div>
+    <button type="button" class="pill colour-pill" data-colour-pill data-label={t(lang, 'filterColour')}><span class="dot mix"><i></i></span><span data-name>{t(lang, 'filterColour')}</span></button>
+    <select class="pill sort" data-sort name="sort" aria-label={t(lang, 'sort')} autocomplete="off">
+      <option value="featured">{t(lang, 'sortFeatured')}</option>
+      <option value="new">{t(lang, 'sortNew')}</option>
+      <option value="popular">{t(lang, 'sortPopular')}</option>
+    </select>
+  </div>
+</div>
+{/* small screens: the colours in a dialog (the script moves them here and back) */}
+<dialog data-palette aria-labelledby="palette-title">
+  <div class="dialog-head"><div><h2 id="palette-title">{t(lang, 'filterColour')}</h2><button type="button" class="icon" data-close>{t(lang, 'done')}</button></div></div>
+  <div class="palette"></div>
+</dialog>
+
+<script>
+  import { dress, followPlayers } from '../lib/cards';
+  import { designTotals, loadStats, readOwn, type Stats } from '../lib/stats';
+  import { recall, recallScreen, remember, rememberScreen } from '../lib/visit';
+
+  const bar = document.querySelector<HTMLElement>('[data-filters]')!;
+  const names: Record<string, string> = JSON.parse(bar.dataset.names!);
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-panel] [data-design]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const tiles = [...document.querySelectorAll<HTMLInputElement>('[data-ask] input')];
+  const segs = [...bar.querySelectorAll<HTMLElement>('[data-views]')];
+  const colourButtons = [...bar.querySelectorAll<HTMLButtonElement>('[data-colour]')];
+  const pill = bar.querySelector<HTMLElement>('[data-screen-pill]')!;
+  const colourPill = bar.querySelector<HTMLElement>('[data-colour-pill]')!;
+  const VIEWS: Record<string, string[]> = { round: ['full', 'temp'], xyz: ['horizontal', 'vertical'], square: ['full'], mini: ['full'] };
+
+  // ── what is shown ──
+  let screen = 'round';
+  const view: Record<string, string> = { round: recall('view-round') || 'full', xyz: recall('view-xyz') || 'horizontal' };
+  let button = colourButtons[0];
+  followPlayers(cards);
+
+  const address = () => (screen === 'xyz' ? (view.xyz === 'vertical' ? 'xyz-vertical' : 'xyz') : `kraken-${screen === 'round' ? view.round : screen}`);
+  /** The address of a part of the page → what it shows. #kraken and #xyz are the sections the page used to have. */
+  const fromAddress = (): [string, string?] | undefined => {
+    const h = location.hash.slice(1);
+    if (h === 'xyz') return ['xyz', 'horizontal'];
+    if (h === 'xyz-vertical') return ['xyz', 'vertical'];
+    if (h === 'kraken-full' || h === 'kraken-temp') return ['round', h.slice(7)];
+    if (h === 'kraken-square' || h === 'kraken-mini') return [h.slice(7)];
+    return h === 'kraken' ? ['round'] : undefined;
+  };
+
+  const draw = () => {
+    const v = VIEWS[screen].includes(view[screen]) ? view[screen] : VIEWS[screen][0];
+    for (const p of panels) p.hidden = p.dataset.panel !== v;
+    for (const s of segs) {
+      s.hidden = s.dataset.views !== screen;
+      for (const b of s.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+    }
+    for (const x of tiles) x.checked = x.value === screen;
+    for (const m of document.querySelectorAll<HTMLElement>('[data-models]')) m.hidden = m.dataset.models !== screen;
+    pill.querySelector('i')!.className = `shape ${screen}`;
+    pill.querySelector('span')!.textContent = names[screen];
+    // the colours are the cooler designs' shared palette
+    bar.classList.toggle('plain', screen === 'xyz');
+    for (const b of colourButtons) b.setAttribute('aria-pressed', String(b === button));
+    const chosen = button.dataset.colour!;
+    colourPill.querySelector('[data-name]')!.textContent = chosen ? button.title : colourPill.dataset.label!;
+    colourPill.querySelector('.dot')!.className = `dot ${chosen ? '' : 'mix'}`;
+    (colourPill.querySelector('.dot') as HTMLElement).style.cssText = button.style.cssText;
+    if (screen !== 'xyz') for (const card of cards) dress(card, screen, chosen, button.dataset.cam);
+  };
+  const show = (to: string, toView?: string) => {
+    screen = VIEWS[to] ? to : 'round';
+    if (toView) view[screen] = toView;
+    rememberScreen(screen);
+    if (view[screen]) remember(`view-${screen}`, view[screen]);
+    draw();
+    if (by === 'new') sort(by);   // each screen has its own newest designs
+  };
+  const go = (to: string, toView?: string) => { show(to, toView); history.replaceState(null, '', `#${address()}`); };
+
+  for (const x of tiles) x.addEventListener('change', () => go(x.value));
+  for (const s of segs) s.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-view]'); if (b) go(screen, b.dataset.view); });
+  document.addEventListener('screen-pick', (e) => go((e as CustomEvent<string>).detail));
+  addEventListener('hashchange', () => { const to = fromAddress(); if (to) show(...to); });
+  // Back from a design's page, where another screen may have been chosen
+  addEventListener('pageshow', (e) => { const to = recallScreen(); if (e.persisted && to && to !== screen) show(to); });
+
+  // ── colour: dots in the bar, or in a dialog when they don't fit ──
+  const dots = bar.querySelector<HTMLElement>('[data-colours]')!;
+  const palette = document.querySelector<HTMLDialogElement>('[data-palette]')!;
+  const place = document.createComment('colours');
+  dots.after(place);
+  colourPill.addEventListener('click', () => { palette.querySelector('.palette')!.append(dots); dots.classList.add('ten'); palette.showModal(); });
+  palette.addEventListener('close', () => { place.before(dots); dots.classList.remove('ten'); });
+  palette.addEventListener('click', (e) => { if (e.target === palette || (e.target as Element).closest('[data-close]')) palette.close(); });
+  for (const b of colourButtons) b.addEventListener('click', () => { button = b; remember('colour-kraken', b.dataset.colour!); draw(); });
+  button = colourButtons.find((b) => b.dataset.colour === recall('colour-kraken')) ?? button;
+
+  // ── order ──
+  const select = bar.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const grids = new Map<Element, HTMLAnchorElement[]>();   // each grid's cards, in the gallery's own order
+  for (const c of cards) grids.set(c.parentElement!, [...(grids.get(c.parentElement!) ?? []), c]);
+  // each design's place by popularity: the one this visit already knows, until the page's own answer arrives
+  let rank = new Map<string, number>(Object.entries(JSON.parse(recall('rank') || '{}')));
+  let by = recall('sort') || 'featured';
+  const sort = (to: string) => {
+    by = select.value = to;
+    for (const [grid, list] of grids) {
+      const sorted = [...list];
+      if (by === 'new') sorted.sort((a, b) => Number(b.dataset.fresh) - Number(a.dataset.fresh));
+      if (by === 'popular') sorted.sort((a, b) => (rank.get(a.dataset.design!) ?? 999) - (rank.get(b.dataset.design!) ?? 999));
+      if (sorted.some((c, i) => c !== grid.children[i])) grid.append(...sorted);
+    }
+  };
+  const keepRank = () => { if (by === 'popular' && rank.size) remember('rank', JSON.stringify(Object.fromEntries(rank))); };
+  select.addEventListener('change', () => { sort(select.value); remember('sort', by); keepRank(); });
+
+  // ── start ──
+  const start = fromAddress() ?? [recallScreen() || 'round'];
+  show(start[0], start[1]);
+  sort(by);
+  void document.documentElement.offsetWidth;   // settle the frames first, so they don't change shape in view
+  document.documentElement.classList.remove('restoring');   // never waits for the counts: the cards come first
+
+  // while the question is out of sight, the bar says which screen is chosen
+  new IntersectionObserver(([e]) => {
+    const stuck = !e.isIntersecting && e.boundingClientRect.top < 100;
+    bar.classList.toggle('stuck', stuck);
+    pill.hidden = !stuck;
+  }, { rootMargin: '-60px 0px 0px' }).observe(document.querySelector('[data-ask]')!);
+  pill.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    tiles.find((x) => x.checked)?.focus({ preventScroll: true });
+  });
+
+  // ── likes ──
+  const number = new Intl.NumberFormat(bar.dataset.lang, { notation: 'compact' });
+  const drawCounts = (stats: Stats) => {
+    for (const card of cards) {
+      const out = card.querySelector<HTMLElement>('[data-card-stats]')!, [likes] = designTotals(card.dataset.design!, stats);
+      out.querySelector('[data-n]')!.textContent = number.format(likes);
+      out.hidden = !likes;
+    }
+  };
+  loadStats().then((stats) => {
+    if (!stats || !Object.keys(stats.rank).length) {
+      if (rank.size) return;   // the order this visit already knows still works
+      select.querySelector('[value="popular"]')!.remove();
+      if (by === 'popular') sort('featured');
+      return;
+    }
+    const known = rank.size > 0;
+    rank = new Map(Object.entries(stats.rank));
+    if (by === 'popular' && !known) sort('popular');   // already sorted: don't move the cards under the visitor
+    keepRank();
+    drawCounts(stats);
+    addEventListener('pageshow', (e) => { if (e.persisted) { readOwn(); drawCounts(stats); } });
+  });
+</script>
+
+<style>
+  .filters { position: sticky; top: 58px; z-index: 40; margin-top: 0.8rem; border-bottom: 1px solid transparent; }
+  .filters:global(.stuck) { border-color: var(--line); background: rgba(7, 6, 12, 0.94); backdrop-filter: blur(10px); }
+  :global(.restoring) .filters { visibility: hidden; }
+  .wrap { display: flex; align-items: center; gap: 0.6rem 1.2rem; min-height: 60px; }
+  .filters .dots { display: flex; gap: 2px; }
+  .filters:global(.stuck) .dots { gap: 1px; }
+  .filters:global(.stuck) .dots .dot { width: 29px; }
+  .pill { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 38px; padding: 0 0.85rem; border: 0; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    background: var(--panel-2); color: var(--text); font-size: 0.88rem; box-shadow: inset 0 0 0 1px var(--line); }
+  .pill:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .pill .shape { zoom: 0.5; }
+  .pill .dot { width: auto; height: auto; }
+  .colour-pill { display: none; }
+  .sort { appearance: none; margin-left: auto; padding-right: 2rem;
+    background: var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23aba4cc' stroke-width='2'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.8rem center; }
+  .sort option { background: #171126; color: var(--text); }
+  .filters:global(.plain) .dots, .filters:global(.plain) .colour-pill { display: none; }
+  .palette { padding: 0.4rem 1.2rem 1.4rem; }
+  .palette :global(.dot) { height: 44px; }
+  .palette :global(.dot i) { width: 27px; height: 27px; }
+  @media (max-width: 1080px) {
+    .filters .dots { display: none; }
+    .colour-pill { display: inline-flex; }
+  }
+  @media (max-width: 760px) {
+    .wrap { flex-wrap: wrap; gap: 0.5rem; min-height: 0; padding: 0.55rem 0; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; }
+    .filters:global(.stuck) .seg { display: none; }
+    .pill { min-height: 40px; padding: 0 0.7rem; font-size: 0.86rem; }
+    .sort { padding-right: 1.8rem; background-position: right 0.6rem center; }
+  }
+</style>

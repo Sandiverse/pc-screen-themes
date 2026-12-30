@@ -8,13 +8,11 @@ import { SCREENS } from './screens';
 export interface AxisValue {
   label: Text;
   swatches?: string[]; // colour dots
-  icon?: string; // small drawing (see LayoutIcon.astro)
 }
 
 export interface Axis {
   id: string;
   label: Text;
-  hint?: Text;
   order: string[]; // how values are listed; unknown values go last
   values: Record<string, AxisValue>;
 }
@@ -57,29 +55,16 @@ function themeValue(key: string): AxisValue {
 }
 const THEME_KEYS = [...ORDER.filter((k) => k in PALETTE.themes), ...PALETTE.order.filter((k) => !ORDER.includes(k))];
 
-// in the order the detail page lists the selectors
+// in the order the detail page lists the selectors: the screen comes last because the visitor usually chose it on the
+// home page, so there it is the check before downloading
 export const AXES: Record<string, Axis> = {
-  // the cooler's LCD (screens.ts). Square versions are full-screen only, so CAM's layouts belong to round ones
-  screen: {
-    id: 'screen',
-    label: { en: 'Your screen', es: 'Tu pantalla' },
-    order: SCREENS.map((s) => s.id),
-    values: Object.fromEntries(SCREENS.map((s) => [s.id, { label: s.name, icon: s.id }])),
-  },
-  layout: {
-    id: 'layout',
-    label: { en: 'CAM layout', es: 'Modo de CAM' },
-    hint: {
-      en: 'Pick the mode you use in NZXT CAM: Dual, Single or Triple Infographic + GIF.',
-      es: 'Elige el mismo modo que usas en NZXT CAM: Dual, Single o Triple Infographic + GIF.',
-    },
-    order: ['dual', 'single', 'triple', 'full'],
+  orientation: {
+    id: 'orientation',
+    label: { en: 'Orientation', es: 'Orientación' },
+    order: ['horizontal', 'vertical'],
     values: {
-      dual: { label: { en: 'Dual', es: 'Dual' }, icon: 'dual' },
-      single: { label: { en: 'Single', es: 'Single' }, icon: 'single' },
-      triple: { label: { en: 'Triple', es: 'Triple' }, icon: 'triple' },
-      // no CAM numbers: the design fills the middle (CAM's plain GIF mode); only some designs have it
-      full: { label: { en: 'Full screen', es: 'Pantalla completa' }, icon: 'full' },
+      horizontal: { label: { en: 'Horizontal', es: 'Horizontal' } },
+      vertical: { label: { en: 'Vertical', es: 'Vertical' } },
     },
   },
   colour: {
@@ -88,18 +73,24 @@ export const AXES: Record<string, Axis> = {
     order: THEME_KEYS,
     values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
   },
-  orientation: {
-    id: 'orientation',
-    label: { en: 'Orientation', es: 'Orientación' },
-    hint: {
-      en: 'Vertical themes (462×1920) are for the screen standing upright. Each orientation is its own theme, so you can install both.',
-      es: 'Los temas verticales (462×1920) son para la pantalla de pie. Cada orientación es un tema aparte, así que puedes instalar los dos.',
-    },
-    order: ['horizontal', 'vertical'],
+  layout: {
+    id: 'layout',
+    label: { en: 'CAM mode', es: 'Modo de CAM' },
+    order: ['dual', 'single', 'triple', 'full'],
     values: {
-      horizontal: { label: { en: 'Horizontal', es: 'Horizontal' }, icon: 'horizontal' },
-      vertical: { label: { en: 'Vertical', es: 'Vertical' }, icon: 'vertical' },
+      dual: { label: { en: 'Dual', es: 'Dual' } },
+      single: { label: { en: 'Single', es: 'Single' } },
+      triple: { label: { en: 'Triple', es: 'Triple' } },
+      // no CAM numbers: the design fills the middle (CAM's plain GIF mode); only some designs have it
+      full: { label: { en: 'Full', es: 'Completa' } },
     },
+  },
+  // the cooler's LCD (screens.ts). Square versions are full-screen only, so CAM's modes belong to round ones
+  screen: {
+    id: 'screen',
+    label: { en: 'Your screen', es: 'Tu pantalla' },
+    order: SCREENS.map((s) => s.id),
+    values: Object.fromEntries(SCREENS.map((s) => [s.id, { label: s.name }])),
   },
 };
 

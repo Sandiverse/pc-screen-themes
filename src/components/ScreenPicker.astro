@@ -1,73 +1,52 @@
 ---
-// "Which screen do you have?": the shapes of coolers' LCDs, named by the coolers that have them, and a table to look a
-// cooler up. Choosing one reshapes every card of the section (Toolbar.astro applies it and remembers it for the visit).
-import { COOLERS, SCREENS, screenById } from '../data/screens';
+// "Which screen do you have?": the first thing on the home page. Under the tiles, the models of the chosen one and a
+// search by model. Filters.astro applies the choice.
+import { ALL_SCREENS } from '../data/screens';
 import { t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; device: string }
-const { lang, device } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 ---
-<fieldset class="ask">
+<fieldset class="ask" data-ask>
   <legend>{t(lang, 'screenAsk')}</legend>
   <div class="tiles">
-    {SCREENS.map((s, i) => (
+    {ALL_SCREENS.map((s, i) => (
       <label class="tile">
-        <input type="radio" name={`screen-${device}`} value={s.id} checked={i === 0} autocomplete="off" />
+        <input type="radio" name="screen" value={s.id} checked={i === 0} autocomplete="off" />
         <i class={`shape ${s.id}`} aria-hidden="true"></i>
-        <span><b>{s.name[lang]}</b><small>{s.models}</small></span>
+        <span><b>{s.name[lang]}</b><small>{s.brands}</small></span>
       </label>
     ))}
   </div>
 </fieldset>
-<details>
-  <summary>{t(lang, 'screenFind')}</summary>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>{t(lang, 'coolerName')}</th><th>{t(lang, 'coolerScreen')}</th><th>{t(lang, 'coolerPick')}</th><th>{t(lang, 'coolerStatus')}</th></tr></thead>
-      <tbody>
-        {COOLERS.map((c) => (
-          <tr>
-            <td>{c.name}</td>
-            <td>{c.lcd}</td>
-            <td>{screenById(c.screen)!.name[lang]}</td>
-            <td class={c.tested ? 'tested' : undefined}>{c.tested ? `✓ ${c.tested[lang]}` : t(lang, 'untested')}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p>{t(lang, 'untestedNote')}</p>
-</details>
+<p class="models">
+  {ALL_SCREENS.map((s, i) => <span data-models={s.id} hidden={i !== 0}>{s.models[lang]}</span>)}
+  {' '}<button type="button" class="link" data-find-screen>{t(lang, 'screenFind')}</button>
+</p>
 
 <style>
   .ask { border: 0; margin: 0; padding: 0; min-width: 0; }
-  legend { padding: 0; margin-bottom: 0.8rem; font-size: 1.05rem; font-weight: 600; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
-  .tile { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; align-items: center; padding: 1rem 1.1rem;
-    border-radius: var(--radius); cursor: pointer; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, background 0.15s; }
-  :global(.restoring) .tile, :global(.restoring) .shape { transition: none; }
+  legend { padding: 0; margin-bottom: 0.6rem; font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
+  .tile { position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 66px; padding: 0.6rem 1rem; border-radius: var(--radius); cursor: pointer;
+    background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.15s, box-shadow 0.15s; }
   .tile:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .tile:has(input:checked) { background: rgba(201, 162, 255, 0.16); box-shadow: inset 0 0 0 2px var(--accent); }
-  .tile:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+  .tile:has(:checked) { background: rgba(201, 162, 255, 0.16); box-shadow: inset 0 0 0 2px var(--accent); }
+  .tile:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
   input { position: absolute; opacity: 0; pointer-events: none; }
-  b { display: block; font-size: 1rem; line-height: 1.3; }
-  small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.86rem; line-height: 1.4; }
-  .shape { justify-self: center; background: linear-gradient(160deg, #2c1650, #0c0818); box-shadow: 0 0 0 2px var(--dim); transition: box-shadow 0.15s; }
-  .round { width: 50px; height: 50px; border-radius: 50%; }
-  .square { width: 48px; height: 48px; border-radius: 9px; }
-  .mini { width: 29px; height: 29px; border-radius: 6px; }
-  .tile:has(input:checked) .shape { box-shadow: 0 0 0 2px var(--accent); }
-  details { margin: 0.9rem 0 2.2rem; color: var(--muted); font-size: 0.92rem; }
-  summary { width: fit-content; cursor: pointer; color: var(--accent); }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; max-width: 800px; margin-top: 0.8rem; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 0.5rem 0.9rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  th { color: var(--dim); font-weight: 600; }
-  td:first-child { color: var(--text); min-width: 11rem; }
-  .tested { color: var(--text); font-weight: 600; }
-  p { max-width: 70ch; }
-  @media (max-width: 900px) {
-    .tiles { grid-template-columns: 1fr; gap: 0.55rem; }
-    .tile { padding: 0.75rem 1rem; }
+  :checked ~ .shape::before { box-shadow: 0 0 0 2px var(--accent); }
+  :global(.restoring) .tile, :global(.restoring) .shape::before { transition: none; }
+  b { display: block; line-height: 1.25; }
+  small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+  .models { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.88rem; }
+  .models button { margin-left: 0.4rem; }
+  :global(.restoring) .models { visibility: hidden; }
+  @media (max-width: 760px) {
+    .tiles { gap: 0.45rem; }
+    .tile { flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 84px; padding: 0.5rem 0.2rem; text-align: center; border-radius: 12px; }
+    b { font-size: 0.84rem; }
+    small { display: none; }
+    .models { font-size: 0.84rem; }
+    .models button { margin-left: 0; }
   }
 </style>

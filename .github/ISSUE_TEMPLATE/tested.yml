@@ -1,0 +1,35 @@
+name: I tried a theme · Lo probé
+description: Tell us how a theme looks on your cooler or screen. · Cuéntanos cómo se ve un tema en tu cooler o pantalla.
+title: "Tested: "
+labels: [tested]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Your cooler or screen · Tu cooler o pantalla
+      placeholder: "NZXT Kraken Plus 360 (2024)"
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: The theme (file name) · El tema (nombre del archivo)
+      placeholder: "synthwave-rosa-cyan-square.gif"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How does it look? · ¿Cómo se ve?
+      options:
+        - "Good · Bien"
+        - "Good, with details to fix · Bien, con detalles por corregir"
+        - "Wrong · Mal"
+        - "It didn't load · No cargó"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Photo and comments (optional) · Foto y comentarios (opcional)
+      description: Drag a photo of the screen here. · Arrastra aquí una foto de la pantalla.

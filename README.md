@@ -76,7 +76,7 @@ sent to the browser. The data lives in Supabase (Postgres):
   aren't in the manifest are refused. If a file is ever renamed, update its `file` in `variants` so it keeps its votes.
 - Votes belong to the variant (design + colour + layout or orientation) and carry over to its next versions. Every vote
   and download also stores the version (`release`) it was for.
-- A home-page card adds up all its design's variants; the design's page shows the chosen variant, with the total below.
+- A home-page card shows the likes of all its design's variants together; the design's page shows the chosen variant, with the total below.
   Both count this browser's own votes and downloads right away, without waiting for the CDN's copy to renew.
 - One vote per browser and file, up to 5 voters per network and file, and 100 new votes per network and hour. One
   download per network, version and day. Networks are stored as a keyed one-way hash, never as an address.
@@ -86,7 +86,7 @@ sent to the browser. The data lives in Supabase (Postgres):
 | `supabase/migrations/` | The tables, limits and permissions, as SQL |
 | `src/pages/api/` | `stats/` (at most two minutes old, from the CDN; also sets what "popular" weighs), `vote/`, `download/` |
 | `src/lib/` | `db.ts` and `api.ts` for the server, `stats.ts` for the browser, `database.types.ts` generated |
-| `src/components/` | `Votes.astro`, `Versions.astro`, `Toolbar.astro` (colour and order on the home page), `CardStats.astro` |
+| `src/components/` | `Votes.astro`, `Versions.astro`, `Filters.astro` (the order on the home page), `CardStats.astro` |
 | `vercel.json` | Calls `stats/` every 4 hours, because Supabase pauses free projects that get almost no queries for a week |
 
 Setup: create a Supabase project, fill in `.env`, run `npm run db push`, and add `SUPABASE_URL` and
@@ -139,9 +139,10 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 
 | File | What it holds |
 | --- | --- |
-| `src/data/devices.ts` | The sections: name, preview shape (`lcd` / `strip`), intro text, optional groups, download label, specs |
-| `src/data/screens.ts` | The LCDs of AIO coolers (`round`, `square`, `mini`) and which cooler has which. Check a cooler's shape on the maker's page or photos before adding it |
-| `src/data/axes.ts` | Variant axes: `screen`, `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels, swatches and icons |
+| `src/data/devices.ts` | The two kinds of theme, AIO coolers (`kraken`) and the XYZ strip: page title, preview shape (`lcd` / `strip`), download label, specs |
+| `src/data/screens.ts` | The four screens a visitor can choose (`round`, `square`, `mini`, `xyz`) and which model has which. Check a cooler's shape on the maker's page or photos before adding it |
+| `src/data/news.ts` | The *What's new* page: one entry per thing worth telling. File counts and pictures come from the manifest, and the build fails if a picture isn't in the releases its entry names |
+| `src/data/axes.ts` | Variant axes: `screen`, `colour` and `layout` (NZXT CAM's Dual / Single / Triple, plus Full screen for the designs that have it), with labels and swatches |
 | `src/data/catalog.ts` | The designs (names and descriptions in English and Spanish) and their per-design axis labels, joined with the manifest |
 | `src/data/featured.json` | The colour each design's card and page open on (also used for its social-preview image); `krakenFull` picks the colour of the full-screen cards that CAM designs with a full layout also get |
 | `src/data/releases.json` | Each release's date and, if it replaced files, what changed |
@@ -152,9 +153,22 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
 
 - **New design on an existing screen:** render its files, add it to `catalog.ts`, run `npm run assets -- --release vX.Y.Z --stage`.
 - **New kind of variant** (say, a size): give the files that axis in their `axes` (from the screen's adapter in `build_assets.py`) and add the axis to `axes.ts`. The selector appears by itself.
-- **New CAM layout:** add it to the renderer's `cam-layouts.js` and lay the designs out for it. The geometry reaches the site through the manifest; add its label and icon to `axes.ts` and `LayoutIcon.astro`.
-- **New cooler:** a line in `COOLERS` in `screens.ts`. A new LCD size or shape also needs an entry in the renderer's `SCREENS` and in `SCREENS` there.
+- **New CAM layout:** add it to the renderer's `cam-layouts.js` and lay the designs out for it. The geometry reaches the site through the manifest; add its label to `axes.ts` and its hint to `Picker.astro`.
+- **New cooler:** a line in `MODELS` in `screens.ts`. A new LCD size or shape also needs an entry in the renderer's `SCREENS` and in `SCREENS` there.
 - **New screen:** an adapter in `build_assets.py` (a function returning its files), an entry in `devices.ts`, its install steps in `src/components/install/`, and its designs in `catalog.ts`.
+
+### The home page and the designs' pages
+
+- **Home page:** one question, *Which screen do you have?*, and the designs for it. All the cards are in the page and
+  `Filters.astro` shows the ones that go with the choice; `src/lib/cards.ts` dresses a card in a screen and a colour. The
+  address says what is shown and can be shared: `#kraken-full`, `#kraken-temp`, `#kraken-square`, `#kraken-mini`, `#xyz`,
+  `#xyz-vertical`. The screen is remembered in the browser; colour, order and kind of design, for the visit.
+- **A design's page** (`Picker.astro`): the preview beside the choices and the download, which on phones stays at the bottom
+  of the window. Elements with `data-for-screen`, `data-for-layout` or `data-for-full` show only with those choices.
+- **How to install:** `install/KrakenSteps.astro` (one tab per app) and `install/XyzSteps.astro`, on every design's page and
+  together on `/install/`. After downloading, the steps of the open tab appear next to the button.
+- *Tell us how it looks* and *Suggest a design* open GitHub issue forms (`.github/ISSUE_TEMPLATE/`). When someone confirms a
+  screen, set its `tested` in `screens.ts`.
 
 ## Deploy
 

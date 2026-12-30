@@ -1,0 +1,16 @@
+name: Suggest a design · Pedir un diseño
+description: A theme, a style or a screen you would like to see. · Un tema, un estilo o una pantalla que te gustaría ver.
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · Tu idea
+      description: A picture or a reference helps a lot. · Una imagen o una referencia ayuda mucho.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Your cooler or screen (optional) · Tu cooler o pantalla (opcional)

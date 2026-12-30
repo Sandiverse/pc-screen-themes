@@ -1,27 +1,65 @@
 ---
-// How to load the GIF on an AIO cooler. The picker shows the steps of the chosen screen ([data-for-screen]).
+// How to load a GIF on an AIO cooler, one tab per app. On a design's page only the apps of the chosen screen show, and
+// CAM's last step names the mode that was downloaded ([data-for-layout]); the picker copies the open tab next to the
+// download button afterwards.
 import LinkedText from '../LinkedText.astro';
 import { NZXT_CAM_URL } from '../../config';
-import { t, type Lang, type UiKey } from '../../i18n';
+import { t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
-  cam: boolean; // the design is built for CAM's temperatures
-  full?: boolean; // …and also comes in a full-screen layout
+  layouts?: string[]; // the CAM modes the design comes in (none: full screen only)
+  follow?: boolean; // on a design's page: follow the picker's screen
 }
-const { lang, cam, full = false } = Astro.props;
-const steps: [UiKey, string?][] = [   // text, the screens it is for (all if none)
-  ['krakenStepGet'],
-  ['krakenStepCam', 'round mini'],
-  ['krakenStepRound', 'round'],
-  ['krakenStepSquare', 'square'],
-  ['krakenStepUpload'],
-  ...(cam ? [['krakenTempStep', 'round'] as [UiKey, string]] : []),
-  ...(cam && full ? [['krakenFullStep', 'round'] as [UiKey, string]] : []),
+const { lang, layouts = ['full'], follow = false } = Astro.props;
+const APPS = [
+  { id: 'cam', name: 'NZXT CAM', screens: 'round mini' },
+  { id: 'icue', name: 'Corsair iCUE', screens: 'round' },
+  { id: 'lian', name: 'L‑Connect 3', screens: 'round square' },
+  { id: 'tt', name: 'TT RGB PLUS', screens: 'square' },
 ];
+const mode = (l: string) => (l === 'full' ? t(lang, 'installCamFull') : t(lang, 'installCamMode', { mode: l[0].toUpperCase() + l.slice(1) }));
 ---
-<ol class="steps">
-  {steps.map(([text, screens]) => (
-    <li data-for-screen={screens} hidden={!!screens && !screens.includes('round')}><LinkedText text={t(lang, text)} href={NZXT_CAM_URL} label={t(lang, 'camLink')} /></li>
+<div data-apps data-follow={follow ? '' : undefined}>
+  <div class="seg" role="group" aria-label={t(lang, 'installApp')}>
+    {APPS.map((a, i) => <button type="button" data-app={a.id} data-screens={a.screens} aria-pressed={i === 0 ? 'true' : 'false'} hidden={follow && !a.screens.includes('round')}>{a.name}</button>)}
+  </div>
+  {APPS.map((a, i) => (
+    <div data-app-panel={a.id} data-next={t(lang, 'nextIn', { app: a.name })} hidden={i !== 0}>
+      <ol>
+        {a.id === 'cam' ? (
+          <>
+            <li><LinkedText text={t(lang, 'installCamOpen')} href={NZXT_CAM_URL} label={t(lang, 'camLink')} /></li>
+            <li>{t(lang, 'installCamPanel')}</li>
+            {follow
+              ? layouts.map((l, j) => <li data-for-layout={layouts.length > 1 ? l : undefined} hidden={j > 0}>{mode(l)}</li>)
+              : <><li>{mode('full')}</li><li>{t(lang, 'installCamTemps')}</li></>}
+          </>
+        ) : t(lang, 'installOther', { app: a.name }).split('|').map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
   ))}
-</ol>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-apps]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-app]')];
+    const open = (tab: HTMLButtonElement) => {
+      for (const x of tabs) x.setAttribute('aria-pressed', String(x === tab));
+      for (const p of root.querySelectorAll<HTMLElement>('[data-app-panel]')) p.hidden = p.dataset.appPanel !== tab.dataset.app;
+    };
+    for (const x of tabs) x.addEventListener('click', () => open(x));
+    const picker = root.dataset.follow === undefined ? null : document.querySelector<HTMLElement>('[data-picker]');
+    const follow = () => {
+      for (const x of tabs) x.hidden = !x.dataset.screens!.split(' ').includes(picker!.dataset.screen ?? 'round');
+      const current = tabs.find((x) => x.getAttribute('aria-pressed') === 'true');
+      if (!current || current.hidden) open(tabs.find((x) => !x.hidden)!);
+    };
+    if (picker) { picker.addEventListener('variant', follow); follow(); }
+  }
+</script>
+
+<style>
+  @media (max-width: 760px) { .seg { display: flex; flex-wrap: wrap; } .seg button { flex: 1 0 40%; } }
+  ol { margin: 1rem 0 0; }
+</style>

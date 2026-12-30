@@ -1,13 +1,14 @@
 ---
+// The home page: one question, "which screen do you have?", and the designs for it. Every set of cards is on the page;
+// Filters.astro shows the one that goes with the choice.
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
-import CamMock from '../../components/CamMock.astro';
-import Live from '../../components/Live.astro';
+import Filters from '../../components/Filters.astro';
+import ScreenFinder from '../../components/ScreenFinder.astro';
 import ScreenPicker from '../../components/ScreenPicker.astro';
-import Toolbar from '../../components/Toolbar.astro';
-import { counts, designsOf, layoutVariant } from '../../data/catalog';
-import { AXES, camColor, axisValue } from '../../data/axes';
-import { DEVICES } from '../../data/devices';
+import { designsOf, layoutVariant } from '../../data/catalog';
+import { AXES } from '../../data/axes';
+import { deviceById } from '../../data/devices';
 import { LANGS, t, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
@@ -15,190 +16,56 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const heroRound = designsOf('kraken').find((d) => d.id === 'jarvis')?.featured;
-// the horizontal purple + green J.A.R.V.I.S. (the design also has vertical variants, which don't fit this frame)
-const heroStrip = designsOf('xyz').find((d) => d.id === 'jarvis')?.variants
-  .filter((v) => v.axes.orientation !== 'vertical')
-  .find((v) => v.axes.colour === 'morado-verde');
-// a device's groups are tabs, one grid at a time. The full-screen tab also lists the designs made for CAM's
-// numbers that come in full screen, each card opening on that version
-const groupDesigns = (device: (typeof DEVICES)[number], g: string) => designsOf(device.id)
-  .map((design) => ({ design, view: g === 'full' && design.group !== 'full' ? 'full' : undefined }))
-  .filter(({ design, view }) => (view ? layoutVariant(design, view) : design.group === g));
-// the colours a screen's cards can all switch to (the Kraken's designs share one palette)
-const sharedColours = (id: (typeof DEVICES)[number]['id']) => {
-  const live = designsOf(id).flatMap((d) => d.variants).filter((v) => v.live).map((v) => v.axes.colour);
-  return AXES.colour.order.filter((c) => live.includes(c));
-};
-const stat = (id: (typeof DEVICES)[number]['id']) => {
-  const c = counts(id);
-  return t(lang, id === 'kraken' ? 'statKraken' : 'statXyz', { designs: c.designs, files: c.files });
-};
+const kraken = deviceById('kraken'), xyz = deviceById('xyz');
+const coolers = designsOf('kraken'), strips = designsOf('xyz');
+// full screen: the designs that are only that, and the ones made for CAM's numbers that also come without them
+const full = coolers.map((design) => ({ design, view: design.group === 'full' ? undefined : 'full' })).filter(({ design, view }) => !view || layoutVariant(design, view));
+// the colours every card can switch to (the cooler designs share one palette)
+const live = coolers.flatMap((d) => d.variants).map((v) => v.axes.colour);
+const colours = AXES.colour.order.filter((c) => live.includes(c));
 ---
 <Layout lang={lang}>
   <script is:inline>
-    // A colour, an order or a square screen chosen earlier in this visit, or a square screen in the address: keep
-    // the cards out of sight, in their place, until Toolbar.astro applies it, instead of showing the usual ones
-    // first. It doesn't wait for the database, and if that script fails they appear anyway.
+    // Something chosen before, or named in the address: keep the cards out of sight, in their place, until Filters.astro
+    // applies it, instead of showing the usual ones first. It doesn't wait for the database, and if that script fails
+    // they appear anyway.
     (function () {
-      var square = /-(square|mini)$/.test(location.hash), restore = square;
+      var restore = location.hash.length > 1;
       try {
-        for (var i = 0; i < sessionStorage.length; i++) {
-          var key = sessionStorage.key(i), value = sessionStorage.getItem(key);
-          if ((/^colour-/.test(key) && value) || (/^sort-/.test(key) && value !== 'featured')) restore = true;
-          if (/^screen-/.test(key) && value !== 'round' && !/-temp$/.test(location.hash)) restore = square = true;
-        }
+        restore = restore || (localStorage.getItem('pst-screen') || 'round') !== 'round' || (sessionStorage.getItem('view-round') || 'full') !== 'full'
+          || !!sessionStorage.getItem('colour-kraken') || (sessionStorage.getItem('sort') || 'featured') !== 'featured';
       } catch (e) { /* storage blocked: nothing to restore */ }
       if (!restore) return;
       var root = document.documentElement;
       root.classList.add('restoring');
-      if (square) root.classList.add('restoring-square');   // no tabs: leave no gap for them
-      setTimeout(function () { root.classList.remove('restoring', 'restoring-square'); }, 1000);
+      setTimeout(function () { root.classList.remove('restoring'); }, 1000);
     })();
   </script>
-  <section class="hero wrap">
-    <div class="copy">
-      <p class="kicker">{t(lang, 'heroKicker')}</p>
-      <h1>{t(lang, 'heroTitle')}</h1>
-      <p class="lead muted">{t(lang, 'heroText')}</p>
-      <div class="ctas">
-        {DEVICES.map((d, i) => <a class={`btn ${i ? 'ghost' : ''}`} href={`#${d.id}`}>{d.short[lang]} <small>{stat(d.id)}</small></a>)}
-      </div>
-    </div>
-    <div class="visual" aria-hidden="true">
-      {heroRound && (
-        <div class="lcd hero-round">
-          {heroRound.live
-            ? <Live src={heroRound.live} poster={heroRound.poster} label="J.A.R.V.I.S." />
-            : <video autoplay muted loop playsinline poster={heroRound.poster}><source src={heroRound.video} type="video/mp4" /></video>}
-          <CamMock layout={heroRound.axes.layout ?? 'dual'} color={camColor(axisValue('colour', heroRound.axes.colour).swatches)} />
-        </div>
-      )}
-      {heroStrip && (
-        <div class="strip hero-strip">
-          <video autoplay muted loop playsinline poster={heroStrip.poster}><source src={heroStrip.video} type="video/mp4" /></video>
-        </div>
-      )}
-    </div>
-  </section>
-
-  {DEVICES.map((device) => (
-    <section id={device.id} class="device wrap">
-      <header class="device-head">
-        <p class="kicker">{device.brands}</p>
-        <h2>{device.name[lang]}</h2>
-        <p class="muted">{t(lang, device.intro)}</p>
-      </header>
-      {device.shape === 'lcd' && <ScreenPicker lang={lang} device={device.id} />}
-      {device.groups ? (
-        <div data-tabs>
-          <div class="tabs" role="tablist" aria-label={device.name[lang]}>
-            {device.groups.map((g, i) => (
-              <button type="button" role="tab" class="tab" id={`tab-${device.id}-${g.id}`} aria-controls={`panel-${device.id}-${g.id}`}
-                      data-key={`${device.id}-${g.id}`}
-                      aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                <span>{t(lang, g.tag)}</span> <small>{groupDesigns(device, g.id).length}</small>
-              </button>
-            ))}
-          </div>
-          <Toolbar lang={lang} device={device.id} colours={sharedColours(device.id)} />
-          {device.groups.map((g, i) => (
-            <div class="group" role="tabpanel" id={`panel-${device.id}-${g.id}`} aria-labelledby={`tab-${device.id}-${g.id}`} hidden={i !== 0}>
-              <p class="muted" data-for-screen="round">{t(lang, g.text)}</p>
-              {g.id === 'full' && <p class="muted" data-for-screen="square mini" hidden>{t(lang, 'squareText')}</p>}
-              <div class={`grid grid-${device.shape}`}>
-                {groupDesigns(device, g.id).map(({ design, view }) => <Card lang={lang} design={design} device={device} view={view} home />)}
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <>
-          <Toolbar lang={lang} device={device.id} colours={sharedColours(device.id)} />
-          <div class={`grid grid-${device.shape}`}>{designsOf(device.id).map((d) => <Card lang={lang} design={d} device={device} home />)}</div>
-        </>
-      )}
-    </section>
-  ))}
+  <div class="wrap">
+    <header>
+      <h1>{t(lang, 'homeTitle')}</h1>
+      <p>{t(lang, 'homeText')}</p>
+    </header>
+    <ScreenPicker lang={lang} />
+  </div>
+  <Filters lang={lang} colours={colours} />
+  <div class="wrap cards">
+    <div class="grid lcds" data-panel="full">{full.map(({ design, view }) => <Card lang={lang} design={design} device={kraken} view={view} home />)}</div>
+    <div class="grid lcds" data-panel="temp" hidden>{coolers.filter((d) => d.group === 'temp').map((d) => <Card lang={lang} design={d} device={kraken} home />)}</div>
+    <div class="grid strips" data-panel="horizontal" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} home />)}</div>
+    <div class="grid talls" data-panel="vertical" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} view="vertical" home />)}</div>
+  </div>
+  <ScreenFinder lang={lang} />
 </Layout>
 
-<script>
-  // tabs (WAI-ARIA pattern): click or arrow keys switch; #<device>-<group> (e.g. a design page's back link)
-  // opens that tab and scrolls to the section. No element has that id, so the browser doesn't scroll on its own.
-  // Square screens only have full-screen designs: with one chosen (Toolbar.astro) there is one grid, without tabs
-  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
-    const section = root.closest('section')!;
-    const list = root.querySelector<HTMLElement>('[role=tablist]')!;
-    const select = (tab: HTMLButtonElement, focus = false) => {
-      for (const x of tabs) {
-        const on = x === tab;
-        x.setAttribute('aria-selected', String(on));
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
-      }
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => { select(tab); history.replaceState(null, '', `#${tab.dataset.key}`); });
-      tab.addEventListener('keydown', (e) => {
-        const j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -2;
-        if (j === -2) return;
-        e.preventDefault();
-        const next = tabs[(j + tabs.length) % tabs.length];
-        select(next, true);
-        history.replaceState(null, '', `#${next.dataset.key}`);
-      });
-    });
-    const followScreen = () => {
-      const square = (section.dataset.screen ?? 'round') !== 'round';
-      list.hidden = square;
-      if (square) select(tabs[0]);
-    };
-    const fromHash = () => {
-      const tab = tabs.find((x) => `#${x.dataset.key}` === location.hash);
-      if (tab) select(tab);
-      followScreen();
-      if (tab || new RegExp(`^#${section.id}-(square|mini)$`).test(location.hash)) section.scrollIntoView();
-    };
-    section.addEventListener('screen', followScreen);
-    fromHash();
-    addEventListener('hashchange', fromHash);
-  }
-</script>
-
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 4.5rem 0 3rem; }
-  h1 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 900; text-transform: uppercase; margin: 0.8rem 0 1rem;
-    text-shadow: 0 0 30px rgba(148, 0, 255, 0.45); }
-  .lead { font-size: 1.1rem; max-width: 48ch; margin: 0 0 1.8rem; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .visual { position: relative; padding-bottom: 4.5rem; }
-  .hero-round { width: min(78%, 400px); margin-left: auto; }
-  .hero-strip { position: absolute; left: 0; right: 6%; bottom: 0; }
-
-  .device { padding-top: 5rem; scroll-margin-top: 4rem; }
-  .device-head { max-width: 70ch; margin-bottom: 2rem; }
-  .device-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; text-transform: uppercase; margin: 0.5rem 0 0.8rem; }
-  .device-head p:last-child { margin: 0; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
-  .tab { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.1rem; border: 0; border-radius: 10px; cursor: pointer;
-    background: var(--panel-2); color: var(--muted); font: 700 0.9rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
-    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s; }
-  .tab small { font: 600 0.85rem/1 var(--body); color: var(--dim); letter-spacing: 0; }
-  .tab:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .tab[aria-selected='true'] { color: var(--text); background: rgba(201, 162, 255, 0.16); box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .tab[aria-selected='true'] small { color: var(--accent); }
-  .group { margin-top: 1.2rem; }
-  .group > p { margin: 0 0 1.4rem; max-width: 70ch; }
-  .grid { display: grid; gap: 1.2rem; }
-  :global(.restoring) .grid, :global(.restoring) .tabs, :global(.restoring) .group > p { visibility: hidden; }
-  :global(.restoring-square) .tabs { display: none; }
-  .grid-lcd { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-  .grid-strip { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
-
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; padding-top: 3rem; }
-    .visual { max-width: 560px; }
+  header { padding: 1.7rem 0 1.2rem; }
+  h1 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 900; text-transform: uppercase; text-wrap: balance; }
+  header p { margin: 0.45rem 0 0; color: var(--muted); }
+  .cards { padding-top: 1rem; min-height: 60vh; }
+  :global(.restoring) .cards { visibility: hidden; }
+  @media (max-width: 760px) {
+    header { padding: 1.1rem 0 0.9rem; }
+    header p { font-size: 0.92rem; line-height: 1.45; }
   }
 </style>

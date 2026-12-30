@@ -91,5 +91,6 @@ const { lang, file, files } = Astro.props;
   .now { color: var(--accent); font-weight: 600; }
   .meta { margin-left: auto; font-size: 0.85rem; }
   .note { display: block; }
+  @media (max-width: 760px) { .menu { top: auto; bottom: calc(100% + 0.9rem); } }   /* the button is at the bottom of the window */
   p { margin: 0.3rem 0.8rem 0.4rem; padding-top: 0.55rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--dim); }
 </style>

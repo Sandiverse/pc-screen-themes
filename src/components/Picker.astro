@@ -1,22 +1,21 @@
 ---
-// Big preview + one selector per variant axis (screen, CAM layout, colour, …) + download button, for one design.
-// Choosing a value finds the variant with that value that keeps the most of the other choices; values that
-// don't exist with the current choices are dimmed (still clickable). The URL hash is the variant's key.
-// A vertical XYZ theme switches the frame to a tall strip beside the controls. Kraken designs play live
-// (Live.astro): switching colour, layout or screen changes the running player instead of loading a video.
-// The screen is remembered for the visit: the home page and the other designs open on it too.
-import Swatches from './Swatches.astro';
+// A design's preview beside everything it takes to download it: its name (slot), one selector per variant axis (colour,
+// CAM mode, screen, orientation), the download button and the votes. Choosing a value finds the variant with that value
+// that keeps the most of the other choices; values that don't exist with the current choices are dimmed (still
+// clickable). The URL hash is the variant's key.
+// Kraken designs play live (Live.astro): switching changes the running player instead of loading a video. A horizontal
+// XYZ theme lies across the page, a vertical one stands beside the controls. On phones the download stays at the bottom.
+// The screen is remembered: the home page and the other designs open on it too.
 import CamMock from './CamMock.astro';
-import LayoutIcon from './LayoutIcon.astro';
 import Live from './Live.astro';
 import Votes from './Votes.astro';
 import Versions, { type VersionItem } from './Versions.astro';
-import { downloadUrl, formatSize } from '../config';
-import { t, type Lang } from '../i18n';
+import { TRIED_URL, downloadUrl, formatSize } from '../config';
+import { t, type Lang, type UiKey } from '../i18n';
 import { valuesOf, type Design } from '../data/catalog';
 import { RELEASES, assetName } from '../data/versions';
 import { AXES, axisValue, camColor } from '../data/axes';
-import { SCREENS } from '../data/screens';
+import { SCREENS, type Screen } from '../data/screens';
 import type { Device } from '../data/devices';
 
 interface Props {
@@ -26,26 +25,35 @@ interface Props {
 }
 const { lang, design, device } = Astro.props;
 const first = design.featured;
-const colourOf = (v: typeof first) => camColor(axisValue('colour', v.axes.colour ?? '', design.values).swatches);
+const live = !!first.live;
+const label = (v: typeof first, axis: string) => axisValue(axis, v.axes[axis] ?? '', design.values);
+const colourOf = (v: typeof first) => camColor(label(v, 'colour').swatches);
 const savedAs = (v: typeof first, n = v.versions.length) => assetName(v.file, n, v.versions.length);
 const client = design.variants.map((v) => ({
-  key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, name: savedAs(v), size: formatSize(v.bytes),
-  url: downloadUrl(v.file), release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical',
+  key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, name: savedAs(v), size: formatSize(v.bytes, lang),
+  url: downloadUrl(v.file), release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical', colour: label(v, 'colour').label[lang],
 }));
 const day = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
 // the files that have older versions, for the download button's menu
 const versions: Record<string, VersionItem[]> = Object.fromEntries(design.variants.filter((v) => v.versions.length > 1).map((v) =>
   [v.file, v.versions.map(({ release, bytes }, i) => ({ n: i + 1, release, date: day.format(new Date(RELEASES[release].date)),
-    size: formatSize(bytes), url: downloadUrl(v.file, i + 1), name: savedAs(v, i + 1), note: RELEASES[release].note?.[lang] })).reverse()]));
+    size: formatSize(bytes, lang), url: downloadUrl(v.file, i + 1), name: savedAs(v, i + 1), note: RELEASES[release].note?.[lang] })).reverse()]));
 const tall = first.axes.orientation === 'vertical';
 const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : [];
+const HINT: Record<string, UiKey> = { full: 'modeFull', dual: 'modeDual', single: 'modeSingle', triple: 'modeTriple' };
+const hasScreens = design.axes.includes('screen');
+// the full screen first: it's the one without conditions
+const values = (axis: string) => valuesOf(design, axis).sort((a, b) => (axis === 'layout' ? Number(b.value === 'full') - Number(a.value === 'full') : 0));
+const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'untestedScreen'));
 ---
-<div class={`picker ${device.shape}-picker${tall ? ' is-tall' : ''}`} data-picker data-device={device.id} data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
-     data-colour-means={design.wasFull ? 'full' : undefined}>
+<div class:list={['picker', `for-${device.shape}`, { 'is-tall': tall }]} data-picker data-first={first.key} data-file={first.file} data-variants={JSON.stringify(client)}
+     data-colour-means={design.wasFull ? 'full' : undefined} data-shared={t(lang, 'shareCopied')} data-title={design.name[lang]}>
+  <div class="head"><slot /></div>
+
   <div class="stage">
     <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
-      {first.live ? (
-        <Live src={first.live} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} />
+      {live ? (
+        <Live src={first.live!} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} />
       ) : (
         <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
                aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>
@@ -54,65 +62,78 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       )}
       {design.cam && <CamMock layout={first.axes.layout} layouts={layouts} color={colourOf(first)} />}
     </div>
-    {first.live && (
-      <p class="live-note"><i aria-hidden="true"></i><span><b>{t(lang, 'liveTitle')}.</b> {t(lang, 'liveNote')}{' '}
-        {design.axes.includes('screen') && <span data-for-screen="mini" hidden>{t(lang, 'liveMini')}</span>}</span></p>
-    )}
+    <div class="under">
+      <button type="button" class="icon" data-pause data-play={t(lang, 'play')} data-stop={t(lang, 'pause')}>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="bars" d="M6 4h4v16H6zM14 4h4v16h-4z" /><path class="arrow" d="M7 4l13 8-13 8z" /></svg>
+        <span>{t(lang, 'pause')}</span>
+      </button>
+      {design.cam && (
+        <button type="button" class="icon" data-cam-toggle aria-pressed="true" hidden={first.axes.layout === 'full'} data-show={t(lang, 'camShow')} data-hide={t(lang, 'camHide')}>{t(lang, 'camHide')}</button>
+      )}
+      {hasScreens && <p data-for-screen="mini" hidden>{t(lang, 'liveMini')}</p>}
+      {design.fields && <p>{t(lang, 'sampleNote')}</p>}
+    </div>
   </div>
 
   <div class="controls">
-    {design.axes.map((axis) => (
-      <div class="choices" role="group" aria-label={AXES[axis]?.label[lang] ?? axis} data-group={axis}>
-        <span class="label">{AXES[axis]?.label[lang] ?? axis}</span>
-        {valuesOf(design, axis).map(({ value, info }, i, all) => (
-          <>
-            {/* two-colour themes start on their own row, after the single colours */}
-            {axis === 'colour' && i > 0 && info.swatches?.length === 2 && all[i - 1].info.swatches?.length === 1 && <span class="break" />}
-            <button type="button" class="choice" data-axis={axis} data-value={value}
-                    aria-pressed={first.axes[axis] === value ? 'true' : 'false'}>
-              {info.swatches && <Swatches colors={info.swatches} size={13} />}
-              {info.icon && <LayoutIcon icon={info.icon} size={16} />}
-              <span>{info.label[lang]}</span>
-            </button>
-          </>
-        ))}
-        {AXES[axis]?.hint && <p class="hint">{AXES[axis].hint![lang]}</p>}
-        {axis === 'screen' && SCREENS.map((s) => <p class="hint fits" data-for-screen={s.id} hidden={s.id !== 'round'}>{s.fits[lang]}</p>)}
-        {axis === 'layout' && design.cam && (
-          <p class="hint">
-            {/* the dark area for CAM's numbers is in the GIF itself; say so, and point to the way without it */}
-            {t(lang, 'camDark')}{' '}
-            {layouts.includes('full') && t(lang, 'camDarkFull')}
-          </p>
-        )}
-        {axis === 'layout' && design.cam && (
-          <label class="switch" hidden={first.axes.layout === 'full'}>
-            <input type="checkbox" checked data-cam-toggle />
-            <span>{t(lang, 'camToggle')}</span>
-          </label>
-        )}
-      </div>
-    ))}
+    {design.axes.map((axis) => {
+      const all = values(axis), dots = axis === 'colour' && all.length > 4;
+      return (
+        <div class="row" role="group" aria-label={AXES[axis]?.label[lang] ?? axis} data-group={axis}>
+          <span class="label">{AXES[axis]?.label[lang] ?? axis}{dots && <>: <b data-out="colour">{label(first, 'colour').label[lang]}</b></>}</span>
+          <div class={dots ? 'dots ten' : 'seg'}>
+            {all.map(({ value, info }, i) => {
+              const pair = info.swatches?.length === 2 && all[i - 1]?.info.swatches?.length === 1;   // two-colour themes: a row of their own
+              return (
+                <button type="button" class:list={[{ dot: dots, pair: dots && pair }]} data-axis={axis} data-value={value} aria-pressed={first.axes[axis] === value ? 'true' : 'false'}
+                        aria-label={dots ? info.label[lang] : undefined} title={dots ? info.label[lang] : undefined}
+                        style={dots ? `--a:${info.swatches![0]};--b:${info.swatches!.at(-1)}` : undefined}>{dots ? <i /> : info.label[lang]}</button>
+              );
+            })}
+          </div>
+          {axis === 'layout' && layouts.map((l) => <p class="hint" data-for-layout={l} hidden={l !== first.axes.layout}>{t(lang, HINT[l])}</p>)}
+          {axis === 'screen' && SCREENS.map((s) => (
+            <p class="hint" data-for-screen={s.id} hidden={s.id !== 'round'}>{status(s)} <button type="button" class="link" data-find-screen>{t(lang, 'screenWhich')}</button></p>
+          ))}
+        </div>
+      );
+    })}
+    {live && !hasScreens && <p class="hint row">{t(lang, 'roundOnly')} {status(SCREENS[0])}</p>}
 
-    <div class="get">
-      <a class="btn download" data-download href={downloadUrl(first.file)} download={savedAs(first)} data-release={first.release}>
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
-        <span>
-          {t(lang, device.download)}
-          <small><span data-out="file">{savedAs(first)}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes)}</span></span></small>
-        </span>
-      </a>
-      {Object.keys(versions).length > 0 && <Versions lang={lang} file={first.file} files={versions} />}
+    {/* on phones this stays at the bottom of the window */}
+    <div class="dock">
+      <div class="next" data-next hidden role="status">
+        <button type="button" class="link" data-next-close>{t(lang, 'close')}</button>
+        <b data-next-title>{device.id === 'xyz' && t(lang, 'nextXyz')}</b>
+        <div data-next-steps>{device.id === 'xyz' && <ol>{t(lang, 'nextXyzSteps').split('|').map((s) => <li>{s}</li>)}</ol>}</div>
+      </div>
+      <div class="get">
+        <a class="btn download" data-download href={downloadUrl(first.file)} download={savedAs(first)} data-release={first.release}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+          <span>
+            {t(lang, device.download)}
+            {/* which file exactly; phones have room for its colour only */}
+            <small><span class="file" data-out="file">{savedAs(first)}</span><span class="look" data-out="look">{label(first, 'colour').label[lang]}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes, lang)}</span></span></small>
+          </span>
+        </a>
+        {Object.keys(versions).length > 0 && <Versions lang={lang} file={first.file} files={versions} />}
+        <button type="button" class="icon share" data-share aria-label={t(lang, 'shareLabel')}>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
+          <span class="wide">{t(lang, 'share')}</span><span class="narrow">{t(lang, 'shareToPc')}</span>
+        </button>
+      </div>
     </div>
     <Votes lang={lang} file={first.file} design={`${design.device}/${design.id}`} several={design.variants.length > 1} />
+    <p class="tried">{t(lang, 'triedAsk')} <a href={TRIED_URL} data-tried data-base={TRIED_URL} target="_blank" rel="noopener">{t(lang, live ? 'triedCooler' : 'triedScreen')}</a></p>
   </div>
 </div>
 
 <script>
   import { dress, followPlayers } from '../lib/cards';
-  import { recall, remember } from '../lib/visit';
+  import { toast } from '../lib/toast';
+  import { recallScreen, rememberScreen } from '../lib/visit';
 
-  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; name: string; size: string; url: string; release: string; cam: string; tall: boolean };
+  type V = { key: string; axes: Record<string, string>; video: string; live: string; poster: string; file: string; name: string; size: string; url: string; release: string; cam: string; tall: boolean; colour: string };
   for (const root of document.querySelectorAll<HTMLElement>('[data-picker]')) {
     const variants: V[] = JSON.parse(root.dataset.variants!);
     const video = root.querySelector<HTMLVideoElement>('video[data-main]');
@@ -120,22 +141,40 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
     const livePoster = root.querySelector<HTMLImageElement>('img[data-live-poster]');
     const frame = root.querySelector<HTMLElement>('[data-frame]')!;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-axis]')];
-    const link = root.querySelector<HTMLAnchorElement>('a[data-download]');
-    const size = root.querySelector<HTMLElement>('[data-out="size"]');
-    const file = root.querySelector<HTMLElement>('[data-out="file"]');
+    const link = root.querySelector<HTMLAnchorElement>('a[data-download]')!;
+    const outs = (k: string, text: string) => { for (const e of root.querySelectorAll<HTMLElement>(`[data-out="${k}"]`)) e.textContent = text; };
     const cam = root.querySelector<HTMLElement>('[data-cam-layer]');
-    const camToggle = root.querySelector<HTMLInputElement>('[data-cam-toggle]');
-    const camSwitch = camToggle?.closest('label');
-    camToggle?.addEventListener('change', () => cam?.classList.toggle('off', !camToggle.checked));
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce && video) { video.pause(); video.controls = true; }
+    const tried = root.querySelector<HTMLAnchorElement>('[data-tried]')!;
     let cur = variants.find((v) => v.key === root.dataset.first) ?? variants[0];
-    const screenKey = `screen-${root.dataset.device}`;
-    const screenOf = (v: V) => v.axes.screen ?? 'round';
+    const screenOf = (v: V) => v.axes.screen ?? (video ? 'xyz' : 'round');
     // the square designs under the page follow the chosen square screen
     const more = [...document.querySelectorAll<HTMLAnchorElement>('[data-more-square] [data-looks]')];
     followPlayers(more);
-    // what the live player is showing: its URL's design, colour, layout and screen, then whatever we last asked for
+
+    // ── under the preview: pause, and CAM's sample numbers ──
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    let paused = false;
+    const tell = () => live?.dataset.ready && live.contentWindow!.postMessage({ play: !paused }, location.origin);
+    const setPaused = (to: boolean) => {
+      paused = to;
+      pause.classList.toggle('paused', paused);
+      pause.querySelector('span')!.textContent = paused ? pause.dataset.play! : pause.dataset.stop!;
+      if (video) { if (paused) video.pause(); else video.play().catch(() => {}); }
+      tell();
+    };
+    pause.addEventListener('click', () => setPaused(!paused));
+    if (reduce) { if (live) pause.hidden = true; else setPaused(true); }   // the live player never moves then
+    const camToggle = root.querySelector<HTMLButtonElement>('[data-cam-toggle]');
+    camToggle?.addEventListener('click', () => {
+      const on = camToggle.getAttribute('aria-pressed') !== 'true';
+      camToggle.setAttribute('aria-pressed', String(on));
+      camToggle.textContent = on ? camToggle.dataset.hide! : camToggle.dataset.show!;
+      cam?.classList.toggle('off', !on);
+    });
+
+    // ── the live player ──
+    // what it is showing: its URL's design, colour, layout and screen, then whatever we last asked for
     const player = (v: V) => { const q = new URLSearchParams(v.live.split('?')[1]); return { design: q.get('design'), theme: q.get('theme'), cam: q.get('cam'), screen: q.get('screen') ?? 'round' }; };
     const playing = player(cur);
     const syncLive = () => {
@@ -160,8 +199,10 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       if (!live || e.origin !== location.origin || e.source !== live.contentWindow || e.data?.ready !== true) return;
       live.dataset.ready = '1';
       syncLive();
+      if (paused) tell();
     });
 
+    // ── the choice ──
     const matches = (v: V, want: Record<string, string>) => Object.keys(want).filter((a) => v.axes[a] === want[a]).length;
     let roundLayout: string | undefined;   // the CAM layout to come back to from a square screen
     const show = (v: V, updateHash: boolean) => {
@@ -182,42 +223,52 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       frame.dataset.screen = screen;
       const layouts = root.querySelector<HTMLElement>('[data-group="layout"]');
       if (layouts) layouts.hidden = screen !== 'round';
+      for (const e of document.querySelectorAll<HTMLElement>('[data-for-layout]')) e.hidden = e.dataset.forLayout !== v.axes.layout;
       if (changed && video) {
         video.poster = v.poster;
         video.querySelector('source')!.src = v.video;
         video.load();
-        if (!reduce) video.play().catch(() => {});
+        if (!paused) video.play().catch(() => {});
       }
       if (changed && live) {
         if (livePoster && !live.dataset.ready) livePoster.src = v.poster;
         syncLive();
       }
-      if (link) { link.href = v.url; link.download = v.name; link.dataset.release = v.release; }
-      if (size) size.textContent = v.size;
-      if (file) file.textContent = v.name;
-      if (camSwitch) camSwitch.hidden = v.axes.layout === 'full';   // full screen: no CAM numbers to show
+      link.href = v.url; link.download = v.name; link.dataset.release = v.release;
+      outs('size', v.size); outs('file', v.name); outs('look', v.colour); outs('colour', v.colour);
+      tried.href = `${tried.dataset.base}&theme=${encodeURIComponent(v.name)}`;
+      if (camToggle) camToggle.hidden = v.axes.layout === 'full';   // full screen: no CAM numbers to show
       if (cam) {
         cam.style.setProperty('--cam', v.cam);
         for (const s of cam.querySelectorAll<SVGElement>('[data-cam-layout]')) s.classList.toggle('on', s.dataset.camLayout === v.axes.layout);
       }
       // the page around it (pages/[lang]/[device]/[id].astro): what is said about each screen, the other square designs,
-      // its description, and the home-page tab Back goes to
+      // its description, and the part of the home page Back goes to
       if (v.axes.screen) {
         for (const e of document.querySelectorAll<HTMLElement>('[data-for-screen]')) e.hidden = !e.dataset.forScreen!.split(' ').includes(screen);
         for (const c of more) if (screen !== 'round') dress(c, screen);
-        if (updateHash || location.hash.length > 1) remember(screenKey, screen);
       }
+      if (updateHash || location.hash.length > 1) rememberScreen(screen);
       for (const e of document.querySelectorAll<HTMLElement>('[data-for-full]')) e.hidden = (e.dataset.forFull === 'yes') !== (v.axes.layout === 'full');
       root.dataset.file = v.file;
-      root.dispatchEvent(new Event('variant'));   // Votes.astro and Versions.astro follow the choice
+      root.dataset.screen = screen;
+      root.dispatchEvent(new Event('variant'));   // Votes.astro, Versions.astro and the install steps follow the choice
       if (updateHash) history.replaceState(null, '', `#${v.key}`);
     };
-    for (const b of buttons) b.addEventListener('click', () => {
-      const want = { ...cur.axes, [b.dataset.axis!]: b.dataset.value! };
-      if (b.dataset.axis === 'screen' && b.dataset.value === 'round' && screenOf(cur) !== 'round' && roundLayout) want.layout = roundLayout;
-      const pool = variants.filter((v) => v.axes[b.dataset.axis!] === b.dataset.value);
-      const best = pool.reduce((a, v) => (matches(v, want) > matches(a, want) ? v : a), pool[0]);
-      if (best) show(best, true);
+    const choose = (axis: string, value: string) => {
+      const want = { ...cur.axes, [axis]: value };
+      if (axis === 'screen' && value === 'round' && screenOf(cur) !== 'round' && roundLayout) want.layout = roundLayout;
+      const pool = variants.filter((v) => v.axes[axis] === value);
+      if (pool.length) show(pool.reduce((a, v) => (matches(v, want) > matches(a, want) ? v : a), pool[0]), true);
+      return pool.length > 0;
+    };
+    for (const b of buttons) b.addEventListener('click', () => choose(b.dataset.axis!, b.dataset.value!));
+    // found by model: here if the design has that screen, else its designs on the home page
+    document.addEventListener('screen-pick', (e) => {
+      const to = (e as CustomEvent<string>).detail;
+      if (to === screenOf(cur) || choose('screen', to)) return;
+      rememberScreen(to);
+      location.href = `/${document.documentElement.lang}/#${to === 'xyz' ? 'xyz' : to === 'round' ? 'kraken-full' : `kraken-${to}`}`;
     });
     // #<key>, or an older link that only named the colour (#morado-verde)
     const fromHash = () => {
@@ -225,10 +276,32 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
       const means = root.dataset.colourMeans;
       return h ? (variants.find((v) => v.key === h) ?? variants.find((v) => v.axes.colour === h && (!means || v.axes.layout === means))) : undefined;
     };
-    // no variant in the address: the usual one, on the screen chosen earlier in this visit
-    const known = recall(screenKey);
-    show(fromHash() ?? variants.find((v) => known && v.axes.screen === known && known !== 'round' && v.axes.colour === cur.axes.colour) ?? cur, false);
+    // no variant in the address: the usual one, on the screen this visitor has
+    const mine = recallScreen();
+    show(fromHash() ?? variants.find((v) => mine !== 'round' && v.axes.screen === mine && v.axes.colour === cur.axes.colour) ?? cur, false);
     addEventListener('hashchange', () => { const v = fromHash(); if (v) show(v, false); });
+
+    // ── after downloading: the next step, in the app of the chosen screen (the install steps on this page) ──
+    const next = root.querySelector<HTMLElement>('[data-next]')!;
+    link.addEventListener('click', () => {
+      const app = document.querySelector<HTMLElement>('[data-app-panel]:not([hidden])');
+      if (app) {
+        next.querySelector('[data-next-title]')!.textContent = app.dataset.next!;
+        next.querySelector('[data-next-steps]')!.replaceChildren(app.querySelector('ol')!.cloneNode(true));
+      }
+      next.hidden = false;
+    });
+    next.querySelector('[data-next-close]')!.addEventListener('click', () => { next.hidden = true; });
+
+    // ── share: the system's menu on phones, else the link to this exact variant ──
+    root.querySelector('[data-share]')!.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}#${cur.key}`;
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title: root.dataset.title, url }); } catch { /* closed without sharing */ }
+        return;
+      }
+      try { await navigator.clipboard.writeText(url); toast(root.dataset.shared!); } catch { prompt(root.dataset.title, url); }
+    });
   }
   // the page may have been waiting for the variant in its address; settle the buttons first, so they don't fade in
   void document.documentElement.offsetWidth;
@@ -236,65 +309,78 @@ const layouts = design.cam ? valuesOf(design, 'layout').map((l) => l.value) : []
 </script>
 
 <style>
-  .picker { display: grid; gap: 2rem; align-items: center; }
+  .picker { display: grid; align-items: start; }
   :global(.restoring) .picker { visibility: hidden; }
-  :global(.restoring) .choice { transition: none; }
-  .lcd-picker { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); }
-  .lcd-picker .lcd { width: 100%; }
-  @media (min-width: 821px) {   /* the controls are taller than the screen: keep the preview in sight while choosing */
-    .lcd-picker { align-items: start; }
-    .lcd-picker .stage { position: sticky; top: 5.5rem; padding: 0.6rem; }
-  }
-  .strip-picker .stage { display: contents; }
-  .live-note { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; margin: 1.7rem 0 0; font-size: 0.95rem; color: var(--muted); }
-  .live-note b { color: var(--text); font-weight: 600; }
-  .live-note i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: live 2s ease-in-out infinite; }
-  @keyframes live { 50% { opacity: 0.25; } }
-  @media (prefers-reduced-motion: reduce) { .live-note i { animation: none; } }
-  .strip-picker .strip { width: 100%; }
-  .strip-picker.is-tall { grid-template-columns: auto minmax(0, 1fr); gap: 3rem; align-items: start; }
-  .strip-picker.is-tall .strip { width: auto; height: min(78vh, 880px); }
-  .strip-picker.is-tall .controls { position: sticky; top: 6rem; padding-top: 1rem; }
-  .controls { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
-  .choices { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-  .label { width: 100%; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
-  .hint { width: 100%; margin: 0; font-size: 0.82rem; color: var(--dim); }
-  .fits { max-width: 62ch; font-size: 0.88rem; color: var(--muted); }
-  .break { flex-basis: 100%; height: 0; }
-  .choice { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.85rem; border-radius: 10px;
-    border: 0; cursor: pointer; background: var(--panel-2); color: var(--muted); font: 0.88rem/1 var(--body);
-    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s, color 0.15s, opacity 0.15s; }
-  .choice:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-  .choice[aria-pressed='true'] { color: var(--text); background: rgba(201, 162, 255, 0.16); box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .choice.unavailable { opacity: 0.45; }
-  /* two lines: what it does, then exactly which file. One width for every variant, with or without the versions
-     menu at its right end (Versions.astro), so it doesn't jump between them */
-  .get { position: relative; display: flex; width: min(100%, 26rem); }
+  .head { grid-area: head; min-width: 0; }
+  .stage { grid-area: stage; min-width: 0; padding: 8px; }
+  .controls { grid-area: controls; min-width: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin-top: 1.3rem; color: var(--muted); font-size: 0.86rem; }
+  .under p { margin: 0; }
+  .arrow, .paused .bars { display: none; }
+  .paused .arrow { display: inline; }
+
+  .row { margin: 1.05rem 0 0; }
+  .label { display: block; margin-bottom: 0.45rem; color: var(--muted); font-size: 0.88rem; }
+  .label b { color: var(--text); font-weight: 600; }
+  .hint { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.86rem; }
+  .dots { margin-left: -8px; max-width: 370px; }
+  .unavailable { opacity: 0.45; }
+
+  .dock { max-width: 34rem; margin-top: 1.3rem; display: flex; flex-direction: column-reverse; }
+  .get { position: relative; display: flex; }
+  .download { flex: 1; min-width: 0; min-height: 58px; justify-content: center; gap: 0.9rem; padding: 0.6rem 1rem; font-size: 0.95rem; }
   .get:has([data-versions-toggle]:not([hidden])) .download { border-radius: 10px 0 0 10px; }
-  .download { flex: 1; min-width: 0; gap: 0.9rem; padding: 0.75rem 1.1rem; text-align: left; font-size: 0.95rem; }
   .download svg { flex: none; }
   .download > span { min-width: 0; line-height: 1.25; }
-  .download small { display: block; margin-top: 0.25rem; overflow-wrap: anywhere; }
+  .download small { display: block; margin-top: 0.2rem; overflow-wrap: anywhere; }
   .size { white-space: nowrap; }
-  .switch[hidden] { display: none; }
-  .switch { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; color: var(--muted); }
-  .switch input { appearance: none; width: 38px; height: 22px; border-radius: 11px; margin: 0; cursor: pointer; position: relative;
-    background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background 0.2s; }
-  .switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--dim); transition: transform 0.2s, background 0.2s; }
-  .switch input:checked { background: rgba(201, 162, 255, 0.25); box-shadow: inset 0 0 0 1px var(--accent); }
-  .switch input:checked::after { transform: translateX(16px); background: var(--accent); }
-  @media (max-width: 440px) {
-    .download { gap: 0.7rem; padding-inline: 0.9rem; }
-    .download small { font-size: 0.8rem; }
+  .look, .narrow { display: none; }
+  .share { min-height: 58px; margin-left: 0.6rem; padding: 0 1rem; color: var(--text); }
+  .next { position: relative; margin-top: 0.9rem; padding: 0.9rem 1.1rem; border-radius: 12px; font-size: 0.92rem;
+    background: #1b1530; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .next > b { display: block; margin-bottom: 0.3rem; padding-right: 4rem; }
+  .next > .link { position: absolute; top: 0.9rem; right: 1.1rem; font-size: 0.86rem; }
+  .next :global(ol) { margin: 0; padding-left: 1.2rem; }
+  .tried { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+  @media (min-width: 761px) {
+    /* a cooler's LCD, or a strip standing up: the preview at the left, in sight while choosing */
+    .picker { grid-template: 'stage head' auto 'stage controls' 1fr / minmax(0, 440px) minmax(0, 1fr); column-gap: 3rem; }
+    .stage { position: sticky; top: 74px; }
+    /* a strip across the page: name and controls above it */
+    .for-strip:not(.is-tall) { grid-template: 'head controls' auto 'stage stage' auto / minmax(0, 1fr) minmax(0, 30rem); gap: 1.2rem 3rem; }
+    .for-strip:not(.is-tall) .stage { position: static; }
+    .for-strip:not(.is-tall) .controls > :first-child { margin-top: 0; }
+    .for-strip:not(.is-tall) .dock { margin-top: 0.9rem; }
+    .for-strip:not(.is-tall) .under { justify-content: flex-start; margin-top: 1rem; }
+    .for-strip.is-tall { grid-template-columns: auto minmax(0, 1fr); }
+    .for-strip.is-tall .under { width: 0; min-width: 100%; text-align: center; }   /* as wide as the strip, not as its note */
+    .is-tall .stage > .strip { height: min(74vh, 760px); }
   }
-  @media (max-width: 820px) {
-    .lcd-picker { grid-template-columns: 1fr; justify-items: center; }
-    .lcd-picker .stage { width: 100%; max-width: 420px; }
-    .strip-picker.is-tall { grid-template-columns: 1fr; justify-items: center; }
-    .strip-picker.is-tall .strip { height: min(70vh, 640px); }
-    .strip-picker.is-tall .controls { position: static; padding-top: 0; }
-    .controls { align-items: center; text-align: center; }
-    .choices { justify-content: center; }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .for-lcd { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 2rem; }
+    .for-strip:not(.is-tall) { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: 2rem; }
+    .share .wide { display: none; }
+  }
+  @media (max-width: 760px) {
+    .picker { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
+    .stage { width: 100%; margin: 0 auto; }
+    .for-lcd > .stage { max-width: 330px; }
+    .is-tall .stage > .strip { height: 440px; margin: 0 auto; }
+    .controls > :first-child { margin-top: 0; }
+    .seg { display: flex; }
+    .seg button { flex: 1; padding: 0 0.4rem; font-size: 0.84rem; }
+    .dots { max-width: none; margin: 0 -4px; }
+    .dots .dot { height: 42px; }
+    .dots .dot i { width: 26px; height: 26px; }
+    .dock { position: fixed; inset: auto 0 0; z-index: 60; max-width: none; margin: 0; padding: 0.7rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+      background: rgba(13, 10, 24, 0.97); border-top: 1px solid var(--line-strong); }
+    .dock { flex-direction: column; }
+    .next { margin: 0 0 0.7rem; }
+    .under { text-align: center; }
+    .download { min-height: 52px; padding: 0.5rem 0.7rem; gap: 0.7rem; font-size: 0.9rem; }
+    .share { min-height: 52px; padding: 0 0.8rem; }
+    .file, .wide { display: none; }
+    .look, .narrow { display: inline; }
   }
 </style>

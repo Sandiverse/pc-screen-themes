@@ -1,0 +1,59 @@
+---
+// "Find it by model": a dialog with every model and its screen (data/screens.ts). Any [data-find-screen] button opens it;
+// choosing one sends a 'screen-pick' event with the screen, which the page applies (Filters.astro, Picker.astro).
+import { MODELS, screenById } from '../data/screens';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<dialog data-finder aria-labelledby="finder-title">
+  <div class="dialog-head">
+    <div><h2 id="finder-title">{t(lang, 'finderTitle')}</h2><button type="button" class="icon" data-close>{t(lang, 'close')}</button></div>
+    <input type="search" name="model" autocomplete="off" spellcheck="false" placeholder={t(lang, 'finderHint')} aria-label={t(lang, 'finderLabel')} />
+  </div>
+  <ul>
+    {MODELS.map((m) => (
+      <li>
+        <button type="button" data-model={m.screen}>
+          <i class={`shape ${m.screen}`} aria-hidden="true"></i>
+          <span>{m.name}<small>{screenById(m.screen).name[lang]} · {m.lcd}{m.tested ? <b> · ✓ {t(lang, 'tested')}</b> : ` · ${t(lang, 'untested')}`}</small></span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p hidden data-none>{t(lang, 'finderNone')}</p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-finder]');
+  if (dialog) {
+    const input = dialog.querySelector('input')!;
+    const rows = [...dialog.querySelectorAll('li')];
+    const filter = () => {
+      const words = input.value.toLowerCase().split(/\s+/);
+      for (const row of rows) row.hidden = !words.every((w) => row.textContent!.toLowerCase().includes(w));
+      dialog.querySelector<HTMLElement>('[data-none]')!.hidden = rows.some((r) => !r.hidden);
+    };
+    input.addEventListener('input', filter);
+    document.addEventListener('click', (e) => {
+      const at = e.target as Element;
+      if (at.closest('[data-find-screen]')) { input.value = ''; filter(); dialog.showModal(); return; }
+      if (at === dialog || at.closest('[data-finder] [data-close]')) { dialog.close(); return; }
+      const model = at.closest<HTMLElement>('[data-model]');
+      if (model) { dialog.close(); document.dispatchEvent(new CustomEvent('screen-pick', { detail: model.dataset.model })); }
+    });
+  }
+</script>
+
+<style>
+  input { width: 100%; min-height: 44px; margin-top: 0.8rem; padding: 0 0.9rem; border: 0; border-radius: 10px; background: #0b0814; color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line-strong); }
+  ul { list-style: none; margin: 0; padding: 0 0.6rem 0.8rem; }
+  li button { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 0.8rem; align-items: center; width: 100%; padding: 0.5rem 0.6rem; border: 0;
+    border-radius: 10px; background: none; color: var(--text); text-align: left; cursor: pointer; }
+  li button:hover { background: rgba(201, 162, 255, 0.12); }
+  small { display: block; color: var(--muted); font-size: 0.84rem; }
+  small b { color: var(--text); font-weight: 600; }
+  p { margin: 0; padding: 0.6rem 1.2rem 1.3rem; color: var(--muted); }
+</style>
