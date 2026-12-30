@@ -3,6 +3,7 @@
 // Filters.astro shows the one that goes with the choice.
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
+import CoolerLinks from '../../components/CoolerLinks.astro';
 import Filters from '../../components/Filters.astro';
 import ScreenFinder from '../../components/ScreenFinder.astro';
 import ScreenPicker from '../../components/ScreenPicker.astro';
@@ -24,7 +25,7 @@ const full = coolers.map((design) => ({ design, view: design.group === 'full' ? 
 const live = coolers.flatMap((d) => d.variants).map((v) => v.axes.colour);
 const colours = AXES.colour.order.filter((c) => live.includes(c));
 ---
-<Layout lang={lang}>
+<Layout lang={lang} title={t(lang, 'metaTitle')} data={[{ '@type': 'WebSite', name: t(lang, 'siteName'), url: new URL('/', Astro.site).href, inLanguage: lang, description: t(lang, 'metaDescription') }]}>
   <script is:inline>
     // Something chosen before, or named in the address: keep the cards out of sight, in their place, until Filters.astro
     // applies it, instead of showing the usual ones first. It doesn't wait for the database, and if that script fails
@@ -50,11 +51,12 @@ const colours = AXES.colour.order.filter((c) => live.includes(c));
   </div>
   <Filters lang={lang} colours={colours} />
   <div class="wrap cards">
-    <div class="grid lcds" data-panel="full">{full.map(({ design, view }) => <Card lang={lang} design={design} device={kraken} view={view} home />)}</div>
+    <div class="grid lcds" data-panel="full">{full.map(({ design, view }, i) => <Card lang={lang} design={design} device={kraken} view={view} first={i < 4} home />)}</div>
     <div class="grid lcds" data-panel="temp" hidden>{coolers.filter((d) => d.group === 'temp').map((d) => <Card lang={lang} design={d} device={kraken} home />)}</div>
     <div class="grid strips" data-panel="horizontal" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} home />)}</div>
     <div class="grid talls" data-panel="vertical" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} view="vertical" home />)}</div>
   </div>
+  <div class="wrap"><CoolerLinks lang={lang} tiles /></div>
   <ScreenFinder lang={lang} />
 </Layout>
 
@@ -62,7 +64,7 @@ const colours = AXES.colour.order.filter((c) => live.includes(c));
   header { padding: 1.7rem 0 1.2rem; }
   h1 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 900; text-transform: uppercase; text-wrap: balance; }
   header p { margin: 0.45rem 0 0; color: var(--muted); }
-  .cards { padding-top: 1rem; min-height: 60vh; }
+  .cards { padding-top: 1rem; min-height: 60vh; }   /* the height keeps the page still while another set is chosen */
   :global(.restoring) .cards { visibility: hidden; }
   @media (max-width: 760px) {
     header { padding: 1.1rem 0 0.9rem; }

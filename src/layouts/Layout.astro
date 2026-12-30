@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import CoolerLinks from '../components/CoolerLinks.astro';
+import JsonLd from '../components/JsonLd.astro';
 import Logo from '../components/Logo.astro';
 import { IDEA_URL, REPO_URL } from '../config';
 import { NEWS } from '../data/news';
@@ -13,9 +15,10 @@ interface Props {
   /** Path after the language prefix, e.g. 'kraken/jarvis' (for the language switch and hreflang). */
   path?: string;
   image?: string;
+  data?: Record<string, unknown>[]; // structured data (schema.org)
 }
 
-const { lang, title, description = t(lang, 'metaDescription'), path = '', image = '/previews/kraken/og/jarvis.jpg' } = Astro.props;
+const { lang, title, description = t(lang, 'metaDescription'), path = '', image = '/previews/kraken/og/jarvis.jpg', data = [] } = Astro.props;
 const site = t(lang, 'siteName');
 const fullTitle = title ? `${title} · ${site}` : site;
 const other = otherLang(lang);
@@ -40,6 +43,11 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={abs(image)} />
+    <meta property="og:url" content={abs(href(lang, path))} />
+    <meta property="og:site_name" content={site} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content={image.endsWith('.jpg') ? 'summary' : 'summary_large_image'} />
+    {data.map((d) => <JsonLd data={d} />)}
     <meta name="theme-color" content="#07060c" />
     <Analytics />
   </head>
@@ -68,6 +76,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 
     <footer class="foot">
       <div class="wrap">
+        {path && <CoolerLinks lang={lang} />}   {/* the home page has them just above */}
         <p class="links"><a href={REPO_URL} target="_blank" rel="noopener">{t(lang, 'footCode')}</a> <a href={IDEA_URL} target="_blank" rel="noopener">{t(lang, 'footIdea')}</a></p>
         <p>{t(lang, 'disclaimer')}</p>
         <details><summary>{t(lang, 'footMore')}</summary><p>{t(lang, 'privacy')}</p><p>{t(lang, 'fontsCredit')}</p></details>
@@ -155,7 +164,9 @@ const abs = (p: string) => new URL(p, Astro.site).href;
           const io = new IntersectionObserver((entries) => {
             for (const e of entries) want(e.target as HTMLIFrameElement, e.isIntersecting);
           }, { rootMargin: '-30% 0px -30% 0px', threshold: 0.3 });
-          hoverFrames.forEach((f) => io.observe(f));
+          // the page first: players are heavier than their pictures
+          const begin = () => setTimeout(() => hoverFrames.forEach((f) => io.observe(f)), 600);
+          if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
         }
       }
     </script>

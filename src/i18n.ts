@@ -26,6 +26,24 @@ export const ui = {
     es: 'Temas animados gratuitos para las pantallas de coolers AIO, redondas y cuadradas (NZXT Kraken, Corsair, Lian Li, Thermaltake), y la pantalla de monitoreo XYZ VIEW PRO MSD901.',
   },
   skip: { en: 'Skip to content', es: 'Saltar al contenido' },
+  // for search engines (lib/seo.ts)
+  metaTitle: { en: 'Free GIFs for NZXT Kraken and AIO LCD screens', es: 'GIF gratis para NZXT Kraken y coolers con LCD' },
+  metaGif: { en: 'Free animated GIF for NZXT Kraken, Lian Li, Corsair and Thermaltake, in {n} colours.', es: 'GIF animado gratis para NZXT Kraken, Lian Li, Corsair y Thermaltake, en {n} colores.' },
+  metaGifRound: { en: 'Free animated GIF for the NZXT Kraken Elite, in {n} colours.', es: 'GIF animado gratis para el NZXT Kraken Elite, en {n} colores.' },
+  metaXyz: { en: 'Free .vmax theme for the XYZ VIEW PRO MSD901.', es: 'Tema .vmax gratis para XYZ VIEW PRO MSD901.' },
+  metaNews: { en: 'New designs, colours and screens in the gallery of free animated themes for NZXT Kraken, other AIO coolers and the XYZ VIEW PRO MSD901.', es: 'Diseños, colores y pantallas nuevas en la galería de temas animados gratis para NZXT Kraken, otros coolers AIO y la XYZ VIEW PRO MSD901.' },
+  metaInstall: { en: 'How to put a GIF on your cooler’s screen with NZXT CAM, iCUE, L‑Connect 3 or TT RGB PLUS, and a .vmax theme on the XYZ VIEW PRO MSD901, step by step.', es: 'Cómo poner un GIF en la pantalla de tu cooler con NZXT CAM, iCUE, L‑Connect 3 o TT RGB PLUS, y un tema .vmax en la XYZ VIEW PRO MSD901, paso a paso.' },
+  altGif: { en: '{name}, animated GIF: {text}', es: '{name}, GIF animado: {text}' },
+  altTheme: { en: '{name}, animated theme: {text}', es: '{name}, tema animado: {text}' },
+
+  // pages by model (pages/[lang]/[cooler].astro)
+  byModel: { en: 'Themes by model', es: 'Temas por modelo' },
+  modelName: { en: 'Model', es: 'Modelo' },
+  modelScreen: { en: 'Screen', es: 'Pantalla' },
+  modelStatus: { en: 'Status', es: 'Estado' },
+  modelPick: { en: 'Choose a colour and download', es: 'Elegir color y descargar' },
+  modelDesigns: { en: 'Designs', es: 'Diseños' },
+  modelQuestions: { en: 'Questions', es: 'Preguntas' },
 
   // every page (Layout.astro)
   navNews: { en: 'What’s new', es: 'Novedades' },

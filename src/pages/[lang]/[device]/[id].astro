@@ -10,6 +10,7 @@ import { DESIGNS, designsOf, valuesOf, type Design } from '../../../data/catalog
 import { deviceById } from '../../../data/devices';
 import { ALL_SCREENS, SCREENS } from '../../../data/screens';
 import { LANGS, href, t, type Lang } from '../../../i18n';
+import { breadcrumbs, describe } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => DESIGNS.map((design) => ({ params: { lang, device: design.device, id: design.id }, props: { design } })));
@@ -29,9 +30,15 @@ const hasSquare = design.axes.includes('screen');
 const others = designsOf(device.id).filter((d) => d.id !== design.id);
 const more = cooler ? others.filter((d) => d.group === design.group || design.group === 'full').slice(0, 5) : others.slice(0, 2);
 const moreSquare = hasSquare ? others.filter((d) => d.axes.includes('screen')).slice(0, 5) : [];
+const description = describe(design, lang);
+const picture = first.og ?? first.poster;
+const data = [
+  breadcrumbs(Astro.site!, lang, [name, href(lang, `${device.id}/${design.id}`)]),
+  { '@type': 'ImageObject', name, description, contentUrl: new URL(picture, Astro.site).href, isAccessibleForFree: true, inLanguage: lang },
+];
 const screenName = (id: string) => t(lang, 'back', { screen: ALL_SCREENS.find((s) => s.id === id)!.name[lang].toLowerCase() });
 ---
-<Layout lang={lang} title={`${name} · ${device.title[lang]}`} description={design.blurb[lang]} path={`${device.id}/${design.id}`} image={first.og ?? first.poster}>
+<Layout lang={lang} title={`${name} · ${device.title[lang]}`} description={description} path={`${device.id}/${design.id}`} image={picture} data={data}>
   <script is:inline define:vars={{ hasSquare }}>
     // A link to one variant (#morado.full), or a square screen: keep the picker out of sight, in its place, until its
     // script shows that variant instead of the usual one. If the script fails, it appears anyway.

@@ -1,0 +1,89 @@
+---
+// The page of one family of coolers (data/coolers.ts), e.g. /es/lian-li-hydroshift/: its models and screen, the designs
+// drawn for it, how to install them with its app, and the doubts people have with that model.
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import RichText from '../../components/RichText.astro';
+import KrakenSteps from '../../components/install/KrakenSteps.astro';
+import XyzSteps from '../../components/install/XyzSteps.astro';
+import { designsOf, layoutVariant } from '../../data/catalog';
+import { COOLER_PAGES, type CoolerPage } from '../../data/coolers';
+import { deviceById } from '../../data/devices';
+import { MODELS, screenById } from '../../data/screens';
+import { LANGS, fill, href, t, type Lang } from '../../i18n';
+import { breadcrumbs } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => COOLER_PAGES.map((page) => ({ params: { lang, cooler: page.id }, props: { page } })));
+}
+
+interface Props { page: CoolerPage }
+const { page } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const strip = page.screen === 'xyz';
+const device = deviceById(strip ? 'xyz' : 'kraken');
+const all = designsOf(device.id);
+const full = all.filter((d) => strip || d.group === 'full' || layoutVariant(d, 'full'));
+const numbers = { all: all.length, full: full.length, temp: all.filter((d) => d.cam).length, strips: designsOf('xyz').length };
+const models = MODELS.filter((m) => page.models.test(m.name));
+if (!models.length) throw new Error(`coolers.ts: no model matches ${page.id}`);
+const square = page.screen === 'square' || page.screen === 'mini' ? page.screen : undefined;
+const first = full[0];
+const data = [
+  breadcrumbs(Astro.site!, lang, [page.heading[lang], href(lang, page.id)]),
+  { '@type': 'ItemList', name: page.heading[lang], numberOfItems: full.length,
+    itemListElement: full.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name[lang], url: new URL(href(lang, `${device.id}/${d.id}`), Astro.site).href })) },
+];
+---
+<Layout lang={lang} title={page.title[lang]} description={page.description[lang]} path={page.id} image={first.featured.og ?? first.featured.poster} data={data}>
+  <div class="wrap page">
+    <h1>{page.heading[lang]}</h1>
+    <p class="lead"><RichText lang={lang} text={fill(page.intro[lang], numbers)} /></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>{t(lang, 'modelName')}</th><th>{t(lang, 'modelScreen')}</th><th>{t(lang, 'modelStatus')}</th></tr></thead>
+        <tbody>{models.map((m) => <tr><td>{m.name}</td><td>{screenById(m.screen).name[lang]}, {m.lcd}</td><td>{m.tested ? `✓ ${t(lang, 'tested')}` : t(lang, 'untested')}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <section>
+      <div class="top"><h2>{t(lang, 'modelDesigns')}</h2><a class="btn" href={`${href(lang)}#${page.hash}`}>{t(lang, 'modelPick')}</a></div>
+      <div class={`grid ${strip ? 'strips' : 'lcds'}`}>
+        {full.map((d, i) => <Card lang={lang} design={d} device={device} view={strip || d.group === 'full' ? undefined : 'full'} screen={square} first={i < 2} />)}
+      </div>
+    </section>
+
+    <div class="two">
+      <section>
+        <h2>{t(lang, 'howTo')}</h2>
+        {strip ? <XyzSteps lang={lang} names={['…']} /> : <KrakenSteps lang={lang} only={page.apps} layouts={page.screen === 'round' ? ['dual', 'full'] : ['full']} />}
+      </section>
+      <section class="questions">
+        <h2>{t(lang, 'modelQuestions')}</h2>
+        {page.questions.map(({ q, a }) => <><h3>{q[lang]}</h3><p><RichText lang={lang} text={a[lang]} /></p></>)}
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page { padding-top: 1.7rem; }
+  h1 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 900; text-transform: uppercase; text-wrap: balance; }
+  .lead { margin: 0.6rem 0 0; max-width: 76ch; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { margin-top: 1.1rem; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 0.45rem 2rem 0.45rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--dim); font-weight: 600; }
+  td + td { color: var(--muted); }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin: 1.8rem 0 1rem; }
+  .top h2 { margin: 0; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 3rem; }
+  .two > section { min-width: 0; }
+  .two :global(ol) { padding-left: 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+  .two :global(li::marker) { color: var(--accent); font-weight: 600; }
+  h3 { font: 600 1rem/1.4 var(--body); letter-spacing: 0; }
+  .questions p { margin: 0.3rem 0 1.3rem; color: var(--muted); }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+  @media (max-width: 760px) { th, td { padding-right: 1rem; } }
+</style>

@@ -10,18 +10,19 @@ interface Props {
   lang: Lang;
   layouts?: string[]; // the CAM modes the design comes in (none: full screen only)
   follow?: boolean; // on a design's page: follow the picker's screen
+  only?: string[]; // just these apps (the pages by model)
 }
-const { lang, layouts = ['full'], follow = false } = Astro.props;
+const { lang, layouts = ['full'], follow = false, only } = Astro.props;
 const APPS = [
   { id: 'cam', name: 'NZXT CAM', screens: 'round mini' },
   { id: 'icue', name: 'Corsair iCUE', screens: 'round' },
   { id: 'lian', name: 'L‑Connect 3', screens: 'round square' },
   { id: 'tt', name: 'TT RGB PLUS', screens: 'square' },
-];
+].filter((a) => !only || only.includes(a.id));
 const mode = (l: string) => (l === 'full' ? t(lang, 'installCamFull') : t(lang, 'installCamMode', { mode: l[0].toUpperCase() + l.slice(1) }));
 ---
 <div data-apps data-follow={follow ? '' : undefined}>
-  <div class="seg" role="group" aria-label={t(lang, 'installApp')}>
+  <div class="seg" role="group" aria-label={t(lang, 'installApp')} hidden={APPS.length < 2}>
     {APPS.map((a, i) => <button type="button" data-app={a.id} data-screens={a.screens} aria-pressed={i === 0 ? 'true' : 'false'} hidden={follow && !a.screens.includes('round')}>{a.name}</button>)}
   </div>
   {APPS.map((a, i) => (
@@ -33,7 +34,7 @@ const mode = (l: string) => (l === 'full' ? t(lang, 'installCamFull') : t(lang, 
             <li>{t(lang, 'installCamPanel')}</li>
             {follow
               ? layouts.map((l, j) => <li data-for-layout={layouts.length > 1 ? l : undefined} hidden={j > 0}>{mode(l)}</li>)
-              : <><li>{mode('full')}</li><li>{t(lang, 'installCamTemps')}</li></>}
+              : <><li>{mode('full')}</li>{(!only || layouts.length > 1) && <li>{t(lang, 'installCamTemps')}</li>}</>}
           </>
         ) : t(lang, 'installOther', { app: a.name }).split('|').map((s) => <li>{s}</li>)}
       </ol>

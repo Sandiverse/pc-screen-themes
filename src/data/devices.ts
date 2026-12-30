@@ -16,14 +16,14 @@ export const DEVICES: Device[] = [
   {
     // every AIO cooler with a screen; the id is older than that, and addresses, votes and files use it
     id: 'kraken',
-    title: { en: 'GIF for NZXT Kraken and other AIO coolers', es: 'GIF para NZXT Kraken y otros coolers AIO' },
+    title: { en: 'Free GIF for NZXT Kraken and AIO LCDs', es: 'GIF gratis para NZXT Kraken y coolers AIO' },
     shape: 'lcd',
     download: 'downloadGif',
     specs: (lang, _seconds, _vertical, px) => t(lang, 'krakenSpecs', { px: px ?? 640 }),
   },
   {
     id: 'xyz',
-    title: { en: 'XYZ VIEW PRO MSD901', es: 'XYZ VIEW PRO MSD901' },
+    title: { en: 'Free theme for XYZ VIEW PRO MSD901', es: 'Tema gratis para XYZ VIEW PRO MSD901' },
     shape: 'strip',
     download: 'downloadVmax',
     specs: (lang, seconds, vertical) => t(lang, vertical ? 'xyzSpecsBoth' : 'xyzSpecs', { s: seconds ?? '' }),

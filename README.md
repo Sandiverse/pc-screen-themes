@@ -167,8 +167,17 @@ The site is data-driven, so new screens, designs and kinds of variants are addit
   of the window. Elements with `data-for-screen`, `data-for-layout` or `data-for-full` show only with those choices.
 - **How to install:** `install/KrakenSteps.astro` (one tab per app) and `install/XyzSteps.astro`, on every design's page and
   together on `/install/`. After downloading, the steps of the open tab appear next to the button.
+- **Pages by model** (`[cooler].astro`, `src/data/coolers.ts`): one per family of coolers, for people who search for their own.
+  Each says what is particular to it: models, screen, app and usual doubts, with facts checked on the makers' pages.
 - *Tell us how it looks* and *Suggest a design* open GitHub issue forms (`.github/ISSUE_TEMPLATE/`). When someone confirms a
   screen, set its `tested` in `screens.ts`.
+
+### Search engines
+
+`/sitemap.xml` and `/robots.txt` are built from the data (`src/pages/`), so new designs and pages get in by themselves.
+`src/lib/seo.ts` writes each design's description and the structured data, and `metaTitle` in `i18n.ts` is the home page's
+title in search results. Pictures carry an `alt` with what they show; the first cards load at once and the live previews
+wait for the page.
 
 ## Deploy
 

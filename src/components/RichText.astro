@@ -1,0 +1,12 @@
+---
+// A text with [words](address) links: '#kraken-temp' is a part of the home page, '/nzxt-kraken-elite/' a page in this
+// language, 'tried' the form to tell how a theme looks.
+import { TRIED_URL } from '../config';
+import { href, type Lang } from '../i18n';
+
+interface Props { lang: Lang; text: string }
+const { lang, text } = Astro.props;
+const parts = text.split(/(\[[^\]]+\]\([^)]+\))/);
+const to = (a: string) => (a === 'tried' ? TRIED_URL : a.startsWith('#') ? href(lang) + a : href(lang, a));
+---
+{parts.map((p) => { const m = /^\[(.+)\]\((.+)\)$/.exec(p); return m ? <a href={to(m[2])} target={m[2] === 'tried' ? '_blank' : undefined} rel={m[2] === 'tried' ? 'noopener' : undefined}>{m[1]}</a> : p; })}

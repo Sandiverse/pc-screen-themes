@@ -53,7 +53,7 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
   <div class="stage">
     <div class={`${device.shape}${tall ? ' tall' : ''}`} data-frame>
       {live ? (
-        <Live src={first.live!} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} />
+        <Live src={first.live!} poster={first.poster} label={t(lang, 'playPreview', { name: design.name[lang] })} alt={t(lang, 'altGif', { name: design.name[lang], text: design.blurb[lang] })} />
       ) : (
         <video data-main autoplay muted loop playsinline preload="auto" poster={first.poster}
                aria-label={t(lang, 'playPreview', { name: design.name[lang] })}>

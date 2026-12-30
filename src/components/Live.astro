@@ -10,12 +10,14 @@ interface Props {
   src: string;
   poster: string;
   label: string;
+  alt?: string; // what the picture shows, for search engines and screen readers
+  first?: boolean; // in the first view: don't wait to load it
   mode?: 'auto' | 'hover';
 }
-const { src, poster, label, mode = 'auto' } = Astro.props;
+const { src, poster, label, alt = '', first = false, mode = 'auto' } = Astro.props;
 ---
-<img class="live-poster" data-live-poster src={poster} alt="" width="480" height="480"
-     loading={mode === 'hover' ? 'lazy' : 'eager'} decoding="async" />
+<img class="live-poster" data-live-poster src={poster} alt={alt} width="480" height="480"
+     loading={mode === 'hover' && !first ? 'lazy' : 'eager'} fetchpriority={first || mode === 'auto' ? 'high' : undefined} decoding="async" />
 {mode === 'auto'
   ? <iframe class="live" data-live="auto" src={src} title={label} tabindex="-1"></iframe>
   : <iframe class="live" data-live="hover" data-src={src} title={label} tabindex="-1"></iframe>}

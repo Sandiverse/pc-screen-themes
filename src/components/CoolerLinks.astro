@@ -1,0 +1,26 @@
+---
+// The pages by model (data/coolers.ts), at the end of the home page and in the footer.
+import { COOLER_PAGES } from '../data/coolers';
+import { href, t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; tiles?: boolean }
+const { lang, tiles = false } = Astro.props;
+---
+{tiles ? (
+  <section>
+    <h2>{t(lang, 'byModel')}</h2>
+    <ul>{COOLER_PAGES.map((c) => <li><a href={href(lang, c.id)}><i class={`shape ${c.screen}`} aria-hidden="true"></i><span>{c.name}</span></a></li>)}</ul>
+  </section>
+) : (
+  <p class="line">{t(lang, 'byModel')}: {COOLER_PAGES.map((c, i) => <>{i > 0 && ' · '}<a href={href(lang, c.id)}>{c.name}</a></>)}</p>
+)}
+
+<style>
+  section { margin-top: 3.5rem; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+  li a { display: flex; align-items: center; gap: 0.8rem; min-height: 58px; padding: 0.4rem 1rem; border-radius: var(--radius); color: var(--text); text-decoration: none; line-height: 1.3;
+    background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s; }
+  li a:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  @media (max-width: 760px) { ul { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } }
+</style>
