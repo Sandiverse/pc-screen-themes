@@ -6,8 +6,8 @@
 
 The manifest is device-agnostic: `files` lists every download with its device, design and variant `axes`
 (e.g. {"colour": "morado-verde", "layout": "single"}), `cam` carries NZXT CAM's overlay geometry, read
-from kraken-elite-360/cam-layouts.js so the site's sample numbers match the renderer, and `palette` the
-Kraken colours and themes from kraken-elite-360/palette.js (swatches and the colour order). Names, descriptions and
+from aio-coolers/cam-layouts.js so the site's sample numbers match the renderer, and `palette` the
+Kraken colours and themes from aio-coolers/palette.js (swatches and the colour order). Names, descriptions and
 how designs are grouped live in src/data/ (catalog.ts, devices.ts, axes.ts). A new screen = one adapter here
 (a function returning its files) + one entry in devices.ts.
 
@@ -45,12 +45,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 GALLERY = Path(__file__).resolve().parent.parent
 REPO = GALLERY.parent
-KRAKEN = REPO / 'kraken-elite-360'
+KRAKEN = REPO / 'aio-coolers'
 KRAKEN_OUT = KRAKEN / 'out'
 XYZ = REPO / 'xyz-viewpro-msd901'
 PUBLIC = GALLERY / 'public' / 'previews'
 LIVE = GALLERY / 'public' / 'live'
-# what play.html needs, copied from kraken-elite-360/ (fonts/ goes too)
+# what play.html needs, copied from aio-coolers/ (fonts/ goes too)
 LIVE_FILES = ['play.html', 'palette.js', 'glow.js', 'cam-layouts.js', 'neon.js', 'designs.js', 'designs-temp.js',
               'jarvis.js', 'fonts.css']
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
@@ -125,7 +125,7 @@ def fresh(outputs, sources):
 
 
 def kraken_js(expr):
-    """A JSON value computed by node in kraken-elite-360/ (read as UTF-8, not the console code page)."""
+    """A JSON value computed by node in aio-coolers/ (read as UTF-8, not the console code page)."""
     out = subprocess.run(['node', '-e', f'process.stdout.write(JSON.stringify({expr}))'],
                          cwd=KRAKEN, capture_output=True, encoding='utf-8', check=True).stdout
     return json.loads(out)

@@ -1,6 +1,6 @@
 // The screens themes are made for: three LCDs of AIO coolers and the XYZ strip. A visitor picks one, on the home page or
 // on a design's page, and sees only what fits it. The LCD sizes are the renderer's (SCREENS in
-// kraken-elite-360/cam-layouts.js).
+// aio-coolers/cam-layouts.js).
 // Before adding a cooler, check its shape on the maker's page or photos: a round glass can hide a square LCD, and
 // spec tables rarely say it. `tested` is only for coolers someone has really tried the GIFs on.
 import type { Text } from '../i18n';

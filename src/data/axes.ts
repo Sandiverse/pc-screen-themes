@@ -17,7 +17,7 @@ export interface Axis {
   values: Record<string, AxisValue>;
 }
 
-// Kraken colours and themes come from kraken-elite-360/palette.js, through the manifest
+// Kraken colours and themes come from aio-coolers/palette.js, through the manifest
 const PALETTE = (manifest as { palette?: { colors: Record<string, string>; themes: Record<string, string[]>; order: string[] } })
   .palette ?? { colors: {}, themes: {}, order: [] };
 const HEX = PALETTE.colors;
