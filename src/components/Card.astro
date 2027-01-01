@@ -31,7 +31,7 @@ const alt = t(lang, first.live ? 'altGif' : 'altTheme', { name: design.name[lang
 // the design last got something new there
 const newest = (vs: Variant[]) => Math.max(...vs.map((v) => v.fresh));
 function look(screen: string): Look {
-  const mine = design.variants.filter((v) => screenOf(v) === screen && v.axes.breed === first.axes.breed);
+  const mine = design.variants.filter((v) => screenOf(v) === screen && v.axes.breed === first.axes.breed && v.usual);   // other gems are chosen on its page
   const vs = mine.filter((v) => v.axes.layout === first.axes.layout);
   const pattern = (pick: (v: Variant) => string) => {
     const p = pick(vs[0]).replace(vs[0].axes.colour, '*');

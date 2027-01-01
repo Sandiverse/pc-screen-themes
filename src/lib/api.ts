@@ -1,6 +1,7 @@
 // Server only: what the API routes share.
 import { SUPABASE_SECRET_KEY } from 'astro:env/server';
 import manifest from '../data/manifest.json';
+import { usualGem } from '../data/axes';
 import { versionsOf } from '../data/versions';
 
 interface Entry { device: string; design: string; axes: Record<string, string | undefined>; file: string; release: string; bytes: number; history?: { release: string; bytes: number }[] }
@@ -15,8 +16,8 @@ export const FILES = new Map((manifest.files as Entry[]).map((f) => [f.file, {
   variant: {
     p_file: f.file, p_device: f.device, p_design: f.design,
     // a square version has a single layout, so the database's `layout` says which square it is instead
-    // ... and a breed goes where the colour does
-    p_colour: f.axes.colour ?? f.axes.breed, p_layout: f.axes.screen && f.axes.screen !== 'round' ? f.axes.screen : f.axes.layout,
+    // ... and a breed goes where the colour does, as a gem other than the usual one does after it (negro-rubi)
+    p_colour: (f.axes.colour ?? f.axes.breed) + (usualGem(f) ? '' : `-${f.axes.gem}`), p_layout: f.axes.screen && f.axes.screen !== 'round' ? f.axes.screen : f.axes.layout,
     p_orientation: f.axes.orientation,
   },
 }]));

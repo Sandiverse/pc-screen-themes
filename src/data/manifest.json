@@ -610,6 +610,7 @@
    "design": "dragon",
    "axes": {
     "colour": "rojo",
+    "gem": "topacio",
     "layout": "dual"
    },
    "file": "dragon-rojo.gif",
@@ -628,6 +629,7 @@
    "design": "dragon",
    "axes": {
     "colour": "rojo",
+    "gem": "topacio",
     "layout": "single"
    },
    "file": "dragon-rojo-single.gif",
@@ -645,6 +647,7 @@
    "design": "dragon",
    "axes": {
     "colour": "rojo",
+    "gem": "topacio",
     "layout": "triple"
    },
    "file": "dragon-rojo-triple.gif",
@@ -662,6 +665,7 @@
    "design": "dragon",
    "axes": {
     "colour": "rojo",
+    "gem": "topacio",
     "layout": "full"
    },
    "file": "dragon-rojo-full.gif",
@@ -686,6 +690,7 @@
    "design": "dragon",
    "axes": {
     "colour": "oro",
+    "gem": "diamante",
     "layout": "dual"
    },
    "file": "dragon-oro.gif",
@@ -703,6 +708,7 @@
    "design": "dragon",
    "axes": {
     "colour": "oro",
+    "gem": "diamante",
     "layout": "single"
    },
    "file": "dragon-oro-single.gif",
@@ -720,6 +726,7 @@
    "design": "dragon",
    "axes": {
     "colour": "oro",
+    "gem": "diamante",
     "layout": "triple"
    },
    "file": "dragon-oro-triple.gif",
@@ -737,6 +744,7 @@
    "design": "dragon",
    "axes": {
     "colour": "oro",
+    "gem": "diamante",
     "layout": "full"
    },
    "file": "dragon-oro-full.gif",
@@ -761,6 +769,7 @@
    "design": "dragon",
    "axes": {
     "colour": "jade",
+    "gem": "topacio",
     "layout": "dual"
    },
    "file": "dragon-jade.gif",
@@ -778,6 +787,7 @@
    "design": "dragon",
    "axes": {
     "colour": "jade",
+    "gem": "topacio",
     "layout": "single"
    },
    "file": "dragon-jade-single.gif",
@@ -795,6 +805,7 @@
    "design": "dragon",
    "axes": {
     "colour": "jade",
+    "gem": "topacio",
     "layout": "triple"
    },
    "file": "dragon-jade-triple.gif",
@@ -812,6 +823,7 @@
    "design": "dragon",
    "axes": {
     "colour": "jade",
+    "gem": "topacio",
     "layout": "full"
    },
    "file": "dragon-jade-full.gif",
@@ -836,6 +848,7 @@
    "design": "dragon",
    "axes": {
     "colour": "negro",
+    "gem": "topacio",
     "layout": "dual"
    },
    "file": "dragon-negro.gif",
@@ -853,6 +866,7 @@
    "design": "dragon",
    "axes": {
     "colour": "negro",
+    "gem": "topacio",
     "layout": "single"
    },
    "file": "dragon-negro-single.gif",
@@ -870,6 +884,7 @@
    "design": "dragon",
    "axes": {
     "colour": "negro",
+    "gem": "topacio",
     "layout": "triple"
    },
    "file": "dragon-negro-triple.gif",
@@ -887,6 +902,7 @@
    "design": "dragon",
    "axes": {
     "colour": "negro",
+    "gem": "topacio",
     "layout": "full"
    },
    "file": "dragon-negro-full.gif",
@@ -911,6 +927,7 @@
    "design": "dragon",
    "axes": {
     "colour": "azul",
+    "gem": "topacio",
     "layout": "dual"
    },
    "file": "dragon-azul.gif",
@@ -928,6 +945,7 @@
    "design": "dragon",
    "axes": {
     "colour": "azul",
+    "gem": "topacio",
     "layout": "single"
    },
    "file": "dragon-azul-single.gif",
@@ -945,6 +963,7 @@
    "design": "dragon",
    "axes": {
     "colour": "azul",
+    "gem": "topacio",
     "layout": "triple"
    },
    "file": "dragon-azul-triple.gif",
@@ -962,6 +981,7 @@
    "design": "dragon",
    "axes": {
     "colour": "azul",
+    "gem": "topacio",
     "layout": "full"
    },
    "file": "dragon-azul-full.gif",
@@ -980,6 +1000,366 @@
      "sha256": "48aa109ebe2e828690844b46ee2bf64d569116fbb79431ead43f2758d7259736"
     }
    ]
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "diamante",
+    "layout": "dual"
+   },
+   "file": "dragon-negro-diamante.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-diamante&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-diamante-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro-diamante.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19731333,
+   "sha256": "c16ce3c7a53dfa413774e2b1e6730dffc5091b7331b7eb18aaa48fbbc4616ec7",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "diamante",
+    "layout": "single"
+   },
+   "file": "dragon-negro-diamante-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-diamante&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-diamante-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-diamante-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 25534721,
+   "sha256": "15046ea424e914ad3bb55c5b116374255649a2c33705b4d798df81924518cf0c",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "diamante",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-diamante-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-diamante&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-diamante-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-diamante-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 20554154,
+   "sha256": "40e84b0e35210f5f7dc5413cab6d773897e8511439f770746b15b5b479c426ad",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "diamante",
+    "layout": "full"
+   },
+   "file": "dragon-negro-diamante-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-diamante&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-diamante-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-diamante-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31862164,
+   "sha256": "06bdeb7b8a000d1528e4084d32e167e3a4879bfb21aa29447774c30755da2637",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "esmeralda",
+    "layout": "dual"
+   },
+   "file": "dragon-negro-esmeralda.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-esmeralda&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-esmeralda-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro-esmeralda.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19214198,
+   "sha256": "c4b48ffe9e3bc84a4b224fb8a016d93581626b4ea91f033bedb88f9539a862eb",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "esmeralda",
+    "layout": "single"
+   },
+   "file": "dragon-negro-esmeralda-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-esmeralda&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-esmeralda-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-esmeralda-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 24708162,
+   "sha256": "4c6eb6fedb6bbaf832ab02e9fd15d20a4218f70d3bee550e27730cb8bc2dd0d0",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "esmeralda",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-esmeralda-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-esmeralda&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-esmeralda-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-esmeralda-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 20004754,
+   "sha256": "cf84e0dae8fb47e35c2a3a714a29ace5abf77d3705930f8aae1903a96f2b4225",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "esmeralda",
+    "layout": "full"
+   },
+   "file": "dragon-negro-esmeralda-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-esmeralda&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-esmeralda-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-esmeralda-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31461216,
+   "sha256": "8712ab2efcb56597977717ed9c505f07f60848221fe8ada22e30a66e866ac404",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "rubi",
+    "layout": "dual"
+   },
+   "file": "dragon-negro-rubi.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-rubi&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-rubi-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro-rubi.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19620222,
+   "sha256": "ad0d3e7ab3f61d718ed0db2b851872f39a139850f38ec2d8b9251db6078a1f9e",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "rubi",
+    "layout": "single"
+   },
+   "file": "dragon-negro-rubi-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-rubi&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-rubi-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-rubi-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 25219608,
+   "sha256": "b4b50bf7e4d714b28d2d3a225a2754fadad0225f4e0aa22c9a26ad79353c0a0f",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "rubi",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-rubi-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-rubi&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-rubi-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-rubi-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 20425532,
+   "sha256": "8269a7ebb9e0dccd35eb666c6948b8e4ac87e0dfc36520616da204b249599a71",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "rubi",
+    "layout": "full"
+   },
+   "file": "dragon-negro-rubi-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-rubi&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-rubi-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-rubi-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31539454,
+   "sha256": "796aa45dececb4488ed494c9e01dce5f7368545a11b3b745434ad7d7ea2297ab",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "zafiro",
+    "layout": "dual"
+   },
+   "file": "dragon-negro-zafiro.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-zafiro&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-zafiro-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro-zafiro.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19417117,
+   "sha256": "65f41ffa813e2758c26d66c9beee909b3e75af4d02444023457703d661718454",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "zafiro",
+    "layout": "single"
+   },
+   "file": "dragon-negro-zafiro-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-zafiro&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-zafiro-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-zafiro-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 24611847,
+   "sha256": "e733db7796d11259da97abd11332d9a6d431904705adbe3bf7814c530e27d375",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "zafiro",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-zafiro-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-zafiro&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-zafiro-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-zafiro-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19766543,
+   "sha256": "495898e4f3f4a280e3e6aea6250d588f3f643884f0063f3bfe2fb955bcfc9cc8",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "zafiro",
+    "layout": "full"
+   },
+   "file": "dragon-negro-zafiro-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-zafiro&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-zafiro-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-zafiro-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31673216,
+   "sha256": "0948fe63bd4a0b4ecaf091b89d573c7f473dbdd3317058b54efed47e7565cec6",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "amatista",
+    "layout": "dual"
+   },
+   "file": "dragon-negro-amatista.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-amatista&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-amatista-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro-amatista.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19472354,
+   "sha256": "513e75023ee58364703661595a29bb3eed002f26c4d2e12a1b85453ba83b49cd",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "amatista",
+    "layout": "single"
+   },
+   "file": "dragon-negro-amatista-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-amatista&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-amatista-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-amatista-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 24674431,
+   "sha256": "af58ac7e71a56571b048e2755938e29c0de56f63aa3424322dcaf89fbdb74bd4",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "amatista",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-amatista-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-amatista&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-amatista-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-amatista-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19803512,
+   "sha256": "d87d3b4f67475c43e71eae260a96bd04842118aec6d40af5ecf719e815e013d5",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "gem": "amatista",
+    "layout": "full"
+   },
+   "file": "dragon-negro-amatista-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro-amatista&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-amatista-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-amatista-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31520021,
+   "sha256": "62e99d644efcbbe1659a7695bb401c83523fa281d6d1ccf858944128ea1c33ed",
+   "release": "v1.19.0"
   },
   {
    "device": "kraken",
@@ -2791,6 +3171,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "original",
+    "gem": "diamante",
     "layout": "dual"
    },
    "file": "tourbillon.gif",
@@ -2816,6 +3197,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "original",
+    "gem": "diamante",
     "layout": "single"
    },
    "file": "tourbillon-single.gif",
@@ -2840,6 +3222,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "original",
+    "gem": "diamante",
     "layout": "triple"
    },
    "file": "tourbillon-triple.gif",
@@ -2864,6 +3247,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "original",
+    "gem": "diamante",
     "layout": "full"
    },
    "file": "tourbillon-full.gif",
@@ -2888,6 +3272,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "plata",
+    "gem": "diamante",
     "layout": "dual"
    },
    "file": "tourbillon-plata.gif",
@@ -2905,6 +3290,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "plata",
+    "gem": "diamante",
     "layout": "single"
    },
    "file": "tourbillon-plata-single.gif",
@@ -2922,6 +3308,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "plata",
+    "gem": "diamante",
     "layout": "triple"
    },
    "file": "tourbillon-plata-triple.gif",
@@ -2939,6 +3326,7 @@
    "design": "tourbillon",
    "axes": {
     "colour": "plata",
+    "gem": "diamante",
     "layout": "full"
    },
    "file": "tourbillon-plata-full.gif",
@@ -2950,6 +3338,582 @@
    "bytes": 51278612,
    "sha256": "7307ec7a698e722354f2c44f76acd08db4281212595b2610b253bcd8bd4c0400",
    "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "esmeralda",
+    "layout": "dual"
+   },
+   "file": "tourbillon-esmeralda.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-esmeralda&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-original-esmeralda-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-original-esmeralda.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 28782999,
+   "sha256": "cd3ee122bbdb0d198ebf0fd191b115b77781e3e2296cd98aa9b4ea5679975722",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "esmeralda",
+    "layout": "single"
+   },
+   "file": "tourbillon-esmeralda-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-esmeralda&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-original-esmeralda-single.mp4",
+   "poster": "/previews/kraken/tourbillon-original-esmeralda-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29007296,
+   "sha256": "bdd7d03cad5250030b679b516d1a91af9d93bc01ffa962d4f31e03e78eb0c11b",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "esmeralda",
+    "layout": "triple"
+   },
+   "file": "tourbillon-esmeralda-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-esmeralda&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-original-esmeralda-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-original-esmeralda-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 28195825,
+   "sha256": "16646694af3f1f0870bff7b61ba153a9e655348c13887a4012ce2ab901726bbe",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "esmeralda",
+    "layout": "full"
+   },
+   "file": "tourbillon-esmeralda-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-esmeralda&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-original-esmeralda-full.mp4",
+   "poster": "/previews/kraken/tourbillon-original-esmeralda-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 45478037,
+   "sha256": "d8c0ae0c01b8b979ac85792c4da160b688a2ce26b681e3ec20305ea451e4597d",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "esmeralda",
+    "layout": "dual"
+   },
+   "file": "tourbillon-plata-esmeralda.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-esmeralda&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-plata-esmeralda-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-esmeralda.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30676889,
+   "sha256": "3aebb456672b7aee2b92195487e56af45e89a5f404e69667fd5ed88f017798a8",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "esmeralda",
+    "layout": "single"
+   },
+   "file": "tourbillon-plata-esmeralda-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-esmeralda&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-plata-esmeralda-single.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-esmeralda-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31141808,
+   "sha256": "03d6206bec4ce1145c04b9cd67480d708460c2c756872dcda09d24e28bbc74e7",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "esmeralda",
+    "layout": "triple"
+   },
+   "file": "tourbillon-plata-esmeralda-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-esmeralda&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-plata-esmeralda-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-esmeralda-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29895338,
+   "sha256": "947e12634189b01814a562858d53c3b87f16636c59456596ab1340c824bf61ad",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "esmeralda",
+    "layout": "full"
+   },
+   "file": "tourbillon-plata-esmeralda-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-esmeralda&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-plata-esmeralda-full.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-esmeralda-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 48914071,
+   "sha256": "20bf7528541433aa17924e7fcb4c22cce556fc0e34bf41cf3451700c458c6929",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "rubi",
+    "layout": "dual"
+   },
+   "file": "tourbillon-rubi.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-rubi&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-original-rubi-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-original-rubi.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29725124,
+   "sha256": "7cd02ce7001b0c5bc37f3077cdcec75abe8c71af0665684bf470f6b1d22b9c0b",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "rubi",
+    "layout": "single"
+   },
+   "file": "tourbillon-rubi-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-rubi&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-original-rubi-single.mp4",
+   "poster": "/previews/kraken/tourbillon-original-rubi-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29850607,
+   "sha256": "06befffa69eec5ff3bb2b4c4cc547d58938d0a8bd9debd22dec10d7b21bf1f8f",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "rubi",
+    "layout": "triple"
+   },
+   "file": "tourbillon-rubi-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-rubi&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-original-rubi-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-original-rubi-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29034354,
+   "sha256": "1e9ca61f668ca15fbb855af7a2ca3e5e00a7397314fa2fd48b39fc0baa1b56d1",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "rubi",
+    "layout": "full"
+   },
+   "file": "tourbillon-rubi-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-rubi&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-original-rubi-full.mp4",
+   "poster": "/previews/kraken/tourbillon-original-rubi-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 46462173,
+   "sha256": "c9f1130e2cf960e25b66de7a174dd6a0b9860eac301ecdf32d5aef3b21fe54df",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "rubi",
+    "layout": "dual"
+   },
+   "file": "tourbillon-plata-rubi.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-rubi&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-plata-rubi-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-rubi.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31402724,
+   "sha256": "85d0335e00c5ee90c12526854cc1b5fe9e4acdecbf15879b9a1cae6a49811423",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "rubi",
+    "layout": "single"
+   },
+   "file": "tourbillon-plata-rubi-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-rubi&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-plata-rubi-single.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-rubi-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 32076721,
+   "sha256": "f46500c9901bc2a7a6afeec46f8b924401745e1dafaa3efde87d9b9a7e399c3f",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "rubi",
+    "layout": "triple"
+   },
+   "file": "tourbillon-plata-rubi-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-rubi&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-plata-rubi-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-rubi-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30966888,
+   "sha256": "883aeb9817ba909f8cf4b0cedbe873e0ed9b62817a5d4f434fb39bc8648b58ed",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "rubi",
+    "layout": "full"
+   },
+   "file": "tourbillon-plata-rubi-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-rubi&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-plata-rubi-full.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-rubi-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 50311556,
+   "sha256": "767d657a1ff818b9d5043ef9bb708da458d1ade657501dbd5f87067db320a0cf",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "zafiro",
+    "layout": "dual"
+   },
+   "file": "tourbillon-zafiro.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-zafiro&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-original-zafiro-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-original-zafiro.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29725628,
+   "sha256": "4c7d0067949e005f2213b4456e20ef8b06cad282d579b4cc7748dfbed7770ba1",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "zafiro",
+    "layout": "single"
+   },
+   "file": "tourbillon-zafiro-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-zafiro&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-original-zafiro-single.mp4",
+   "poster": "/previews/kraken/tourbillon-original-zafiro-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29891173,
+   "sha256": "5513fbc64af3063d3c00f111dff8c4ce1bb102bc7ab97ed2110a05ce022fbb5f",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "zafiro",
+    "layout": "triple"
+   },
+   "file": "tourbillon-zafiro-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-zafiro&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-original-zafiro-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-original-zafiro-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29150789,
+   "sha256": "fba8d13445040f297de47714c1f419455baba670ed335fa4cc7f294407ce0082",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "zafiro",
+    "layout": "full"
+   },
+   "file": "tourbillon-zafiro-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-zafiro&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-original-zafiro-full.mp4",
+   "poster": "/previews/kraken/tourbillon-original-zafiro-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 47368433,
+   "sha256": "80f7e2459448a335ff9f6c1b9147caf9ce3bac63e23a1c26e419ee5c4b54d54e",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "zafiro",
+    "layout": "dual"
+   },
+   "file": "tourbillon-plata-zafiro.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-zafiro&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-plata-zafiro-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-zafiro.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31569126,
+   "sha256": "f85c8d7d63722fc163196901ae9d6d16c978aaddafe6e50d9c512461b11775d6",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "zafiro",
+    "layout": "single"
+   },
+   "file": "tourbillon-plata-zafiro-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-zafiro&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-plata-zafiro-single.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-zafiro-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31936528,
+   "sha256": "fd1199bcdd71e4ec2765381791242f9412a6231c10570d962155b36f540460d1",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "zafiro",
+    "layout": "triple"
+   },
+   "file": "tourbillon-plata-zafiro-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-zafiro&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-plata-zafiro-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-zafiro-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30828820,
+   "sha256": "f2b96ef2271f677da81fbb859375a4b56ffb73a5ee29a4bd7e04dbbd2c1de154",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "zafiro",
+    "layout": "full"
+   },
+   "file": "tourbillon-plata-zafiro-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-zafiro&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-plata-zafiro-full.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-zafiro-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 51345110,
+   "sha256": "0f65d42ccccc3afee32c07c08602cb8d1948b02009e4fbce48077669aff8f751",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "amatista",
+    "layout": "dual"
+   },
+   "file": "tourbillon-amatista.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-amatista&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-original-amatista-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-original-amatista.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29158037,
+   "sha256": "7f3ef505e3bcd21a254ff1db05f792682af5fec1dc957b2556ea3eadd14f85b6",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "amatista",
+    "layout": "single"
+   },
+   "file": "tourbillon-amatista-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-amatista&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-original-amatista-single.mp4",
+   "poster": "/previews/kraken/tourbillon-original-amatista-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29383175,
+   "sha256": "9fcdd1133f480061066f9e9b5bea3d847e6002dc0eb8101e7d4f502082f1bfc4",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "amatista",
+    "layout": "triple"
+   },
+   "file": "tourbillon-amatista-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-amatista&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-original-amatista-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-original-amatista-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 28638997,
+   "sha256": "259ad6055815e14958ee41047e67f01cfffa30e518d17f567a5d08cc43229b6f",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "gem": "amatista",
+    "layout": "full"
+   },
+   "file": "tourbillon-amatista-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=original-amatista&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-original-amatista-full.mp4",
+   "poster": "/previews/kraken/tourbillon-original-amatista-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 46297224,
+   "sha256": "fadf4b6ab78307585bc5a70b060182587ba678b5e1d8ce7df1d813ab3c4fd79e",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "amatista",
+    "layout": "dual"
+   },
+   "file": "tourbillon-plata-amatista.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-amatista&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-plata-amatista-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-amatista.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30974030,
+   "sha256": "412d69bd6586a2986510e9e457a1ad9e4591295d8b7e4cbb9e61253c1fdb0133",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "amatista",
+    "layout": "single"
+   },
+   "file": "tourbillon-plata-amatista-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-amatista&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-plata-amatista-single.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-amatista-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31613276,
+   "sha256": "65bf8ce22f62296faf99ea69e8d3d107f691d13473dbe9b48815b16be7dd2a78",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "amatista",
+    "layout": "triple"
+   },
+   "file": "tourbillon-plata-amatista-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-amatista&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-plata-amatista-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-amatista-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30243081,
+   "sha256": "ed63b584c7706b7ac910c10be77409a4d128278f710a81f6928c67695e6cb0d0",
+   "release": "v1.19.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "gem": "amatista",
+    "layout": "full"
+   },
+   "file": "tourbillon-plata-amatista-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata-amatista&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-plata-amatista-full.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-amatista-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 50227296,
+   "sha256": "284c7876522c62d29587ea4f0f5bf8acbeef911798452ee8867fb279664642da",
+   "release": "v1.19.0"
   },
   {
    "device": "kraken",

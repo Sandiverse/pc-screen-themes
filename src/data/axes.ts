@@ -74,6 +74,20 @@ export const AXES: Record<string, Axis> = {
     order: [...THEME_KEYS, 'original', 'plata', 'jade', 'oro', 'negro'],
     values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
   },
+  // the stone in a design that has one. Every colour has its usual stone; the ones that come with others list them here
+  gem: {
+    id: 'gem',
+    label: { en: 'Gem', es: 'Gema' },
+    order: ['topacio', 'diamante', 'esmeralda', 'zafiro', 'amatista', 'rubi'],
+    values: {
+      topacio: { label: { en: 'Yellow diamond', es: 'Diamante amarillo' }, swatches: ['#f2d21c'] },
+      diamante: { label: { en: 'Diamond', es: 'Diamante' }, swatches: ['#e9eef5'] },
+      esmeralda: { label: { en: 'Emerald', es: 'Esmeralda' }, swatches: ['#16b45c'] },
+      zafiro: { label: { en: 'Sapphire', es: 'Zafiro' }, swatches: ['#2c63f0'] },
+      amatista: { label: { en: 'Amethyst', es: 'Amatista' }, swatches: ['#a13be6'] },
+      rubi: { label: { en: 'Ruby', es: 'Rubí' }, swatches: ['#e0173a'] },
+    },
+  },
   // cats and dogs: each design says what its breeds are called (catalog.ts)
   breed: {
     id: 'breed',
@@ -104,7 +118,10 @@ export const AXES: Record<string, Axis> = {
 
 export const AXIS_ORDER = Object.keys(AXES);
 /** How a variant's values are joined into its key, the address of the detail page (#morado.full), and how variants sort. */
-export const KEY_ORDER = ['colour', 'breed', 'layout', 'orientation', 'screen'];
+export const KEY_ORDER = ['colour', 'gem', 'breed', 'layout', 'orientation', 'screen'];
+
+/** Whether a file has its colour's usual gem (or none). Only the others name theirs: dragon-negro-rubi-full.gif, #negro.rubi.full. */
+export const usualGem = (f: { file: string; axes: Record<string, string | undefined> }) => !f.axes.gem || !f.file.includes(`-${f.axes.gem}`);
 
 /** A value's label/swatches, with a design's own overrides (e.g. XYZ colour schemes) taking precedence. */
 export function axisValue(axis: string, value: string, overrides?: Record<string, Record<string, AxisValue>>): AxisValue {

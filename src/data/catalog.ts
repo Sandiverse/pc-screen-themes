@@ -7,12 +7,13 @@ import manifest from './manifest.json';
 import featured from './featured.json';
 import { versionsOf, type Version } from './versions';
 import type { Text } from '../i18n';
-import { AXIS_ORDER, KEY_ORDER, axisValue, valueRank, type AxisValue } from './axes';
+import { AXIS_ORDER, KEY_ORDER, axisValue, usualGem, valueRank, type AxisValue } from './axes';
 import type { DeviceId } from './devices';
 
 export interface Variant {
   key: string; // axis values joined with '.', e.g. 'morado-verde.single' or 'rojo.square' (the URL hash)
   axes: Record<string, string>;
+  usual: boolean; // it has its colour's usual gem, or none to choose
   file: string;
   bytes: number;
   release: string; // GitHub release tag that holds this file's newest copy
@@ -244,17 +245,17 @@ function build(def: DesignDef): Design {
   const files = FILES.filter((f) => f.device === def.device && f.design === def.id);
   const present = AXIS_ORDER.filter((a) => files.some((f) => a in f.axes));
   const keyed = KEY_ORDER.filter((a) => present.includes(a));
-  const rank = (f: ManifestFile) => keyed.map((a) => valueRank(a, f.axes[a] ?? ''));
+  const rank = (f: ManifestFile) => keyed.map((a) => (a === 'gem' && usualGem(f) ? -1 : valueRank(a, f.axes[a] ?? '')));   // a colour's usual gem first
   // a square version has a single layout, and the round ones keep the keys they had before square ones existed
-  const key = ({ axes: { screen, ...axes } }: ManifestFile) =>
-    (screen && screen !== 'round' ? [axes.colour, screen] : keyed.filter((a) => a !== 'screen').map((a) => axes[a])).join('.');
+  // ... and so do those with their colour's usual gem
+  const key = (f: ManifestFile) => { const { screen, ...axes } = f.axes; return (screen && screen !== 'round' ? [axes.colour, screen] : keyed.filter((a) => a !== 'screen' && (a !== 'gem' || !usualGem(f))).map((a) => axes[a])).join('.'); };
   files.sort((a, b) => {
     const ra = rank(a), rb = rank(b);
     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
     return 0;
   });
   const variants: Variant[] = files.map((f) => ({
-    key: key(f),
+    key: key(f), usual: usualGem(f),
     axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
     clip: f.clip, thumb: f.thumb, og: f.og, seconds: f.seconds, fps: f.fps, versions: versionsOf(f), fresh: freshness(f),
   }));
@@ -319,8 +320,10 @@ export function valuesOf(design: Design, axis: string): { value: string; info: A
 /** How many files each release holds, earlier versions included (news.ts). */
 export const filesIn = (release: string) => FILES.filter((f) => f.release === release || f.history?.some((h) => h.release === release)).length;
 
-/** What a variant is, apart from its layout: its colour, or its breed. */
+/** What a variant is, apart from its layout: its colour (and its gem, when it isn't the usual one), or its breed. */
 export const lookOf = (design: Design, v: Variant): AxisValue => {
-  const axis = v.axes.breed ? 'breed' : 'colour';
-  return axisValue(axis, v.axes[axis] ?? '', design.values);
+  const axis = v.axes.breed ? 'breed' : 'colour', look = axisValue(axis, v.axes[axis] ?? '', design.values);
+  if (v.usual) return look;
+  const gem = axisValue('gem', v.axes.gem), and = (l: 'en' | 'es') => `${look.label[l]} · ${gem.label[l]}`;
+  return { label: { en: and('en'), es: and('es') }, swatches: [look.swatches?.[0] ?? '#888', gem.swatches![0]] };
 };

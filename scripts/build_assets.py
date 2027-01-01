@@ -167,12 +167,14 @@ def sync_live():
 # ---------------------------------------------------------------- Kraken Elite 360
 
 def scene_kinds():
-    """Each scene that isn't a draft: { kinds: its versions, in order ([] without them), axis: 'breed' or 'colour' }, from the
-    scene files themselves."""
+    """Each scene that isn't a draft: { kinds: its versions, in order ([] without them), axis: 'breed' or 'colour', gems: for
+    each version of a design with a gem, [the colour it comes in, its stone, whether that's the colour's usual one] }, from
+    the scene files themselves."""
     return kraken_js("""(() => { const fs = require('fs'), vm = require('vm'), g = vm.createContext({ Scenes: {} }); g.window = g;
       const run = f => vm.runInContext(fs.readFileSync('scenes/' + f, 'utf8'), g); run('engine.js'); run('lib/pets.js'); run('lib/studio.js');
       for (const f of fs.readdirSync('scenes')) if (f.endsWith('.js') && f !== 'engine.js') run(f);
-      return Object.fromEntries(Object.entries(g.Scenes).filter(([, s]) => !s.draft).map(([k, s]) => [k, { kinds: Object.keys(s.kinds || {}), axis: s.axis || 'breed' }])); })()""")
+      return Object.fromEntries(Object.entries(g.Scenes).filter(([, s]) => !s.draft).map(([k, s]) => [k, { kinds: Object.keys(s.kinds || {}), axis: s.axis || 'breed',
+        gems: s.stones ? Object.fromEntries(Object.entries(s.kinds).map(([v, o]) => [v, [(o.of ?? v) || 'original', o.stone || s.stones[v], !('of' in o)]])) : {} }])); })()""")
 
 
 def scenes(layouts, dest):
@@ -191,6 +193,9 @@ def scenes(layouts, dest):
                 print(f'kraken {name}: not rendered, left out', flush=True)
                 continue
             look = kind or ('original' if kinds else '')   # as the page and its player call it
+            colour, gem, usual = scene['gems'].get(kind, (look, None, True))
+            if gem:
+                look = colour if usual else f'{colour}-{gem}'
             shown = f'{design}-{look}' if look else design
             for layout in layouts:
                 stem = name if layout == 'dual' else f'{name}-{layout}'
@@ -203,6 +208,8 @@ def scenes(layouts, dest):
                 if not fresh([video], [rec]):
                     videos.append((gif, rec, video))
                 axes = {axis: look} if look else {'colour': 'original'}
+                if gem:
+                    axes = {'colour': colour, 'gem': gem}
                 entry = dict(device='kraken', design=design, axes={**axes, 'layout': layout, 'screen': 'round'}, file=gif.name,
                              live=f'/live/play-video.html?design={design}' + (f'&theme={look}' if look else '') + f'&cam={layout}'
                                   + (f'&at={at}' if at != 4 else ''),
@@ -239,8 +246,8 @@ def record(job):
     """One loop of a recording, at the size the page shows it; the long loops a little smaller, to keep the site light."""
     gif, rec, video = job
     video.parent.mkdir(parents=True, exist_ok=True)
-    ffmpeg('-t', str(loop_of(gif)), '-i', str(rec), '-vf', 'scale=480:480:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryslow',
-           '-crf', '25' if loop_of(gif) < 12 else '29', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(video))
+    ffmpeg('-t', str(loop_of(gif)), '-i', str(rec), '-vf', 'scale=480:480:flags=lanczos' if loop_of(gif) < 12 else 'scale=448:448:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryslow',
+           '-crf', '25' if loop_of(gif) < 12 else '34', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(video))
 
 
 def kraken(layouts, colours):

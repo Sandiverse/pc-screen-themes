@@ -16,6 +16,17 @@ export interface News {
 export const NEWS: News[] = [
   {
     date: '2027-01-01',
+    title: { en: 'Choose the gem', es: 'Elige la gema' },
+    text: {
+      en: 'The black dragon now comes with a diamond, an emerald, a sapphire, an amethyst or a ruby too, and its eyes match the stone. The Grand Tourbillon, in gold or silver, also lets you change its gem. Pick it under the colour, on each design’s page.',
+      es: 'El dragón negro ahora también viene con diamante, esmeralda, zafiro, amatista o rubí, y sus ojos combinan con la piedra. El Gran tourbillon, dorado o plateado, también te deja cambiar su gema. Se elige debajo del color, en la página de cada diseño.',
+    },
+    releases: ['v1.19.0'],
+    pictures: ['kraken/dragon#negro.esmeralda.full', 'kraken/dragon#negro.zafiro.full', 'kraken/tourbillon#plata.amatista.full', 'kraken/dragon#negro.rubi.full', 'kraken/tourbillon#original.esmeralda.full'],
+    link: { to: 'kraken/dragon/#negro.esmeralda.full', label: { en: 'See the black dragon', es: 'Ver el dragón negro' } },
+  },
+  {
+    date: '2027-01-01',
     title: { en: 'A dragon, and a silver tourbillon', es: 'Un dragón y un tourbillon plateado' },
     text: {
       en: 'A dragon sculpted scale by scale coils round the earth above a skeleton movement with its own tourbillon. It comes in red, green, blue, gold and black, full screen and for CAM’s three modes. The Grand Tourbillon also comes in silver now, and both turn slower: one orbit takes 20 seconds instead of 8. If you use it, download it again. They are for round screens.',
