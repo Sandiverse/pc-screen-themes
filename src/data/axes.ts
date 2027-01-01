@@ -71,7 +71,7 @@ export const AXES: Record<string, Axis> = {
   colour: {
     id: 'colour',
     label: { en: 'Colour', es: 'Color' },
-    order: THEME_KEYS,
+    order: [...THEME_KEYS, 'original', 'plata', 'jade', 'oro', 'negro'],
     values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
   },
   // cats and dogs: each design says what its breeds are called (catalog.ts)

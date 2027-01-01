@@ -23,6 +23,7 @@ export interface Variant {
   thumb?: string; // a breed's small picture, for its button
   og?: string; // social-preview image (JPEG), on a design's featured file
   seconds?: number;
+  fps?: number; // a GIF's frames a second, when they aren't 25
   versions: Version[]; // oldest first; the last one is the file itself
   fresh: number; // when it was added or reworked: the release's major.minor as one number (a fix, vX.Y.Z, isn't news)
 }
@@ -66,6 +67,7 @@ interface ManifestFile {
   thumb?: string;
   og?: string;
   seconds?: number;
+  fps?: number; // a GIF's frames a second, when they aren't 25
   history?: (Version & { sha256: string })[]; // copies in earlier releases, oldest first
 }
 
@@ -89,6 +91,10 @@ const s = (id: string, colour: string, en: [string, string, string], es: [string
 const pets = (id: string, en: [string, string, string], es: [string, string, string], breeds: Record<string, [string, string, string]>): DesignDef =>
   ({ ...s(id, '', en, es), values: { breed: Object.fromEntries(Object.entries(breeds).map(([b, [c, x, y]]) => [b, { label: { en: x, es: y }, swatches: [c, '#ffffff'] }])) } });
 
+// and for the ones in several finishes (scenes with axis 'colour'): [dot's colours, name in English and Spanish]; the first one is shown
+const hues = (id: string, en: [string, string, string], es: [string, string, string], colours: Record<string, [string, string, string, string]>): DesignDef =>
+  ({ ...s(id, '', en, es), featured: Object.keys(colours)[0], values: { colour: Object.fromEntries(Object.entries(colours).map(([c, [a, b, x, y]]) => [c, { label: { en: x, es: y }, swatches: [a, b] }])) } });
+
 const DEFS: DesignDef[] = [
   // ── AIO coolers (device 'kraken'), full colour ──
   pets('gatos', ['Cats', 'Eight cats that look around, blink slowly and twitch their ears, from an orange tabby to a white Persian.', 'Pick your cat: it peeks out of a cardboard box that carries the temperatures, its tail hanging out.'],
@@ -101,8 +107,12 @@ const DEFS: DesignDef[] = [
     ['Último tren', 'Una estación junto al mar después de la lluvia: el tren llega, abre las puertas sobre el andén mojado y se va.', 'Las temperaturas flotan en el cielo del atardecer sobre una estación junto al mar, donde para y se va el último tren.']),
   s('singularidad', '#ff9a3c', ['Black Hole', 'A black hole bends the light of the burning disk that turns around it.', 'A black hole seen from above: the temperatures sit in its shadow, with the burning disk around them.'],
     ['Agujero negro', 'Un agujero negro curva la luz del disco ardiente que gira a su alrededor.', 'Un agujero negro visto desde arriba: las temperaturas quedan en su sombra, rodeadas por el disco ardiente.']),
-  s('tourbillon', '#e0905a', ['Grand Tourbillon', 'Haute horlogerie in 3D: a three-axis tourbillon, an enamel globe, a faceted gem and a ruby planet orbit over a starry dial.', 'A tourbillon, a globe, a gem and a ruby planet orbit around the temperatures over a starry dial.'],
-    ['Gran tourbillon', 'Alta relojería en 3D: un tourbillon de tres ejes, un globo esmaltado, una gema facetada y un planeta de rubí orbitan sobre un dial estrellado.', 'Un tourbillon, un globo, una gema y un planeta de rubí orbitan alrededor de las temperaturas sobre un dial estrellado.']),
+  hues('dragon', ['Celestial Dragon', 'A sculpted dragon coils round the earth above a skeleton movement: every scale and fang is its own piece, and a tourbillon, a cut gem and the wheels turn slowly.', 'The dragon curls round the temperatures, its head above them and the earth held in the curve of its tail.'],
+    ['Dragón celestial', 'Un dragón esculpido se enrosca en la Tierra sobre un movimiento calado: cada escama y colmillo es una pieza, y giran despacio un tourbillon, una gema tallada y los engranajes.', 'El dragón rodea las temperaturas, con la cabeza sobre ellas y la Tierra en la curva de la cola.'],
+    { rojo: ['#c8102a', '#f2c08a', 'Red and gold', 'Rojo y oro'], jade: ['#12984a', '#f2c08a', 'Green with a red crest', 'Verde con cresta roja'], azul: ['#1f49d8', '#f2c08a', 'Blue and gold', 'Azul y oro'], oro: ['#dca73a', '#fff0c8', 'Gold', 'Oro'], negro: ['#1b1c21', '#cfd4de', 'Black and steel', 'Negro y acero'] }),
+  hues('tourbillon', ['Grand Tourbillon', 'Haute horlogerie in 3D: a three-axis tourbillon, an enamel globe, a faceted gem and a ruby planet orbit over a starry dial.', 'A tourbillon, a globe, a gem and a ruby planet orbit around the temperatures over a starry dial.'],
+    ['Gran tourbillon', 'Alta relojería en 3D: un tourbillon de tres ejes, un globo esmaltado, una gema facetada y un planeta de rubí orbitan sobre un dial estrellado.', 'Un tourbillon, un globo, una gema y un planeta de rubí orbitan alrededor de las temperaturas sobre un dial estrellado.'],
+    { original: ['#e0905a', '#ffffff', 'Gold', 'Dorado'], plata: ['#b9c0cc', '#ffffff', 'Silver', 'Plateado'] }),
   s('koi', '#2f8f86', ['Koi Pond', 'Three koi circle a clear pond, under ripples, lily pads and drifting petals.', 'Three koi swim around the temperatures in a clear pond, among lily pads and ripples.'],
     ['Estanque koi', 'Tres koi dan vueltas en un estanque claro, entre ondas, lirios y pétalos.', 'Tres koi nadan alrededor de las temperaturas en un estanque claro, entre lirios y ondas.']),
   s('eclipse', '#35b0b8', ['Eclipse Eye', 'The whole screen is an eye: its pupil is an eclipse, and when it wakes its petals open and turn.', 'The eye’s pupil grows into an eclipse that holds the temperatures, crowned by petals and moon phases.'],
@@ -246,7 +256,7 @@ function build(def: DesignDef): Design {
   const variants: Variant[] = files.map((f) => ({
     key: key(f),
     axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
-    clip: f.clip, thumb: f.thumb, og: f.og, seconds: f.seconds, versions: versionsOf(f), fresh: freshness(f),
+    clip: f.clip, thumb: f.thumb, og: f.og, seconds: f.seconds, fps: f.fps, versions: versionsOf(f), fresh: freshness(f),
   }));
   const axes = present.filter((a) => new Set(files.map((f) => f.axes[a])).size > 1);
   const featured = variants.find((v) => v.key === def.featured) ?? variants.find((v) => v.axes.colour === def.featured) ?? variants[0];
@@ -274,7 +284,7 @@ for (const d of DEFS) if (d.device === 'kraken' && FULL_BLURB[d.id]) {
 }
 
 // the coolers' own order mixes the two families, so the first rows show how different they are; the rest follow as listed
-const FIRST = ['gatos', 'jarvis', 'tren', 'perros', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
+const FIRST = ['dragon', 'gatos', 'jarvis', 'tren', 'perros', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
   'orbita', 'futbol', 'basquet', 'fogata', 'dividida', 'ventana', 'nieve', 'lluvia', 'cafe', 'rueda', 'tunel', 'circulo', 'arcade', 'turbina', 'reloj'];
 const place = (d: DesignDef) => (d.device === 'kraken' && FIRST.includes(d.id) ? FIRST.indexOf(d.id) : FIRST.length);
 DEFS.sort((a, b) => place(a) - place(b));

@@ -607,6 +607,347 @@
   },
   {
    "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "rojo",
+    "layout": "dual"
+   },
+   "file": "dragon-rojo.gif",
+   "live": "/live/play-video.html?design=dragon&theme=rojo&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-rojo-dual.mp4",
+   "poster": "/previews/kraken/dragon-rojo.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "og": "/previews/kraken/og/dragon.jpg",
+   "bytes": 17807113,
+   "sha256": "096d90df4feb74e7ea030cc550184f8e1c80e42391e2d39056e1011c73dd2fe5",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "rojo",
+    "layout": "single"
+   },
+   "file": "dragon-rojo-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=rojo&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-rojo-single.mp4",
+   "poster": "/previews/kraken/dragon-rojo-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 22067106,
+   "sha256": "12984da9316f87a59682897489b52d67594713a07b3c7137836af0ed7ff30bd7",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "rojo",
+    "layout": "triple"
+   },
+   "file": "dragon-rojo-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=rojo&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-rojo-triple.mp4",
+   "poster": "/previews/kraken/dragon-rojo-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 16946071,
+   "sha256": "05c11701c603956bef1ed251913858619d171a6f8200fab7065b0f9fcf23c3b2",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "rojo",
+    "layout": "full"
+   },
+   "file": "dragon-rojo-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=rojo&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-rojo-full.mp4",
+   "poster": "/previews/kraken/dragon-rojo-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29275007,
+   "sha256": "49b7f39129db93c3d3c5c416f162d941701afa4d73aa1976e3c871e713e7b0c9",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "oro",
+    "layout": "dual"
+   },
+   "file": "dragon-oro.gif",
+   "live": "/live/play-video.html?design=dragon&theme=oro&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-oro-dual.mp4",
+   "poster": "/previews/kraken/dragon-oro.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19343600,
+   "sha256": "164592f6bf44641c52e0bf21faf65bafdc454d05e5d3f66f36779eee712904ae",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "oro",
+    "layout": "single"
+   },
+   "file": "dragon-oro-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=oro&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-oro-single.mp4",
+   "poster": "/previews/kraken/dragon-oro-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 23141442,
+   "sha256": "5e3bb01c95a07844b42148456106c98e64caf9ddb14dca812d39dcfe0e4e9117",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "oro",
+    "layout": "triple"
+   },
+   "file": "dragon-oro-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=oro&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-oro-triple.mp4",
+   "poster": "/previews/kraken/dragon-oro-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 18865685,
+   "sha256": "92e421d9491a13f2537b5139caa66a45ae283e03c1017bcca1b67db02ad2b70b",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "oro",
+    "layout": "full"
+   },
+   "file": "dragon-oro-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=oro&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-oro-full.mp4",
+   "poster": "/previews/kraken/dragon-oro-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30602289,
+   "sha256": "b0497b68fd55ac0b0a3a609c1bcf954f85cedddc7deb45b08f915adafe491771",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "jade",
+    "layout": "dual"
+   },
+   "file": "dragon-jade.gif",
+   "live": "/live/play-video.html?design=dragon&theme=jade&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-jade-dual.mp4",
+   "poster": "/previews/kraken/dragon-jade.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 17629332,
+   "sha256": "6d0858a7ed61b8f569215c2055972d0adbca0cc9f279df1b66c0f50b5d552c72",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "jade",
+    "layout": "single"
+   },
+   "file": "dragon-jade-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=jade&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-jade-single.mp4",
+   "poster": "/previews/kraken/dragon-jade-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 21196365,
+   "sha256": "3a565d98d492df4738b40fdb53979ecb4d3685079c906530f3d2888b4891f286",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "jade",
+    "layout": "triple"
+   },
+   "file": "dragon-jade-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=jade&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-jade-triple.mp4",
+   "poster": "/previews/kraken/dragon-jade-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 17261541,
+   "sha256": "aa10cdd0e0e1e2b0c6748b2ad91f2ca84e61ce63555f6037984382415b6d08c8",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "jade",
+    "layout": "full"
+   },
+   "file": "dragon-jade-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=jade&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-jade-full.mp4",
+   "poster": "/previews/kraken/dragon-jade-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29282898,
+   "sha256": "027151834ff2e790383817cc8d52ab644d94b81f7fa3438b7f04e3d994f4b92a",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "layout": "dual"
+   },
+   "file": "dragon-negro.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-dual.mp4",
+   "poster": "/previews/kraken/dragon-negro.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 19674391,
+   "sha256": "15ce94563d3eb0937cfe1521fbd18cdc8c4b50affdd08033e4cebbeb10d1fcf6",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "layout": "single"
+   },
+   "file": "dragon-negro-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-single.mp4",
+   "poster": "/previews/kraken/dragon-negro-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 25265597,
+   "sha256": "82919fdb54271d31c69f84fc572e498073287ca87ed08beef5c74f8d38dbdd11",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "layout": "triple"
+   },
+   "file": "dragon-negro-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-triple.mp4",
+   "poster": "/previews/kraken/dragon-negro-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 20333188,
+   "sha256": "1fc6af9676965ad110cda8d62cf58edc2b5e7e2dc0961b90e7f6f5b4640d2a3c",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "negro",
+    "layout": "full"
+   },
+   "file": "dragon-negro-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=negro&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-negro-full.mp4",
+   "poster": "/previews/kraken/dragon-negro-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31110647,
+   "sha256": "986b3876f6e314eae6b150f0111c75469855915dc46e173dd65ea0228261acac",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "azul",
+    "layout": "dual"
+   },
+   "file": "dragon-azul.gif",
+   "live": "/live/play-video.html?design=dragon&theme=azul&cam=dual&at=2",
+   "clip": "/previews/kraken/video/dragon-azul-dual.mp4",
+   "poster": "/previews/kraken/dragon-azul.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 18289111,
+   "sha256": "a37190ea81f4f765c41a465ebf4e0a63f7e27e530a03b659250bba421caf714d",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "azul",
+    "layout": "single"
+   },
+   "file": "dragon-azul-single.gif",
+   "live": "/live/play-video.html?design=dragon&theme=azul&cam=single&at=2",
+   "clip": "/previews/kraken/video/dragon-azul-single.mp4",
+   "poster": "/previews/kraken/dragon-azul-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 22768634,
+   "sha256": "d75fed877436d9152c52110e80f39a65e721f95c17781794111fd2f441d68c66",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "azul",
+    "layout": "triple"
+   },
+   "file": "dragon-azul-triple.gif",
+   "live": "/live/play-video.html?design=dragon&theme=azul&cam=triple&at=2",
+   "clip": "/previews/kraken/video/dragon-azul-triple.mp4",
+   "poster": "/previews/kraken/dragon-azul-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 18499612,
+   "sha256": "ada3f7fe9b3cb73da4c0423f20a0cca7fdfcee4179a7c45e4b0e02ecc7bd702a",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "dragon",
+   "axes": {
+    "colour": "azul",
+    "layout": "full"
+   },
+   "file": "dragon-azul-full.gif",
+   "live": "/live/play-video.html?design=dragon&theme=azul&cam=full&at=2",
+   "clip": "/previews/kraken/video/dragon-azul-full.mp4",
+   "poster": "/previews/kraken/dragon-azul-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31239934,
+   "sha256": "48aa109ebe2e828690844b46ee2bf64d569116fbb79431ead43f2758d7259736",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
    "design": "eclipse",
    "axes": {
     "colour": "original",
@@ -2418,14 +2759,22 @@
     "layout": "dual"
    },
    "file": "tourbillon.gif",
-   "live": "/live/play-video.html?design=tourbillon&cam=dual",
-   "clip": "/previews/kraken/video/tourbillon-dual.mp4",
-   "poster": "/previews/kraken/tourbillon.avif",
-   "seconds": 8.0,
+   "live": "/live/play-video.html?design=tourbillon&theme=original&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-original-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-original.avif",
+   "seconds": 20.0,
+   "fps": 20,
    "og": "/previews/kraken/og/tourbillon.jpg",
-   "bytes": 23342187,
-   "sha256": "ce87e3eb704dd54b74bb17748517b20bbf949302fe275bbac7fcc6ba09c14e8c",
-   "release": "v1.16.0"
+   "bytes": 29761066,
+   "sha256": "0214166326872d1d24737205e8a8920f4bab125d81d0fd2d5e58f1f395159444",
+   "release": "v1.18.0",
+   "history": [
+    {
+     "release": "v1.16.0",
+     "bytes": 23342187,
+     "sha256": "ce87e3eb704dd54b74bb17748517b20bbf949302fe275bbac7fcc6ba09c14e8c"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -2435,13 +2784,21 @@
     "layout": "single"
    },
    "file": "tourbillon-single.gif",
-   "live": "/live/play-video.html?design=tourbillon&cam=single",
-   "clip": "/previews/kraken/video/tourbillon-single.mp4",
-   "poster": "/previews/kraken/tourbillon-single.avif",
-   "seconds": 8.0,
-   "bytes": 23803751,
-   "sha256": "f7b34acc888f583ab5b6589130c1aa69c7b662de9090874cd1e04f57621c9e72",
-   "release": "v1.16.0"
+   "live": "/live/play-video.html?design=tourbillon&theme=original&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-original-single.mp4",
+   "poster": "/previews/kraken/tourbillon-original-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29988215,
+   "sha256": "380e970bf5338a2f97d52a6cecd1bae86c7b42c85b5e2782bb4046f84e077449",
+   "release": "v1.18.0",
+   "history": [
+    {
+     "release": "v1.16.0",
+     "bytes": 23803751,
+     "sha256": "f7b34acc888f583ab5b6589130c1aa69c7b662de9090874cd1e04f57621c9e72"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -2451,13 +2808,21 @@
     "layout": "triple"
    },
    "file": "tourbillon-triple.gif",
-   "live": "/live/play-video.html?design=tourbillon&cam=triple",
-   "clip": "/previews/kraken/video/tourbillon-triple.mp4",
-   "poster": "/previews/kraken/tourbillon-triple.avif",
-   "seconds": 8.0,
-   "bytes": 23579001,
-   "sha256": "946d147e3f2f71d767ebcf277af375b9b6f1c87c84194db6f40eb1c1ab9988c6",
-   "release": "v1.16.0"
+   "live": "/live/play-video.html?design=tourbillon&theme=original&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-original-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-original-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 29384050,
+   "sha256": "b3260e92d7e1ff3fa6de0373aa364baf8684ab0c94ec9bfecf2428102eedf20d",
+   "release": "v1.18.0",
+   "history": [
+    {
+     "release": "v1.16.0",
+     "bytes": 23579001,
+     "sha256": "946d147e3f2f71d767ebcf277af375b9b6f1c87c84194db6f40eb1c1ab9988c6"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -2467,13 +2832,89 @@
     "layout": "full"
    },
    "file": "tourbillon-full.gif",
-   "live": "/live/play-video.html?design=tourbillon&cam=full",
-   "clip": "/previews/kraken/video/tourbillon-full.mp4",
-   "poster": "/previews/kraken/tourbillon-full.avif",
-   "seconds": 8.0,
-   "bytes": 33555185,
-   "sha256": "e0b0ffb60dbe2aee927ffb8bbd839b0766a7b0171e02909e54576269b7ea442c",
-   "release": "v1.16.0"
+   "live": "/live/play-video.html?design=tourbillon&theme=original&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-original-full.mp4",
+   "poster": "/previews/kraken/tourbillon-original-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 47305788,
+   "sha256": "a4fdc7f300180a99948e91bad650ae81107ff6767fce844fd2c4885761dae0d4",
+   "release": "v1.18.0",
+   "history": [
+    {
+     "release": "v1.16.0",
+     "bytes": 33555185,
+     "sha256": "e0b0ffb60dbe2aee927ffb8bbd839b0766a7b0171e02909e54576269b7ea442c"
+    }
+   ]
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "layout": "dual"
+   },
+   "file": "tourbillon-plata.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata&cam=dual",
+   "clip": "/previews/kraken/video/tourbillon-plata-dual.mp4",
+   "poster": "/previews/kraken/tourbillon-plata.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 31571986,
+   "sha256": "56cbabeb74a2e8aa8eadb566f706c22930b4b24f5f1936d691c917a696d95f23",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "layout": "single"
+   },
+   "file": "tourbillon-plata-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata&cam=single",
+   "clip": "/previews/kraken/video/tourbillon-plata-single.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-single.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 32332976,
+   "sha256": "6e36a4521e8c5e8bde5e8d54ed2392bfd899ec5f502004ccb47870e3c5aade17",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "layout": "triple"
+   },
+   "file": "tourbillon-plata-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata&cam=triple",
+   "clip": "/previews/kraken/video/tourbillon-plata-triple.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-triple.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 30954081,
+   "sha256": "17532a974acd7038efb7ada59baa36f2806ad0592ebe45d75dc79605628ba2a4",
+   "release": "v1.18.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "plata",
+    "layout": "full"
+   },
+   "file": "tourbillon-plata-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&theme=plata&cam=full",
+   "clip": "/previews/kraken/video/tourbillon-plata-full.mp4",
+   "poster": "/previews/kraken/tourbillon-plata-full.avif",
+   "seconds": 20.0,
+   "fps": 20,
+   "bytes": 51278612,
+   "sha256": "7307ec7a698e722354f2c44f76acd08db4281212595b2610b253bcd8bd4c0400",
+   "release": "v1.18.0"
   },
   {
    "device": "kraken",

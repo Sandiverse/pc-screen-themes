@@ -130,7 +130,7 @@ export const ui = {
 
   downloadGif: { en: 'Download GIF', es: 'Descargar GIF' },
   details: { en: 'Details', es: 'Detalles' },
-  krakenSpecs: { en: '{px}×{px} · 25 fps · {s} s loop · GIF', es: '{px}×{px} · 25 fps · loop de {s} s · GIF' },
+  krakenSpecs: { en: '{px}×{px} · {fps} fps · {s} s loop · GIF', es: '{px}×{px} · {fps} fps · loop de {s} s · GIF' },
   xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
   xyzSpecsBoth: {
     en: '1920×462 or 462×1920 (vertical) · {s} s loop · .vmax for XYZ Nexus Software',

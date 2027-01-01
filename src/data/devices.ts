@@ -9,7 +9,7 @@ export interface Device {
   title: Text; // after a design's name in its page's title, so searches for the hardware find it
   shape: 'lcd' | 'strip'; // how previews are framed; an lcd is round unless its data-screen says square or mini
   download: UiKey;
-  specs: (lang: Lang, seconds?: number, vertical?: boolean, px?: number) => string; // vertical: the design also comes upright; px: a cooler's LCD
+  specs: (lang: Lang, seconds?: number, vertical?: boolean, px?: number, fps?: number) => string; // vertical: the design also comes upright; px: a cooler's LCD
 }
 
 export const DEVICES: Device[] = [
@@ -19,7 +19,7 @@ export const DEVICES: Device[] = [
     title: { en: 'Free GIF for NZXT Kraken and AIO LCDs', es: 'GIF gratis para NZXT Kraken y coolers AIO' },
     shape: 'lcd',
     download: 'downloadGif',
-    specs: (lang, seconds, _vertical, px) => t(lang, 'krakenSpecs', { px: px ?? 640, s: new Intl.NumberFormat(lang).format(seconds ?? 6) }),
+    specs: (lang, seconds, _vertical, px, fps) => t(lang, 'krakenSpecs', { px: px ?? 640, fps: fps ?? 25, s: new Intl.NumberFormat(lang).format(seconds ?? 6) }),
   },
   {
     id: 'xyz',

@@ -23,7 +23,7 @@ const coolers = designsOf('kraken'), strips = designsOf('xyz');
 const full = coolers.map((design) => ({ design, view: design.group === 'full' ? undefined : 'full' })).filter(({ design, view }) => !view || layoutVariant(design, view));
 // the colours every card can switch to (the cooler designs share one palette)
 const live = coolers.flatMap((d) => d.variants).map((v) => v.axes.colour);
-const colours = AXES.colour.order.filter((c) => live.includes(c));
+const colours = AXES.colour.order.filter((c) => c in AXES.colour.values && live.includes(c));   // a design's own finishes (silver, jade) aren't shared
 ---
 <Layout lang={lang} title={t(lang, 'metaTitle')} data={[{ '@type': 'WebSite', name: t(lang, 'siteName'), url: new URL('/', Astro.site).href, inLanguage: lang, description: t(lang, 'metaDescription') }]}>
   <script is:inline>

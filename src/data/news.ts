@@ -16,6 +16,17 @@ export interface News {
 export const NEWS: News[] = [
   {
     date: '2027-01-01',
+    title: { en: 'A dragon, and a silver tourbillon', es: 'Un dragón y un tourbillon plateado' },
+    text: {
+      en: 'A dragon sculpted scale by scale coils round the earth above a skeleton movement with its own tourbillon. It comes in red, green, blue, gold and black, full screen and for CAM’s three modes. The Grand Tourbillon also comes in silver now, and both turn slower: one orbit takes 20 seconds instead of 8. If you use it, download it again. They are for round screens.',
+      es: 'Un dragón esculpido escama por escama se enrosca en la Tierra sobre un movimiento calado con su propio tourbillon. Viene en rojo, verde, azul, oro y negro, a pantalla completa y para los tres modos de CAM. El Gran tourbillon ahora también viene en plateado, y los dos giran más despacio: una vuelta tarda 20 segundos en vez de 8. Si lo usas, descárgalo de nuevo. Son para pantallas redondas.',
+    },
+    releases: ['v1.18.0'],
+    pictures: ['kraken/dragon#rojo.full', 'kraken/dragon#negro.full', 'kraken/tourbillon#plata.full', 'kraken/dragon#jade.full', 'kraken/dragon#oro.full'],
+    link: { to: 'kraken/dragon/', label: { en: 'See the dragon', es: 'Ver el dragón' } },
+  },
+  {
+    date: '2027-01-01',
     title: { en: 'Cats and dogs', es: 'Gatos y perros' },
     text: {
       en: 'Eight cats and eight dogs, drawn in 3D hair by hair. The cats look around and blink slowly; the dogs pant and tilt their heads. With temperatures, the cats peek out of a cardboard box and the dogs lean on a wooden fence. They are for round screens.',
