@@ -164,6 +164,11 @@ def sync_live():
     print(f'live player: {len(want)} files, {copied} updated', flush=True)
 
 
+def live_version():
+    """A mark of what is in public/live/. Players are asked for with it (catalog.ts), so no browser plays one it kept from before."""
+    return hashlib.sha256(b''.join((KRAKEN / f).read_bytes() for f in LIVE_FILES)).hexdigest()[:8]
+
+
 # ---------------------------------------------------------------- Kraken Elite 360
 
 def scene_kinds():
@@ -267,7 +272,7 @@ def kraken(layouts, colours):
     names = {p.name for p in folders}
     for folder in folders:
         design = folder.name
-        if design in made:
+        if design in made or (KRAKEN / 'scenes' / f'{design}.js').is_file():   # a draft scene isn't listed
             continue
         shown = design.removesuffix('-temp') if design.removesuffix('-temp') in names else design   # its page
         plain = 'full' if f'{design}-temp' in names else 'dual'   # what a file without a layout suffix is
@@ -538,7 +543,7 @@ def main():
             raise SystemExit('--retag needs a manifest in the current format: run a full build first')
     else:
         files = [f for name, adapt in ADAPTERS.items() for f in adapt(ctx)]
-        data = {'cam': ctx['cam'], 'palette': ctx['palette'], 'files': files}
+        data = {'cam': ctx['cam'], 'palette': ctx['palette'], 'player': live_version(), 'files': files}
         total = sum(f.stat().st_size for f in PUBLIC.rglob('*') if f.is_file())
         print(f'previews: {total / 1048576:.1f} MB')
     changed, replaced = assign_releases(data['files'], release)

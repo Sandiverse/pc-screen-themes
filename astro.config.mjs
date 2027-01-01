@@ -11,8 +11,8 @@ const joined = ['en', 'es'].flatMap((lang) => ['jarvis', 'reactor', 'turbina', '
 export default defineConfig({
   site: process.env.SITE_URL || (domain ? `https://${domain}` : 'http://localhost:4321'),
   trailingSlash: 'always',
-  // the first cat, a single drawing, gave way to the cats in breeds the same day (2027-01-01)
-  redirects: Object.fromEntries([...joined, ...['en', 'es'].map((lang) => [`/${lang}/kraken/gato/`, `/${lang}/kraken/gatos/#negro.full`])]),
+  // the cats and dogs, listed for a day (v1.16.0 and v1.17.0)
+  redirects: Object.fromEntries([...joined, ...['en', 'es'].flatMap((lang) => ['gato', 'gatos', 'perros'].map((d) => [`/${lang}/kraken/${d}/`, `/${lang}/#kraken-full`]))]),
   adapter: vercel(),
   image: { service: passthroughImageService() },   // no image processing here: keeps sharp (20 MB) out of the function
   env: {

@@ -88,7 +88,7 @@ export const AXES: Record<string, Axis> = {
       rubi: { label: { en: 'Ruby', es: 'Rubí' }, swatches: ['#e0173a'] },
     },
   },
-  // cats and dogs: each design says what its breeds are called (catalog.ts)
+  // for animals (none listed now): each design says what its breeds are called (catalog.ts)
   breed: {
     id: 'breed',
     label: { en: 'Breed', es: 'Raza' },

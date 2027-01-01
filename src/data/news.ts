@@ -18,12 +18,12 @@ export const NEWS: News[] = [
     date: '2027-01-01',
     title: { en: 'Choose the gem', es: 'Elige la gema' },
     text: {
-      en: 'The black dragon now comes with a diamond, an emerald, a sapphire, an amethyst or a ruby too, and its eyes match the stone. The Grand Tourbillon, in gold or silver, also lets you change its gem. Pick it under the colour, on each design’s page.',
-      es: 'El dragón negro ahora también viene con diamante, esmeralda, zafiro, amatista o rubí, y sus ojos combinan con la piedra. El Gran tourbillon, dorado o plateado, también te deja cambiar su gema. Se elige debajo del color, en la página de cada diseño.',
+      en: 'Every dragon now comes with six gems: yellow or clear diamond, emerald, sapphire, amethyst and ruby. Its eyes match the stone in most of them. The Grand Tourbillon, in gold or silver, also lets you change its gem. Pick it under the colour, on each design’s page.',
+      es: 'Todos los dragones vienen ahora con seis gemas: diamante amarillo o transparente, esmeralda, zafiro, amatista y rubí. En casi todos, los ojos combinan con la piedra. El Gran tourbillon, dorado o plateado, también te deja cambiar su gema. Se elige debajo del color, en la página de cada diseño.',
     },
-    releases: ['v1.19.0'],
-    pictures: ['kraken/dragon#negro.esmeralda.full', 'kraken/dragon#negro.zafiro.full', 'kraken/tourbillon#plata.amatista.full', 'kraken/dragon#negro.rubi.full', 'kraken/tourbillon#original.esmeralda.full'],
-    link: { to: 'kraken/dragon/#negro.esmeralda.full', label: { en: 'See the black dragon', es: 'Ver el dragón negro' } },
+    releases: ['v1.20.0', 'v1.19.0'],
+    pictures: ['kraken/dragon#negro.esmeralda.full', 'kraken/dragon#rojo.zafiro.full', 'kraken/tourbillon#plata.amatista.full', 'kraken/dragon#oro.rubi.full', 'kraken/dragon#azul.amatista.full'],
+    link: { to: 'kraken/dragon/#negro.esmeralda.full', label: { en: 'See the dragons', es: 'Ver los dragones' } },
   },
   {
     date: '2027-01-01',
@@ -35,17 +35,6 @@ export const NEWS: News[] = [
     releases: ['v1.18.0'],
     pictures: ['kraken/dragon#rojo.full', 'kraken/dragon#negro.full', 'kraken/tourbillon#plata.full', 'kraken/dragon#jade.full', 'kraken/dragon#oro.full'],
     link: { to: 'kraken/dragon/', label: { en: 'See the dragon', es: 'Ver el dragón' } },
-  },
-  {
-    date: '2027-01-01',
-    title: { en: 'Cats and dogs', es: 'Gatos y perros' },
-    text: {
-      en: 'Eight cats and eight dogs, drawn in 3D hair by hair. The cats look around and blink slowly; the dogs pant and tilt their heads. With temperatures, the cats peek out of a cardboard box and the dogs lean on a wooden fence. They are for round screens.',
-      es: 'Ocho gatos y ocho perros, hechos en 3D pelo por pelo. Los gatos miran a los lados y parpadean lento; los perros jadean y ladean la cabeza. Con temperaturas, los gatos asoman de una caja de cartón y los perros se apoyan en una valla de madera. Son para pantallas redondas.',
-    },
-    releases: ['v1.17.0'],
-    pictures: ['kraken/gatos#naranja.full', 'kraken/perros#shiba.full', 'kraken/gatos#siames.full', 'kraken/perros#husky.full', 'kraken/gatos#esmoquin.full'],
-    link: { to: 'kraken/gatos/', label: { en: 'Choose yours', es: 'Elige el tuyo' } },
   },
   {
     date: '2027-01-01',

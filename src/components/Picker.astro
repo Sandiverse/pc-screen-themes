@@ -223,7 +223,7 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
       root.classList.toggle('is-tall', v.tall);
       frame.classList.toggle('tall', v.tall);
       frame.dataset.screen = screen;
-      // most colours come with one gem: nothing to choose there
+      // a colour that comes with one gem has nothing to choose there
       const gems = root.querySelector<HTMLElement>('[data-group="gem"]');
       if (gems) gems.hidden = !variants.some((w) => w.axes.colour === v.axes.colour && w.axes.gem !== v.axes.gem);
       const layouts = root.querySelector<HTMLElement>('[data-group="layout"]');
