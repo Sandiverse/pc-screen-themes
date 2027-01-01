@@ -98,7 +98,7 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
         </div>
       );
     })}
-    {live && !hasScreens && <p class="hint row">{t(lang, 'roundOnly')} {status(SCREENS[0])}</p>}
+    {live && !hasScreens && <p class="hint row">{t(lang, 'roundOnly')} {design.scene ? t(lang, 'untestedScreen') : status(SCREENS[0])}</p>}
 
     {/* on phones this stays at the bottom of the window */}
     <div class="dock">

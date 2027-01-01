@@ -19,7 +19,7 @@ export const DEVICES: Device[] = [
     title: { en: 'Free GIF for NZXT Kraken and AIO LCDs', es: 'GIF gratis para NZXT Kraken y coolers AIO' },
     shape: 'lcd',
     download: 'downloadGif',
-    specs: (lang, _seconds, _vertical, px) => t(lang, 'krakenSpecs', { px: px ?? 640 }),
+    specs: (lang, seconds, _vertical, px) => t(lang, 'krakenSpecs', { px: px ?? 640, s: new Intl.NumberFormat(lang).format(seconds ?? 6) }),
   },
   {
     id: 'xyz',

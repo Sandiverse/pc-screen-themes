@@ -282,6 +282,1287 @@
  "files": [
   {
    "device": "kraken",
+   "design": "arcade",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "arcade.gif",
+   "live": "/live/play-video.html?design=arcade&cam=dual",
+   "poster": "/previews/kraken/arcade.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/arcade.jpg",
+   "bytes": 1450958,
+   "sha256": "351f112ea6fd2baa7b49d1987dac92ec5b3608afea812d9654de417f55821071",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "arcade",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "arcade-single.gif",
+   "live": "/live/play-video.html?design=arcade&cam=single",
+   "poster": "/previews/kraken/arcade-single.avif",
+   "seconds": 8.0,
+   "bytes": 1518210,
+   "sha256": "1e61c6fb772fdbcd4624544e24e83cefb527b0e28937dfdef494b845cd75f7d1",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "arcade",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "arcade-triple.gif",
+   "live": "/live/play-video.html?design=arcade&cam=triple",
+   "poster": "/previews/kraken/arcade-triple.avif",
+   "seconds": 8.0,
+   "bytes": 1604518,
+   "sha256": "866e7ec604dae353c3f11298a34c39ed1e95d839f6f1ba55d86c487c029f397b",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "arcade",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "arcade-full.gif",
+   "live": "/live/play-video.html?design=arcade&cam=full",
+   "poster": "/previews/kraken/arcade-full.avif",
+   "seconds": 8.0,
+   "bytes": 1169468,
+   "sha256": "960dff1cb2475da367a9f05a2e06a559e195c5958c7779fb9af8c2e6fce285e6",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "basquet",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "basquet.gif",
+   "live": "/live/play-video.html?design=basquet&cam=dual&at=3.6",
+   "poster": "/previews/kraken/basquet.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/basquet.jpg",
+   "bytes": 9208912,
+   "sha256": "7638187d2b4ef041dae0a1bdbb3d329f9d2b9c1407413a4a45fab98ea3ade575",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "basquet",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "basquet-single.gif",
+   "live": "/live/play-video.html?design=basquet&cam=single&at=3.6",
+   "poster": "/previews/kraken/basquet-single.avif",
+   "seconds": 6.0,
+   "bytes": 8685131,
+   "sha256": "bc8ccf11aa389a678f6e70ff5a95a3b1a864291a9a7bb93f9ab9ddf3f44e6113",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "basquet",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "basquet-triple.gif",
+   "live": "/live/play-video.html?design=basquet&cam=triple&at=3.6",
+   "poster": "/previews/kraken/basquet-triple.avif",
+   "seconds": 6.0,
+   "bytes": 8767729,
+   "sha256": "41e2f0e13c366e49995c52b23ad50a06101fcc9d1d9d92318e9fc9bdfd2853d4",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "basquet",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "basquet-full.gif",
+   "live": "/live/play-video.html?design=basquet&cam=full&at=3.6",
+   "poster": "/previews/kraken/basquet-full.avif",
+   "seconds": 6.0,
+   "bytes": 11545667,
+   "sha256": "43a40aab68b0602deb8c2670c3bfc7feb49293fd2dddac92156bc5dfd6e04744",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "bloques",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "bloques.gif",
+   "live": "/live/play-video.html?design=bloques&cam=dual",
+   "poster": "/previews/kraken/bloques.avif",
+   "seconds": 12.0,
+   "og": "/previews/kraken/og/bloques.jpg",
+   "bytes": 17813941,
+   "sha256": "ba421c9c2dd7fea7a712e3e62a456d8a1aadcb940ab3cc5c66847d036232e709",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "bloques",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "bloques-single.gif",
+   "live": "/live/play-video.html?design=bloques&cam=single",
+   "poster": "/previews/kraken/bloques-single.avif",
+   "seconds": 12.0,
+   "bytes": 17167898,
+   "sha256": "38019f1b77e3c9f6a121ccf7f4b092aeb7831afd58af0eab944f00c02af303f3",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "bloques",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "bloques-triple.gif",
+   "live": "/live/play-video.html?design=bloques&cam=triple",
+   "poster": "/previews/kraken/bloques-triple.avif",
+   "seconds": 12.0,
+   "bytes": 18364649,
+   "sha256": "0f45028296b8a47c2988a08e752fa78f596550eafcdad9cf50f1257ecb68ca28",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "bloques",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "bloques-full.gif",
+   "live": "/live/play-video.html?design=bloques&cam=full",
+   "poster": "/previews/kraken/bloques-full.avif",
+   "seconds": 12.0,
+   "bytes": 23614525,
+   "sha256": "7c5d88a34076239ffc838179cebe1b60088e40696f760e626fce1027ed9ec94c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "cafe",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "cafe.gif",
+   "live": "/live/play-video.html?design=cafe&cam=dual",
+   "poster": "/previews/kraken/cafe.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/cafe.jpg",
+   "bytes": 25544604,
+   "sha256": "c468dee0462d54413433b5260f84d3c4c3bba214c1a0ebad667969f4b66a05e2",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "cafe",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "cafe-single.gif",
+   "live": "/live/play-video.html?design=cafe&cam=single",
+   "poster": "/previews/kraken/cafe-single.avif",
+   "seconds": 8.0,
+   "bytes": 28804629,
+   "sha256": "1c718d73b90e4dc3d1e89a1fdf5c7b85f4c60f4fb0fddb25e133f75cbbda4bce",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "cafe",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "cafe-triple.gif",
+   "live": "/live/play-video.html?design=cafe&cam=triple",
+   "poster": "/previews/kraken/cafe-triple.avif",
+   "seconds": 8.0,
+   "bytes": 25465763,
+   "sha256": "377a0f2072541e5b07192451a6907915090beaddf22c51122d35392257a17ad3",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "cafe",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "cafe-full.gif",
+   "live": "/live/play-video.html?design=cafe&cam=full",
+   "poster": "/previews/kraken/cafe-full.avif",
+   "seconds": 8.0,
+   "bytes": 24626939,
+   "sha256": "76ab43a394f1e15c2a43d13c1d3f3a2192c3f30acbaaba2f144b11bf31a9138c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "circulo",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "circulo.gif",
+   "live": "/live/play-video.html?design=circulo&cam=dual",
+   "poster": "/previews/kraken/circulo.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/circulo.jpg",
+   "bytes": 26979266,
+   "sha256": "772b35bdf175ddcdb7cd6210d6f9896b41474269747307cf8a56938dc43c744c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "circulo",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "circulo-single.gif",
+   "live": "/live/play-video.html?design=circulo&cam=single",
+   "poster": "/previews/kraken/circulo-single.avif",
+   "seconds": 6.0,
+   "bytes": 28804133,
+   "sha256": "a9aea5e64e661d2dfc11de1ad5c5ff2a36bd041b2d83c47a5befcf14bb669ff5",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "circulo",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "circulo-triple.gif",
+   "live": "/live/play-video.html?design=circulo&cam=triple",
+   "poster": "/previews/kraken/circulo-triple.avif",
+   "seconds": 6.0,
+   "bytes": 26825551,
+   "sha256": "546b33523cf46de4b8a534e33870c5b5ccf39e7fcc8cfd1eb836becb5aabc7cf",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "circulo",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "circulo-full.gif",
+   "live": "/live/play-video.html?design=circulo&cam=full",
+   "poster": "/previews/kraken/circulo-full.avif",
+   "seconds": 6.0,
+   "bytes": 31031060,
+   "sha256": "8bcfad0e1f729f7b990702b712b10c5cc5f26ce827986b53ceee37d9944a3e89",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "eclipse",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "eclipse.gif",
+   "live": "/live/play-video.html?design=eclipse&cam=dual",
+   "poster": "/previews/kraken/eclipse.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/eclipse.jpg",
+   "bytes": 12750514,
+   "sha256": "cf1b84592319a0201fafa6e1b30cc07675d2e98efa21a1cfc60f1d6351eb4c62",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "eclipse",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "eclipse-single.gif",
+   "live": "/live/play-video.html?design=eclipse&cam=single",
+   "poster": "/previews/kraken/eclipse-single.avif",
+   "seconds": 8.0,
+   "bytes": 14626975,
+   "sha256": "706524972fab85c3f3cd827ee6e0f3e7e02e90fe9975659b0dd9fccf61127a28",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "eclipse",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "eclipse-triple.gif",
+   "live": "/live/play-video.html?design=eclipse&cam=triple",
+   "poster": "/previews/kraken/eclipse-triple.avif",
+   "seconds": 8.0,
+   "bytes": 12901596,
+   "sha256": "3d6c14ba196df7cfbbc06f6467f6ba387cf5b3efd03ccf90a01017f9228a3493",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "eclipse",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "eclipse-full.gif",
+   "live": "/live/play-video.html?design=eclipse&cam=full",
+   "poster": "/previews/kraken/eclipse-full.avif",
+   "seconds": 8.0,
+   "bytes": 17005553,
+   "sha256": "ece532817ed32ff08f41cec290fc8704d17a36efde48855285fa85e29fd8caca",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "fogata",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "fogata.gif",
+   "live": "/live/play-video.html?design=fogata&cam=dual",
+   "poster": "/previews/kraken/fogata.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/fogata.jpg",
+   "bytes": 5498969,
+   "sha256": "d4cecc9a4ad6ea11047a97d3507202417fd578983b82e9ed18fbe9f79383e83a",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "fogata",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "fogata-single.gif",
+   "live": "/live/play-video.html?design=fogata&cam=single",
+   "poster": "/previews/kraken/fogata-single.avif",
+   "seconds": 6.0,
+   "bytes": 3240425,
+   "sha256": "48d54d4acd8454be9d5bd15d5788549ef8e259ce2d4dbe6e2d27b6188da6f18e",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "fogata",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "fogata-triple.gif",
+   "live": "/live/play-video.html?design=fogata&cam=triple",
+   "poster": "/previews/kraken/fogata-triple.avif",
+   "seconds": 6.0,
+   "bytes": 5486030,
+   "sha256": "e6aa5e403d273aad35a8794219baff2fbd49e71cfaf06f37e3b45bdf5d458cc6",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "fogata",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "fogata-full.gif",
+   "live": "/live/play-video.html?design=fogata&cam=full",
+   "poster": "/previews/kraken/fogata-full.avif",
+   "seconds": 6.0,
+   "bytes": 13722278,
+   "sha256": "1a2a31d24b94e2cfada9fc26250cbbc475b1faf2c3d7c2ab07659696ca349c3d",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "futbol",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "futbol.gif",
+   "live": "/live/play-video.html?design=futbol&cam=dual",
+   "poster": "/previews/kraken/futbol.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/futbol.jpg",
+   "bytes": 5058391,
+   "sha256": "5800106d3129758ab7dd741ec8da9999f845fdbd7fc18810c6825b55eb83f104",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "futbol",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "futbol-single.gif",
+   "live": "/live/play-video.html?design=futbol&cam=single",
+   "poster": "/previews/kraken/futbol-single.avif",
+   "seconds": 8.0,
+   "bytes": 4107614,
+   "sha256": "21d210b51bd913ba978b39e965a6b6843de80440af3c405c3919da9704ef15fb",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "futbol",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "futbol-triple.gif",
+   "live": "/live/play-video.html?design=futbol&cam=triple",
+   "poster": "/previews/kraken/futbol-triple.avif",
+   "seconds": 8.0,
+   "bytes": 5210340,
+   "sha256": "40ff1b6a66b80aace550504a95c009e6666224ccc4bfdb5471ce96b97b5229e5",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "futbol",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "futbol-full.gif",
+   "live": "/live/play-video.html?design=futbol&cam=full",
+   "poster": "/previews/kraken/futbol-full.avif",
+   "seconds": 8.0,
+   "bytes": 11837106,
+   "sha256": "bd09f07d24a4d65331c15fed95f34f41a8ba5fa1d1b442015f169be886e48785",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "gato",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "gato.gif",
+   "live": "/live/play-video.html?design=gato&cam=dual",
+   "poster": "/previews/kraken/gato.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/gato.jpg",
+   "bytes": 3203902,
+   "sha256": "1df596d3db98f0b80662846b545e80a5a18d0b987eb79a4a3945a38d9e63049c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "gato",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "gato-single.gif",
+   "live": "/live/play-video.html?design=gato&cam=single",
+   "poster": "/previews/kraken/gato-single.avif",
+   "seconds": 8.0,
+   "bytes": 3009509,
+   "sha256": "c3addb9bf7c95cd7fff1c576217756621057089f30311192be59b28a28ebc629",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "gato",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "gato-triple.gif",
+   "live": "/live/play-video.html?design=gato&cam=triple",
+   "poster": "/previews/kraken/gato-triple.avif",
+   "seconds": 8.0,
+   "bytes": 2750235,
+   "sha256": "226d9ee61544700b92904b0108850df14f55c00dce16a592c896240070860e1e",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "gato",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "gato-full.gif",
+   "live": "/live/play-video.html?design=gato&cam=full",
+   "poster": "/previews/kraken/gato-full.avif",
+   "seconds": 8.0,
+   "bytes": 15255520,
+   "sha256": "6d4e982064642dd8a831826101f2243901634210f7cdbc96d7040973b7013f64",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "kitsune",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "kitsune.gif",
+   "live": "/live/play-video.html?design=kitsune&cam=dual",
+   "poster": "/previews/kraken/kitsune.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/kitsune.jpg",
+   "bytes": 15617699,
+   "sha256": "50152cd7613c6ed29b4049176290ff3e029f1241a25400a2bc5f54b2fa99ba59",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "kitsune",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "kitsune-single.gif",
+   "live": "/live/play-video.html?design=kitsune&cam=single",
+   "poster": "/previews/kraken/kitsune-single.avif",
+   "seconds": 8.0,
+   "bytes": 17003448,
+   "sha256": "aabf962683fb7b5ba7adf2368b00544f2898658d05549af4033ec6f047bf451f",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "kitsune",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "kitsune-triple.gif",
+   "live": "/live/play-video.html?design=kitsune&cam=triple",
+   "poster": "/previews/kraken/kitsune-triple.avif",
+   "seconds": 8.0,
+   "bytes": 15287469,
+   "sha256": "3f536ba98bfb1b743418867da5d3b4dd6bda7412bd18e980b96ed3c0c47f7350",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "kitsune",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "kitsune-full.gif",
+   "live": "/live/play-video.html?design=kitsune&cam=full",
+   "poster": "/previews/kraken/kitsune-full.avif",
+   "seconds": 8.0,
+   "bytes": 19155303,
+   "sha256": "10b3ea8479359b3686dfa819135d369ca886afc0024876a89cc050e42d5f56cc",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "koi",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "koi.gif",
+   "live": "/live/play-video.html?design=koi&cam=dual",
+   "poster": "/previews/kraken/koi.avif",
+   "seconds": 10.0,
+   "og": "/previews/kraken/og/koi.jpg",
+   "bytes": 22480187,
+   "sha256": "4cb7c1a4d2c51e6f0df805d4a6207943ea22eccaae43fbb59481522d9f2f3841",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "koi",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "koi-single.gif",
+   "live": "/live/play-video.html?design=koi&cam=single",
+   "poster": "/previews/kraken/koi-single.avif",
+   "seconds": 10.0,
+   "bytes": 23503008,
+   "sha256": "9753ccef50448eb87dfbaea90b419df95d8f35a1f2723cd249a4f0a69e4e4298",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "koi",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "koi-triple.gif",
+   "live": "/live/play-video.html?design=koi&cam=triple",
+   "poster": "/previews/kraken/koi-triple.avif",
+   "seconds": 10.0,
+   "bytes": 22338809,
+   "sha256": "b67269806994d753fffc189e10644a98af4052c06c4c0e68bd823112a970342a",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "koi",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "koi-full.gif",
+   "live": "/live/play-video.html?design=koi&cam=full",
+   "poster": "/previews/kraken/koi-full.avif",
+   "seconds": 10.0,
+   "bytes": 30470941,
+   "sha256": "7dadf4f47e4e89b10ba5b902ff4698b03bf4b2802c45892b0cc895c64b35db04",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "nieve",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "nieve.gif",
+   "live": "/live/play-video.html?design=nieve&cam=dual",
+   "poster": "/previews/kraken/nieve.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/nieve.jpg",
+   "bytes": 5888291,
+   "sha256": "6bbc16153090b6ccf270277b5839cd07c5527144fa8f83029f0de737824f00f6",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "nieve",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "nieve-single.gif",
+   "live": "/live/play-video.html?design=nieve&cam=single",
+   "poster": "/previews/kraken/nieve-single.avif",
+   "seconds": 8.0,
+   "bytes": 5615110,
+   "sha256": "6866f657dfab1a23f9414479cf9d41fc3c1a8017898b783b8bd27e51051d5580",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "nieve",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "nieve-triple.gif",
+   "live": "/live/play-video.html?design=nieve&cam=triple",
+   "poster": "/previews/kraken/nieve-triple.avif",
+   "seconds": 8.0,
+   "bytes": 6439892,
+   "sha256": "85d1f4f7b9354e6c861ef60999f53b0745788a5fb300fb8ccf01b9429eb64de2",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "nieve",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "nieve-full.gif",
+   "live": "/live/play-video.html?design=nieve&cam=full",
+   "poster": "/previews/kraken/nieve-full.avif",
+   "seconds": 8.0,
+   "bytes": 4878697,
+   "sha256": "20dae22050e2bbe2ed77fba65e4e3c918ff68d514d3cefaae3030291a471c89e",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ola",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "ola.gif",
+   "live": "/live/play-video.html?design=ola&cam=dual",
+   "poster": "/previews/kraken/ola.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/ola.jpg",
+   "bytes": 5860206,
+   "sha256": "3f323a5465270013847019c54fd7e18941deacf2da8a2f9532dba1a1d27a2769",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ola",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "ola-single.gif",
+   "live": "/live/play-video.html?design=ola&cam=single",
+   "poster": "/previews/kraken/ola-single.avif",
+   "seconds": 8.0,
+   "bytes": 5329663,
+   "sha256": "5904c3a38217f51a56f18f15abb59062f044bc99f8533e176d8a1b5d92903292",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ola",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "ola-triple.gif",
+   "live": "/live/play-video.html?design=ola&cam=triple",
+   "poster": "/previews/kraken/ola-triple.avif",
+   "seconds": 8.0,
+   "bytes": 5632901,
+   "sha256": "02a713250cb21551a9ea2086539c6ecde6e5ce281f896a60de35a31562898e2b",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ola",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "ola-full.gif",
+   "live": "/live/play-video.html?design=ola&cam=full",
+   "poster": "/previews/kraken/ola-full.avif",
+   "seconds": 8.0,
+   "bytes": 8407855,
+   "sha256": "64cb7207aa7f34e6b5ff87d1eae06486b6168ebf662173761912a9eec7ce47c1",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "pixel",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "pixel.gif",
+   "live": "/live/play-video.html?design=pixel&cam=dual",
+   "poster": "/previews/kraken/pixel.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/pixel.jpg",
+   "bytes": 4282728,
+   "sha256": "89ca1ca18ba3b55c0854193d159d1eceb4d6bb33c4c7ddd45d2921808adf1c8a",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "pixel",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "pixel-single.gif",
+   "live": "/live/play-video.html?design=pixel&cam=single",
+   "poster": "/previews/kraken/pixel-single.avif",
+   "seconds": 6.0,
+   "bytes": 4176965,
+   "sha256": "d424c1625dc0f91759397767d7d1d0c43407b3d5375c40e6de8016b1811a8641",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "pixel",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "pixel-triple.gif",
+   "live": "/live/play-video.html?design=pixel&cam=triple",
+   "poster": "/previews/kraken/pixel-triple.avif",
+   "seconds": 6.0,
+   "bytes": 4074271,
+   "sha256": "f1c0e7c6ee3fb4a41221f60f707d3738e29e441a1f81e0cf958bccc432864b07",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "pixel",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "pixel-full.gif",
+   "live": "/live/play-video.html?design=pixel&cam=full",
+   "poster": "/previews/kraken/pixel-full.avif",
+   "seconds": 6.0,
+   "bytes": 2238306,
+   "sha256": "e684449a240a7ebce99ca73062ed44c03df4055eab585dff91a3ba895abc598d",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "reloj",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "reloj.gif",
+   "live": "/live/play-video.html?design=reloj&cam=dual",
+   "poster": "/previews/kraken/reloj.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/reloj.jpg",
+   "bytes": 1428531,
+   "sha256": "74486b10f00c2808fa1f2197fcc497244477a1d31c87fd62ad1c2d4a9694b25b",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "reloj",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "reloj-single.gif",
+   "live": "/live/play-video.html?design=reloj&cam=single",
+   "poster": "/previews/kraken/reloj-single.avif",
+   "seconds": 6.0,
+   "bytes": 1039257,
+   "sha256": "d04f5f9f26055211b77edd635f78cc253e7fef5e612e390b0023890f580cb6cf",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "reloj",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "reloj-triple.gif",
+   "live": "/live/play-video.html?design=reloj&cam=triple",
+   "poster": "/previews/kraken/reloj-triple.avif",
+   "seconds": 6.0,
+   "bytes": 1454556,
+   "sha256": "25bebfc36abed0473a74c20f5bc4fe2368c141ac3486a50639ff600ed7cea8dd",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "reloj",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "reloj-full.gif",
+   "live": "/live/play-video.html?design=reloj&cam=full",
+   "poster": "/previews/kraken/reloj-full.avif",
+   "seconds": 6.0,
+   "bytes": 3498986,
+   "sha256": "eee2b2432561bceffa00a952d3c82e4c568528d1c73eb928a1e4fc2cbeea6476",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "rueda",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "rueda.gif",
+   "live": "/live/play-video.html?design=rueda&cam=dual&at=3",
+   "poster": "/previews/kraken/rueda.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/rueda.jpg",
+   "bytes": 17415726,
+   "sha256": "ecba680aa59b2b00299ac72699d153b7c5edf69390cedc4ea76e0571c1983604",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "rueda",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "rueda-single.gif",
+   "live": "/live/play-video.html?design=rueda&cam=single&at=3",
+   "poster": "/previews/kraken/rueda-single.avif",
+   "seconds": 6.0,
+   "bytes": 18479441,
+   "sha256": "64ead408ad0a46e3ddee4cafa165ebb2b4c1f43bd0603b636ca9971fe1fa3aeb",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "rueda",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "rueda-triple.gif",
+   "live": "/live/play-video.html?design=rueda&cam=triple&at=3",
+   "poster": "/previews/kraken/rueda-triple.avif",
+   "seconds": 6.0,
+   "bytes": 17473544,
+   "sha256": "ef9dd3bc45fea40fc081fbb9e6b361e140dd432083b71212831f386e6aada594",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "rueda",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "rueda-full.gif",
+   "live": "/live/play-video.html?design=rueda&cam=full&at=3",
+   "poster": "/previews/kraken/rueda-full.avif",
+   "seconds": 6.0,
+   "bytes": 18976064,
+   "sha256": "f3007969c175cb6e903a1278ed2284db70b49b2b705e1e9f37a940c441c7c3f2",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "singularidad",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "singularidad.gif",
+   "live": "/live/play-video.html?design=singularidad&cam=dual",
+   "poster": "/previews/kraken/singularidad.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/singularidad.jpg",
+   "bytes": 16762399,
+   "sha256": "8eee45af4f45268bec15661a3fc809bf239b4ec59f29ffa8c879c526ca3df21f",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "singularidad",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "singularidad-single.gif",
+   "live": "/live/play-video.html?design=singularidad&cam=single",
+   "poster": "/previews/kraken/singularidad-single.avif",
+   "seconds": 6.0,
+   "bytes": 21122818,
+   "sha256": "6a033d12e30386695774855a05b48414ef872494cc06c88a8b2dbda9324ad61f",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "singularidad",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "singularidad-triple.gif",
+   "live": "/live/play-video.html?design=singularidad&cam=triple",
+   "poster": "/previews/kraken/singularidad-triple.avif",
+   "seconds": 6.0,
+   "bytes": 16682474,
+   "sha256": "efa47a406f8904e7ab0358eff2173d3722d5de495cbef6621d05b0734d9de43c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "singularidad",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "singularidad-full.gif",
+   "live": "/live/play-video.html?design=singularidad&cam=full",
+   "poster": "/previews/kraken/singularidad-full.avif",
+   "seconds": 6.0,
+   "bytes": 10306623,
+   "sha256": "d6e95562551d7f363c2f7496dabbf1b5c664f1c6e8f07bd50518fa42efe6fad4",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "tourbillon.gif",
+   "live": "/live/play-video.html?design=tourbillon&cam=dual",
+   "poster": "/previews/kraken/tourbillon.avif",
+   "seconds": 8.0,
+   "og": "/previews/kraken/og/tourbillon.jpg",
+   "bytes": 23342187,
+   "sha256": "ce87e3eb704dd54b74bb17748517b20bbf949302fe275bbac7fcc6ba09c14e8c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "tourbillon-single.gif",
+   "live": "/live/play-video.html?design=tourbillon&cam=single",
+   "poster": "/previews/kraken/tourbillon-single.avif",
+   "seconds": 8.0,
+   "bytes": 23803751,
+   "sha256": "f7b34acc888f583ab5b6589130c1aa69c7b662de9090874cd1e04f57621c9e72",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "tourbillon-triple.gif",
+   "live": "/live/play-video.html?design=tourbillon&cam=triple",
+   "poster": "/previews/kraken/tourbillon-triple.avif",
+   "seconds": 8.0,
+   "bytes": 23579001,
+   "sha256": "946d147e3f2f71d767ebcf277af375b9b6f1c87c84194db6f40eb1c1ab9988c6",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tourbillon",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "tourbillon-full.gif",
+   "live": "/live/play-video.html?design=tourbillon&cam=full",
+   "poster": "/previews/kraken/tourbillon-full.avif",
+   "seconds": 8.0,
+   "bytes": 33555185,
+   "sha256": "e0b0ffb60dbe2aee927ffb8bbd839b0766a7b0171e02909e54576269b7ea442c",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tren",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "tren.gif",
+   "live": "/live/play-video.html?design=tren&cam=dual&at=6",
+   "poster": "/previews/kraken/tren.avif",
+   "seconds": 12.0,
+   "og": "/previews/kraken/og/tren.jpg",
+   "bytes": 4972266,
+   "sha256": "b5229ef2d3194255556cc26273bd64bfd51ab9c725d249b1cdf9500a9e258779",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tren",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "tren-single.gif",
+   "live": "/live/play-video.html?design=tren&cam=single&at=6",
+   "poster": "/previews/kraken/tren-single.avif",
+   "seconds": 12.0,
+   "bytes": 4079223,
+   "sha256": "9ade223a5a696bf17a3f413fe6ff7ffcbead69411e4eb30d4061949587c65fd1",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tren",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "tren-triple.gif",
+   "live": "/live/play-video.html?design=tren&cam=triple&at=6",
+   "poster": "/previews/kraken/tren-triple.avif",
+   "seconds": 12.0,
+   "bytes": 5002850,
+   "sha256": "22d9f180a6dd0c6564c4604613f0066d21e58ebbd83bd6840ce8ac955237b3fd",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "tren",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "tren-full.gif",
+   "live": "/live/play-video.html?design=tren&cam=full&at=6",
+   "poster": "/previews/kraken/tren-full.avif",
+   "seconds": 12.0,
+   "bytes": 7541083,
+   "sha256": "52ba8888ab7481e25ff554ad3c336b0d7fa93db1d1c6aeeafe2387157f7c3f7e",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ventana",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "ventana.gif",
+   "live": "/live/play-video.html?design=ventana&cam=dual",
+   "poster": "/previews/kraken/ventana.avif",
+   "seconds": 6.0,
+   "og": "/previews/kraken/og/ventana.jpg",
+   "bytes": 9123709,
+   "sha256": "ee98c83f036cbb504bbd60c8b24d946e5db8545597677f8bb5af9c63142263e0",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ventana",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "ventana-single.gif",
+   "live": "/live/play-video.html?design=ventana&cam=single",
+   "poster": "/previews/kraken/ventana-single.avif",
+   "seconds": 6.0,
+   "bytes": 9015254,
+   "sha256": "846842a743336a31c668da8573381c9a490490e48b8ee01eae27872f69811806",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ventana",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "ventana-triple.gif",
+   "live": "/live/play-video.html?design=ventana&cam=triple",
+   "poster": "/previews/kraken/ventana-triple.avif",
+   "seconds": 6.0,
+   "bytes": 9057183,
+   "sha256": "5b566cb448bcab0e298b66403e9b4bd714e93428e464dc61deb8aad1d27edbce",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "ventana",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "ventana-full.gif",
+   "live": "/live/play-video.html?design=ventana&cam=full",
+   "poster": "/previews/kraken/ventana-full.avif",
+   "seconds": 6.0,
+   "bytes": 10336531,
+   "sha256": "a1a0bb061d815b6fbbd38e202b8c84c90cd654f0d40ec231d029cfdb912baddf",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "vinilo",
+   "axes": {
+    "colour": "original",
+    "layout": "dual"
+   },
+   "file": "vinilo.gif",
+   "live": "/live/play-video.html?design=vinilo&cam=dual",
+   "poster": "/previews/kraken/vinilo.avif",
+   "seconds": 5.4,
+   "og": "/previews/kraken/og/vinilo.jpg",
+   "bytes": 11062568,
+   "sha256": "75b07665e25804b4af2dbd0cb13750e1ed352d8ea34f5433b1d10fdaa17cfa56",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "vinilo",
+   "axes": {
+    "colour": "original",
+    "layout": "single"
+   },
+   "file": "vinilo-single.gif",
+   "live": "/live/play-video.html?design=vinilo&cam=single",
+   "poster": "/previews/kraken/vinilo-single.avif",
+   "seconds": 5.4,
+   "bytes": 10464671,
+   "sha256": "ec7bad3043391ec032cefc533b64aa7e969a8a45e5d1da084c42b032c4309679",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "vinilo",
+   "axes": {
+    "colour": "original",
+    "layout": "triple"
+   },
+   "file": "vinilo-triple.gif",
+   "live": "/live/play-video.html?design=vinilo&cam=triple",
+   "poster": "/previews/kraken/vinilo-triple.avif",
+   "seconds": 5.4,
+   "bytes": 10670216,
+   "sha256": "1f76830d171db88c035783801eb6888e34dcdf563070e7dd1e28d6402e2b49f4",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
+   "design": "vinilo",
+   "axes": {
+    "colour": "original",
+    "layout": "full"
+   },
+   "file": "vinilo-full.gif",
+   "live": "/live/play-video.html?design=vinilo&cam=full",
+   "poster": "/previews/kraken/vinilo-full.avif",
+   "seconds": 5.4,
+   "bytes": 12716245,
+   "sha256": "2f89b4b7f626119b0c799530f379ce6aa744e929b8da27679da2688602300264",
+   "release": "v1.16.0"
+  },
+  {
+   "device": "kraken",
    "design": "chip",
    "axes": {
     "colour": "ambar",

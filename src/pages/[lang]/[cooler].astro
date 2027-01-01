@@ -6,7 +6,7 @@ import Card from '../../components/Card.astro';
 import RichText from '../../components/RichText.astro';
 import KrakenSteps from '../../components/install/KrakenSteps.astro';
 import XyzSteps from '../../components/install/XyzSteps.astro';
-import { designsOf, layoutVariant } from '../../data/catalog';
+import { designsOf, layoutVariant, screenOf } from '../../data/catalog';
 import { COOLER_PAGES, type CoolerPage } from '../../data/coolers';
 import { deviceById } from '../../data/devices';
 import { MODELS, screenById } from '../../data/screens';
@@ -23,11 +23,12 @@ const lang = Astro.params.lang as Lang;
 const strip = page.screen === 'xyz';
 const device = deviceById(strip ? 'xyz' : 'kraken');
 const all = designsOf(device.id);
-const full = all.filter((d) => strip || d.group === 'full' || layoutVariant(d, 'full'));
-const numbers = { all: all.length, full: full.length, temp: all.filter((d) => d.cam).length, strips: designsOf('xyz').length };
+const square = page.screen === 'square' || page.screen === 'mini' ? page.screen : undefined;
+// every full-screen design that comes for this model's screen
+const full = all.filter((d) => strip || ((d.group === 'full' || layoutVariant(d, 'full')) && (!square || d.variants.some((v) => screenOf(v) === square))));
+const numbers = { all: all.length, colour: all.filter((d) => d.scene).length, neon: all.filter((d) => !d.scene).length, full: full.length, temp: all.filter((d) => d.cam).length, strips: designsOf('xyz').length };
 const models = MODELS.filter((m) => page.models.test(m.name));
 if (!models.length) throw new Error(`coolers.ts: no model matches ${page.id}`);
-const square = page.screen === 'square' || page.screen === 'mini' ? page.screen : undefined;
 const first = full[0];
 const data = [
   breadcrumbs(Astro.site!, lang, [page.heading[lang], href(lang, page.id)]),

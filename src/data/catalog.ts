@@ -39,6 +39,7 @@ interface DesignDef {
   wasFull?: boolean; // its page used to hold only the full-screen version: old links that name just a colour mean that one
   blurbFull?: Text; // a design for CAM's numbers with a full-screen layout: how that version looks (home-page card)
   featuredFull?: string; // the colour its full-screen card opens on
+  scene?: boolean; // a full-colour design: its own colours, round screens only so far
 }
 
 export interface Design extends DesignDef {
@@ -75,8 +76,57 @@ const FEATURED = featured as Record<string, Record<string, string>>;
 const k = (id: string, group: string, en: [string, string], es: [string, string], wasFull?: boolean): DesignDef =>
   ({ id, device: 'kraken', group, featured: FEATURED.kraken?.[id], name: { en: en[0], es: es[0] }, blurb: { en: en[1], es: es[1] }, wasFull });
 
+// a full-colour design (aio-coolers/scenes/): its main colour, then name, how it looks full screen and with CAM's numbers
+const s = (id: string, colour: string, en: [string, string, string], es: [string, string, string]): DesignDef =>
+  ({ id, device: 'kraken', group: 'temp', scene: true, name: { en: en[0], es: es[0] }, blurbFull: { en: en[1], es: es[1] }, blurb: { en: en[2], es: es[2] },
+    values: { colour: { original: { label: { en: 'Full colour', es: 'A todo color' }, swatches: [colour, '#ffffff'] } } } });
+
 const DEFS: DesignDef[] = [
-  // ── AIO coolers (device 'kraken') ──
+  // ── AIO coolers (device 'kraken'), full colour ──
+  s('gato', '#f0a31c', ['Black Cat', 'A black cat fills the screen: it looks around, blinks and twitches its ears.', 'A black cat peeks out of a cardboard box that carries the temperatures, its tail hanging out.'],
+    ['Gato negro', 'Un gato negro llena la pantalla: mira a los lados, parpadea y mueve las orejas.', 'Un gato negro asoma de una caja de cartón que lleva las temperaturas, con la cola colgando.']),
+  s('tren', '#ef7d62', ['Last Train', 'A seaside station after the rain: the train comes in, opens its doors on the wet platform and leaves.', 'The temperatures float in the evening sky over a seaside station, where the last train stops and leaves.'],
+    ['Último tren', 'Una estación junto al mar después de la lluvia: el tren llega, abre las puertas sobre el andén mojado y se va.', 'Las temperaturas flotan en el cielo del atardecer sobre una estación junto al mar, donde para y se va el último tren.']),
+  s('singularidad', '#ff9a3c', ['Black Hole', 'A black hole bends the light of the burning disk that turns around it.', 'A black hole seen from above: the temperatures sit in its shadow, with the burning disk around them.'],
+    ['Agujero negro', 'Un agujero negro curva la luz del disco ardiente que gira a su alrededor.', 'Un agujero negro visto desde arriba: las temperaturas quedan en su sombra, rodeadas por el disco ardiente.']),
+  s('tourbillon', '#e0905a', ['Grand Tourbillon', 'Haute horlogerie in 3D: a three-axis tourbillon, an enamel globe, a faceted gem and a ruby planet orbit over a starry dial.', 'A tourbillon, a globe, a gem and a ruby planet orbit around the temperatures over a starry dial.'],
+    ['Gran tourbillon', 'Alta relojería en 3D: un tourbillon de tres ejes, un globo esmaltado, una gema facetada y un planeta de rubí orbitan sobre un dial estrellado.', 'Un tourbillon, un globo, una gema y un planeta de rubí orbitan alrededor de las temperaturas sobre un dial estrellado.']),
+  s('koi', '#2f8f86', ['Koi Pond', 'Three koi circle a clear pond, under ripples, lily pads and drifting petals.', 'Three koi swim around the temperatures in a clear pond, among lily pads and ripples.'],
+    ['Estanque koi', 'Tres koi dan vueltas en un estanque claro, entre ondas, lirios y pétalos.', 'Tres koi nadan alrededor de las temperaturas en un estanque claro, entre lirios y ondas.']),
+  s('eclipse', '#35b0b8', ['Eclipse Eye', 'The whole screen is an eye: its pupil is an eclipse, and when it wakes its petals open and turn.', 'The eye’s pupil grows into an eclipse that holds the temperatures, crowned by petals and moon phases.'],
+    ['Ojo eclipse', 'Toda la pantalla es un ojo: su pupila es un eclipse y, al despertar, sus pétalos se abren y giran.', 'La pupila del ojo crece hasta ser un eclipse que guarda las temperaturas, con pétalos y fases lunares alrededor.']),
+  s('ola', '#d8452c', ['Great Wave', 'A woodblock print that moves: the wave swells, a boat rides it and petals cross a red sun.', 'A moving woodblock print, with the crest above the temperatures and the boat below.'],
+    ['La gran ola', 'Un grabado japonés que se mueve: la ola crece, un bote la monta y los pétalos cruzan un sol rojo.', 'Un grabado japonés en movimiento, con la cresta sobre las temperaturas y el bote debajo.']),
+  s('pixel', '#f58a6c', ['Pixel Adventure', 'A 16-bit walk at dusk: a hero collects coins and a slime hops behind.', 'A 16-bit walk at night, with the temperatures over a dark forest and a castle above.'],
+    ['Aventura pixel', 'Un paseo de 16 bits al atardecer: un héroe recoge monedas y un slime lo sigue a saltos.', 'Un paseo nocturno de 16 bits, con las temperaturas sobre un bosque oscuro y un castillo arriba.']),
+  s('bloques', '#3fc19a', ['Block Island', 'A toy-block island in the sky that turns through a whole day, from sunrise to moonlight.', 'A toy-block island turns through a whole day under the temperatures.'],
+    ['Isla de bloques', 'Una isla de bloques de juguete en el cielo que gira un día entero, del amanecer a la luna.', 'Una isla de bloques de juguete gira un día entero debajo de las temperaturas.']),
+  s('kitsune', '#5fb8ff', ['Kitsune Mask', 'A lacquered fox mask wakes up among blue foxfires, in front of a torii gate.', 'A fox mask watches over the temperatures, framed by a torii gate and blue foxfires.'],
+    ['Máscara kitsune', 'Una máscara de zorro lacada despierta entre fuegos fatuos azules, frente a un torii.', 'Una máscara de zorro vigila las temperaturas, enmarcadas por un torii y fuegos fatuos azules.']),
+  s('vinilo', '#e8762c', ['Vinyl', 'A record spinning at a true 33⅓ rpm, with light playing on its grooves.', 'The temperatures sit on a spinning record with a black label, its arm on the outer groove.'],
+    ['Vinilo', 'Un disco que gira a 33⅓ rpm de verdad, con la luz jugando en sus surcos.', 'Las temperaturas sobre un disco que gira, de etiqueta negra y con el brazo en el surco exterior.']),
+  s('futbol', '#3fae4a', ['Match Night', 'A football spins under the floodlights, in front of a full stand and falling confetti.', 'The temperatures hang over the crowd, with the ball spinning on the grass below.'],
+    ['Noche de partido', 'Un balón gira bajo los reflectores, frente a una tribuna llena y confeti cayendo.', 'Las temperaturas sobre la tribuna, con el balón girando en el césped.']),
+  s('basquet', '#ef7a22', ['Swish', 'The hoop seen from above: two shots drop clean through the net.', 'The temperatures float inside the hoop, seen from above, while shots drop through it.'],
+    ['Canasta limpia', 'El aro visto desde arriba: dos tiros entran limpios por la red.', 'Las temperaturas flotan dentro del aro, visto desde arriba, mientras entran los tiros.']),
+  s('fogata', '#ff8a2a', ['Campfire', 'Flames, embers and sparks among the pines.', 'A campfire under the moon, its sparks rising behind the temperatures.'],
+    ['Fogata', 'Llamas, brasas y chispas entre los pinos.', 'Una fogata bajo la luna, con las chispas subiendo detrás de las temperaturas.']),
+  s('ventana', '#e2565c', ['Rainy Window', 'Drops run down the glass in front of a city out of focus.', 'Rain on the glass and blurred city lights around the temperatures.'],
+    ['Lluvia en la ventana', 'Gotas que resbalan por el vidrio frente a una ciudad desenfocada.', 'Lluvia en el vidrio y luces borrosas de ciudad alrededor de las temperaturas.']),
+  s('nieve', '#6f8fe0', ['Snow Globe', 'A cabin with lit windows inside a glass globe, with snow falling.', 'The temperatures float in the night sky of a snow globe, over a small village.'],
+    ['Bola de nieve', 'Una cabaña con luz en las ventanas dentro de una esfera de cristal, con nieve cayendo.', 'Las temperaturas flotan en el cielo nocturno de una bola de nieve, sobre un pueblito.']),
+  s('cafe', '#b5713a', ['Latte Swirl', 'Milk folding into a cup of coffee, seen from above.', 'The temperatures on black coffee, with the milk circling the edge of the cup.'],
+    ['Café con leche', 'Leche mezclándose en una taza de café, vista desde arriba.', 'Las temperaturas sobre café negro, con la leche girando por la orilla de la taza.']),
+  s('rueda', '#c9793a', ['Sport Wheel', 'An alloy wheel launches and brakes until its disc glows red-hot.', 'The temperatures on an alloy wheel whose brake disc glows as it slows down.'],
+    ['Rueda deportiva', 'Un aro de aleación acelera y frena hasta poner el disco al rojo vivo.', 'Las temperaturas sobre un aro de aleación cuyo disco se pone al rojo vivo al frenar.']),
+  s('circulo', '#f0b44a', ['Summoning Circle', 'Rings of an invented script turn against each other over dark stone.', 'Rings of an invented script turn around the temperatures.'],
+    ['Círculo de invocación', 'Anillos de un alfabeto inventado giran en sentidos opuestos sobre piedra oscura.', 'Anillos de un alfabeto inventado giran alrededor de las temperaturas.']),
+  s('arcade', '#c86bff', ['Star Reef', 'A pixel shoot-’em-up among space jellyfish, mantas and nautiluses.', 'A pixel shoot-’em-up with the fleet above the temperatures and your ship below.'],
+    ['Arrecife estelar', 'Un juego de naves en píxeles entre medusas, mantas y nautilos espaciales.', 'Un juego de naves en píxeles, con la flota sobre las temperaturas y tu nave debajo.']),
+  s('reloj', '#5f93ff', ['Mechanical Watch', 'A watch movement at work: balance wheel, blue hairspring and gears that mesh for real.', 'A watch movement, with its winding wheels above the temperatures and the balance beating below.'],
+    ['Reloj mecánico', 'La máquina de un reloj en marcha: volante, espiral azul y engranajes que encajan de verdad.', 'La máquina de un reloj, con las ruedas de cuerda sobre las temperaturas y el volante latiendo debajo.']),
+
+  // ── AIO coolers, neon: each in 19 colours ──
   // these four were two designs each (jarvis and jarvis-temp); the renderer and the file names still say so
   k('jarvis', 'temp', ['J.A.R.V.I.S.', 'Holographic AI interface: counter-rotating rings and a radar sweep around a dark centre for CAM’s temperatures.'],
     ['J.A.R.V.I.S.', 'Interfaz holográfica de IA: anillos que giran en sentidos opuestos y un barrido de radar alrededor de un centro oscuro para las temperaturas de CAM.'], true),
@@ -210,6 +260,12 @@ for (const d of DEFS) if (d.device === 'kraken' && FULL_BLURB[d.id]) {
   d.blurbFull = { en: FULL_BLURB[d.id][0], es: FULL_BLURB[d.id][1] };
   d.featuredFull = FEATURED.krakenFull?.[d.id];
 }
+
+// the coolers' own order mixes the two families, so the first rows show how different they are; the rest follow as listed
+const FIRST = ['gato', 'jarvis', 'tren', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
+  'orbita', 'futbol', 'basquet', 'fogata', 'dividida', 'ventana', 'nieve', 'lluvia', 'cafe', 'rueda', 'tunel', 'circulo', 'arcade', 'turbina', 'reloj'];
+const place = (d: DesignDef) => (d.device === 'kraken' && FIRST.includes(d.id) ? FIRST.indexOf(d.id) : FIRST.length);
+DEFS.sort((a, b) => place(a) - place(b));
 
 export const DESIGNS: Design[] = DEFS.map(build).filter((d) => d.variants.length > 0);
 

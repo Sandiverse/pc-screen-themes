@@ -30,6 +30,7 @@ export const ui = {
   metaTitle: { en: 'Free GIFs for NZXT Kraken and AIO LCD screens', es: 'GIF gratis para NZXT Kraken y coolers con LCD' },
   metaGif: { en: 'Free animated GIF for NZXT Kraken, Lian Li, Corsair and Thermaltake, in {n} colours.', es: 'GIF animado gratis para NZXT Kraken, Lian Li, Corsair y Thermaltake, en {n} colores.' },
   metaGifRound: { en: 'Free animated GIF for the NZXT Kraken Elite, in {n} colours.', es: 'GIF animado gratis para el NZXT Kraken Elite, en {n} colores.' },
+  metaScene: { en: 'Free animated GIF for the NZXT Kraken Elite, with or without CAM’s temperatures.', es: 'GIF animado gratis para el NZXT Kraken Elite, con o sin las temperaturas de CAM.' },
   metaXyz: { en: 'Free .vmax theme for the XYZ VIEW PRO MSD901.', es: 'Tema .vmax gratis para XYZ VIEW PRO MSD901.' },
   metaNews: { en: 'New designs, colours and screens in the gallery of free animated themes for NZXT Kraken, other AIO coolers and the XYZ VIEW PRO MSD901.', es: 'Diseños, colores y pantallas nuevas en la galería de temas animados gratis para NZXT Kraken, otros coolers AIO y la XYZ VIEW PRO MSD901.' },
   metaInstall: { en: 'How to put a GIF on your cooler’s screen with NZXT CAM, iCUE, L‑Connect 3 or TT RGB PLUS, and a .vmax theme on the XYZ VIEW PRO MSD901, step by step.', es: 'Cómo poner un GIF en la pantalla de tu cooler con NZXT CAM, iCUE, L‑Connect 3 o TT RGB PLUS, y un tema .vmax en la XYZ VIEW PRO MSD901, paso a paso.' },
@@ -129,7 +130,7 @@ export const ui = {
 
   downloadGif: { en: 'Download GIF', es: 'Descargar GIF' },
   details: { en: 'Details', es: 'Detalles' },
-  krakenSpecs: { en: '{px}×{px} · 25 fps · 6 s loop · GIF', es: '{px}×{px} · 25 fps · loop de 6 s · GIF' },
+  krakenSpecs: { en: '{px}×{px} · 25 fps · {s} s loop · GIF', es: '{px}×{px} · 25 fps · loop de {s} s · GIF' },
   xyzSpecs: { en: '1920×462 · {s} s loop · .vmax for XYZ Nexus Software', es: '1920×462 · loop de {s} s · .vmax para XYZ Nexus Software' },
   xyzSpecsBoth: {
     en: '1920×462 or 462×1920 (vertical) · {s} s loop · .vmax for XYZ Nexus Software',

@@ -16,7 +16,7 @@ export const breadcrumbs = (site: URL, lang: Lang, ...trail: [string, string][])
 export function describe(design: Design, lang: Lang): string {
   const looks = design.blurb[lang];
   const colours = new Set(design.variants.map((v) => v.axes.colour)).size;
-  const what = design.device === 'xyz' ? t(lang, 'metaXyz') : fill(t(lang, design.axes.includes('screen') ? 'metaGif' : 'metaGifRound'), { n: colours });
+  const what = design.device === 'xyz' ? t(lang, 'metaXyz') : design.scene ? t(lang, 'metaScene') : fill(t(lang, design.axes.includes('screen') ? 'metaGif' : 'metaGifRound'), { n: colours });
   return looks.length + what.length < 175 ? `${looks} ${what}` : `${what} ${looks.split('. ')[0].replace(/\.$/, '')}.`;
 }
 

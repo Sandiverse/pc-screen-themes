@@ -53,6 +53,7 @@ function themeValue(key: string): AxisValue {
   const label = (i: 0 | 1) => names.map((n, j) => (j ? n[i].toLowerCase() : n[i])).join(' + ');
   return { label: { en: label(0), es: label(1) }, swatches: swatches(key) };
 }
+// the full-colour designs come in their own colours ('original'); each says which in catalog.ts
 const THEME_KEYS = [...ORDER.filter((k) => k in PALETTE.themes), ...PALETTE.order.filter((k) => !ORDER.includes(k))];
 
 // in the order the detail page lists the selectors: the screen comes last because the visitor usually chose it on the

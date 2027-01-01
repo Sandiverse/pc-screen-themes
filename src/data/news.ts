@@ -15,6 +15,17 @@ export interface News {
 
 export const NEWS: News[] = [
   {
+    date: '2027-01-01',
+    title: { en: '21 designs in full colour', es: '21 diseños a todo color' },
+    text: {
+      en: 'Not everything has to be neon: a black cat, a koi pond, a black hole, the last train, a tourbillon, a basketball hoop seen from above, pixel art… Each comes full screen and recomposed for CAM’s Dual, Single and Triple modes, so the temperatures have a place of their own. They are for round screens.',
+      es: 'No todo tiene que ser neón: un gato negro, un estanque koi, un agujero negro, el último tren, un tourbillon, un aro de básquet visto desde arriba, pixel art… Cada uno viene a pantalla completa y recompuesto para los modos Dual, Single y Triple de CAM, para que las temperaturas tengan su propio lugar. Son para pantallas redondas.',
+    },
+    releases: ['v1.16.0'],
+    pictures: ['kraken/gato#original.full', 'kraken/tren#original.full', 'kraken/tourbillon#original.full', 'kraken/singularidad#original.full', 'kraken/koi#original.full'],
+    link: { to: '#kraken-full', label: { en: 'See them all', es: 'Verlos todos' } },
+  },
+  {
     date: '2026-12-30',
     title: { en: 'Loops without jumps', es: 'Animaciones sin saltos' },
     text: {

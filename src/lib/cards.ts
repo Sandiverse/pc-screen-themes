@@ -24,6 +24,12 @@ export function followPlayers(cards: HTMLAnchorElement[]) {
   });
 }
 
+/** Whether a card's design comes for a screen and, if one is given, in a colour. */
+export const comesIn = (card: HTMLAnchorElement, screen: string, colour = '') => {
+  const { looks, colours } = read(card);
+  return !!looks[screen] && (!colour || colours.includes(colour));
+};
+
 /** colour '' = the card's own; camColour: how the sample CAM temperatures look in the chosen colour. */
 export function dress(card: HTMLAnchorElement, screen: string, colour = '', camColour = '') {
   if (!card.dataset.looks) return;

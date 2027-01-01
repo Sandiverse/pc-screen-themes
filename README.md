@@ -31,7 +31,8 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
 - `v1.0.0` holds the first 41 files; `v1.1.0` adds 30 Kraken GIFs for CAM's Single and Triple layouts; `v1.13.0`
   adds the Kraken designs in 13 new colours (830 GIFs); `v1.14.0` adds full-screen versions of 8 designs made for
   CAM's numbers (152 GIFs); `v1.14.1` replaces Dual Core's 57 Dual / Single / Triple GIFs with seamless loops;
-  `v1.15.0` adds square versions of the 13 full-screen designs, in two sizes (494 GIFs).
+  `v1.15.0` adds square versions of the 13 full-screen designs, in two sizes (494 GIFs). `v1.16.0` adds 21 full-colour
+  designs for round screens, each full screen and for CAM's three modes (84 GIFs).
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
@@ -120,6 +121,9 @@ npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files in
 ```
 
 - Previews are only rebuilt when missing or older than their sources.
+- Full-colour Kraken designs (`<design>[-<layout>].gif`, `original` on the `colour` axis) are too heavy to draw live on a
+  phone, so `public/live/play-video.html` plays a short recording from `public/previews/kraken/video/` and answers the same
+  messages as `play.html`. In `catalog.ts` they are the `s(…)` entries (`scene: true`).
 - Kraken: the previews play live. `public/live/` is a copy of the renderer's engines plus `play.html`, which
   plays one design in any colour, CAM layout and screen, exactly as the GIF is recorded; the page embeds it and switches
   them with `postMessage`. Each GIF also gets an AVIF poster, 480×480 or 240×240 (4:4:4, so thin purple text stays

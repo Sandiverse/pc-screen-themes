@@ -28,7 +28,7 @@ const upright = design.axes.includes('orientation');
 // a cooler's design in several screens: the picker shows what goes with the chosen one ([data-for-screen])
 const hasSquare = design.axes.includes('screen');
 const others = designsOf(device.id).filter((d) => d.id !== design.id);
-const more = cooler ? others.filter((d) => d.group === design.group || design.group === 'full').slice(0, 5) : others.slice(0, 2);
+const more = cooler ? others.filter((d) => !d.scene === !design.scene && (d.group === design.group || design.group === 'full')).slice(0, 5) : others.slice(0, 2);
 const moreSquare = hasSquare ? others.filter((d) => d.axes.includes('screen')).slice(0, 5) : [];
 const description = describe(design, lang);
 const picture = first.og ?? first.poster;

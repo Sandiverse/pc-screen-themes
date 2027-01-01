@@ -1,7 +1,7 @@
 // One page per family of coolers, /<lang>/<id>/, for people who search for their own model. Each answers what is particular
 // to it: which models, what screen, which files, which app, and its usual doubts. Only facts checked on the makers' pages
 // (see screens.ts); what nobody has tried says so. Don't add a page that would only repeat another with a new name.
-// In the texts: {all}, {full}, {temp} and {strips} are numbers of designs, and [words](address) is a link.
+// In the texts: {all}, {colour} (the full-colour ones), {neon}, {full}, {temp} and {strips} are numbers of designs, and [words](address) is a link.
 import type { Text } from '../i18n';
 import type { ScreenId } from './screens';
 
@@ -26,12 +26,12 @@ export const COOLER_PAGES: CoolerPage[] = [
     title: { en: 'Free GIFs for the NZXT Kraken Elite (640×640)', es: 'GIF gratis para NZXT Kraken Elite (640×640)' },
     heading: { en: 'GIFs for the NZXT Kraken Elite', es: 'GIF para NZXT Kraken Elite' },
     description: {
-      en: 'Free animated GIFs for the NZXT Kraken Elite’s round 640×640 screen, in 19 colours, with or without room for CAM’s temperatures. They loop seamlessly.',
-      es: 'GIF animados gratis para la pantalla redonda de 640×640 del NZXT Kraken Elite, en 19 colores, con o sin espacio para las temperaturas de CAM. Con loop perfecto.',
+      en: 'Free animated GIFs for the NZXT Kraken Elite’s round 640×640 screen, full colour or neon, with or without room for CAM’s temperatures. They loop seamlessly.',
+      es: 'GIF animados gratis para la pantalla redonda de 640×640 del NZXT Kraken Elite, a todo color o neón, con o sin espacio para las temperaturas de CAM. Con loop perfecto.',
     },
     intro: {
-      en: '{all} animated designs made for the Kraken Elite’s round screen, at its own 640×640, in 19 colours. {temp} of them also come with room for the temperatures NZXT CAM draws on top.',
-      es: '{all} diseños animados hechos para la pantalla redonda del Kraken Elite, a sus 640×640, en 19 colores. {temp} vienen también con espacio para las temperaturas que NZXT CAM dibuja encima.',
+      en: '{all} animated designs made for the Kraken Elite’s round screen, at its own 640×640: {colour} in full colour and {neon} neon ones in 19 colours each. {temp} of them also come with room for the temperatures NZXT CAM draws on top.',
+      es: '{all} diseños animados hechos para la pantalla redonda del Kraken Elite, a sus 640×640: {colour} a todo color y {neon} de neón, cada uno en 19 colores. {temp} vienen también con espacio para las temperaturas que NZXT CAM dibuja encima.',
     },
     questions: [
       { q: { en: 'Can I see my temperatures over the GIF?', es: '¿Puedo ver las temperaturas encima del GIF?' },
@@ -133,8 +133,8 @@ export const COOLER_PAGES: CoolerPage[] = [
     title: { en: 'Free GIFs for Corsair iCUE LINK TITAN RX LCD', es: 'GIF gratis para Corsair iCUE LINK TITAN RX LCD' },
     heading: { en: 'GIFs for the Corsair TITAN RX LCD', es: 'GIF para Corsair TITAN RX LCD' },
     description: {
-      en: 'Free animated GIFs for the round 2.1″ screen of the Corsair iCUE LINK TITAN RX LCD: seamless loops, full screen, in 19 colours. For iCUE.',
-      es: 'GIF animados gratis para la pantalla redonda de 2.1″ del Corsair iCUE LINK TITAN RX LCD: loops perfectos, a pantalla completa y en 19 colores. Para iCUE.',
+      en: 'Free animated GIFs for the round 2.1″ screen of the Corsair iCUE LINK TITAN RX LCD: seamless loops, full screen, full colour or neon. For iCUE.',
+      es: 'GIF animados gratis para la pantalla redonda de 2.1″ del Corsair iCUE LINK TITAN RX LCD: loops perfectos, a pantalla completa, a todo color o neón. Para iCUE.',
     },
     intro: {
       en: 'The TITAN RX LCD has a round 2.1″ screen of 480×480. These {full} full-screen designs are round too, drawn at 640×640, so there is resolution to spare and nothing important in the corners.',

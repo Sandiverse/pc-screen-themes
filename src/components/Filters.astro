@@ -48,7 +48,7 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
 </dialog>
 
 <script>
-  import { dress, followPlayers } from '../lib/cards';
+  import { comesIn, dress, followPlayers } from '../lib/cards';
   import { designTotals, loadStats, readOwn, type Stats } from '../lib/stats';
   import { recall, recallScreen, remember, rememberScreen } from '../lib/visit';
 
@@ -98,7 +98,8 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
     colourPill.querySelector('[data-name]')!.textContent = chosen ? button.title : colourPill.dataset.label!;
     colourPill.querySelector('.dot')!.className = `dot ${chosen ? '' : 'mix'}`;
     (colourPill.querySelector('.dot') as HTMLElement).style.cssText = button.style.cssText;
-    if (screen !== 'xyz') for (const card of cards) dress(card, screen, chosen, button.dataset.cam);
+    // a cooler design shows if it comes for this screen and, when a colour is chosen, in that colour
+    if (screen !== 'xyz') for (const card of cards) if (card.dataset.looks) { card.hidden = !comesIn(card, screen, chosen); dress(card, screen, chosen, button.dataset.cam); }
   };
   const show = (to: string, toView?: string) => {
     screen = VIEWS[to] ? to : 'round';

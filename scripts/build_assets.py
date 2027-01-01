@@ -24,6 +24,8 @@ Previews are rebuilt only when missing or older than their sources.
   (play.html runs one design in any colour, layout and screen, exactly as render.mjs records it), and each GIF
   gets an AVIF poster, 480x480 or 240x240 for the smallest screen (4:4:4, so thin purple text stays sharp) from its frame at 4 s. Each file's `live`
   is the play.html URL for it.
+  The full-colour designs (aio-coolers/scenes/) are too heavy to draw live on a phone: play-video.html plays a short
+  recording of each instead (previews/kraken/video/), with the same messages as play.html.
   XYZ VIEW PRO MSD901: the theme's back.mp4 with its own sample values composited on top (the values layer
   comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
   canvas; nothing under themes/ or dist/ is written).
@@ -52,7 +54,7 @@ PUBLIC = GALLERY / 'public' / 'previews'
 LIVE = GALLERY / 'public' / 'live'
 # what play.html needs, copied from aio-coolers/ (fonts/ goes too)
 LIVE_FILES = ['play.html', 'palette.js', 'glow.js', 'cam-layouts.js', 'neon.js', 'designs.js', 'designs-temp.js',
-              'jarvis.js', 'fonts.css']
+              'jarvis.js', 'fonts.css', 'play-video.html']
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
 RELEASES = MANIFEST.with_name('releases.json')
 FEATURED = GALLERY / 'src' / 'data' / 'featured.json'   # design -> the variant cards open on (catalog.ts reads it too)
@@ -92,6 +94,8 @@ XYZ_THEMES = {
 XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 308x1280)
 # a square Kraken file's suffix is its screen (SCREENS in cam-layouts.js); posters are as big as the LCD at most
 KRAKEN_PX = {'round': 480, 'square': 480, 'mini': 240}
+# the second a full-colour design's poster is taken at, when 4 isn't its best moment
+SCENE_AT = {'tren': 6, 'basquet': 3.6, 'rueda': 3}
 
 
 def ffmpeg(*args):
@@ -162,6 +166,47 @@ def sync_live():
 
 # ---------------------------------------------------------------- Kraken Elite 360
 
+def scenes(layouts, dest):
+    """The full-colour designs: out/<design>/<design>[-<layout>].gif for each scenes/<design>.js (Dual has the plain name).
+    They come in their own colours, so their colour axis has one value, 'original'. Returns their files, the posters to
+    make and the recordings to encode."""
+    files, posters, videos = [], [], []
+    for design in sorted(p.stem for p in (KRAKEN / 'scenes').glob('*.js') if p.stem != 'engine'):
+        at = SCENE_AT.get(design, 4)
+        for layout in layouts:
+            stem = design if layout == 'dual' else f'{design}-{layout}'
+            gif, rec = KRAKEN_OUT / design / f'{stem}.gif', KRAKEN_OUT / design / f'preview-{stem}.mp4'
+            poster, video = dest / f'{stem}.avif', dest / 'video' / f'{design}-{layout}.mp4'
+            if not fresh([poster], [gif]):
+                posters.append((gif, poster, KRAKEN_PX['round'], at))
+            if not fresh([video], [rec]):
+                videos.append((gif, rec, video))
+            entry = dict(device='kraken', design=design, axes={'colour': 'original', 'layout': layout, 'screen': 'round'}, file=gif.name,
+                         live=f'/live/play-video.html?design={design}&cam={layout}' + (f'&at={at}' if at != 4 else ''),
+                         poster=f'/previews/kraken/{poster.name}', seconds=loop_of(gif))
+            if layout == 'dual':   # the page opens on it; its social picture is the full-screen version, which looks best alone
+                full, og = KRAKEN_OUT / design / f'{design}-full.gif', dest / 'og' / f'{design}.jpg'
+                if not fresh([og], [full]):
+                    posters.append((full, og, KRAKEN_PX['round'], at))
+                entry['og'] = f'/previews/kraken/og/{design}.jpg'
+            files.append(entry)
+    return files, posters, videos
+
+
+def loop_of(gif):
+    """A GIF's loop in seconds (the renderer's 25 fps)."""
+    with Image.open(gif) as im:
+        return round(im.n_frames / 25, 2)
+
+
+def record(job):
+    """One loop of a recording, at the size the page shows it."""
+    gif, rec, video = job
+    video.parent.mkdir(parents=True, exist_ok=True)
+    ffmpeg('-t', str(loop_of(gif)), '-i', str(rec), '-vf', 'scale=480:480:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryslow',
+           '-crf', '25', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', str(video))
+
+
 def kraken(layouts, colours):
     """out/<design>/<design>-<colour>[-<layout>].gif, and <design>-<colour>-square / -mini for square LCDs: those are
     always the full-screen layout, and a design that has them gets a `screen` axis. Designs built for CAM's numbers (any file with a layout
@@ -172,11 +217,15 @@ def kraken(layouts, colours):
     dest = PUBLIC / 'kraken'
     (dest / 'og').mkdir(parents=True, exist_ok=True)
     featured = json.loads(FEATURED.read_text(encoding='utf-8')).get('kraken', {})
-    files, todo = [], []
+    files, todo, videos = scenes(layouts, dest)
+    made = {f['design'] for f in files}
+    print(f'kraken full-colour designs: {len(made)}, {len(files)} files', flush=True)
     folders = sorted(p for p in KRAKEN_OUT.iterdir() if p.is_dir())
     names = {p.name for p in folders}
     for folder in folders:
         design = folder.name
+        if design in made:
+            continue
         shown = design.removesuffix('-temp') if design.removesuffix('-temp') in names else design   # its page
         plain = 'full' if f'{design}-temp' in names else 'dual'   # what a file without a layout suffix is
         found = []
@@ -198,7 +247,7 @@ def kraken(layouts, colours):
             key = gif.stem
             poster = dest / f'{key}.avif'
             if not fresh([poster], [gif]):
-                todo.append((gif, poster, KRAKEN_PX[screen]))
+                todo.append((gif, poster, KRAKEN_PX[screen], 4))
             axes = {'colour': colour}
             if cam:
                 axes['layout'] = 'full' if screen != 'round' else layout or plain
@@ -211,25 +260,27 @@ def kraken(layouts, colours):
             if colour == featured.get(shown) and not layout and plain == 'dual' and screen == 'round':   # social previews can't read AVIF: a JPEG
                 og = dest / 'og' / f'{shown}.jpg'
                 if not fresh([og], [gif]):
-                    todo.append((gif, og, KRAKEN_PX[screen]))
+                    todo.append((gif, og, KRAKEN_PX[screen], 4))
                 entry['og'] = f'/previews/kraken/og/{shown}.jpg'
             files.append(entry)
         print(f'kraken {design}: {len(found)} files' + (' (CAM layouts)' if cam else ''), flush=True)
     # posters: the GIF's frame at 4 s (typing and rain designs fill in late)
     def poster(job):
-        gif, out, px = job
-        img = frame_at(gif, 4.0)
+        gif, out, px, at = job
+        img = frame_at(gif, at)
         if out.suffix == '.jpg':
             img.resize((px, px), Image.LANCZOS).save(out, 'JPEG', quality=88, subsampling=0)
         else:
             avif(img, out, (px, px))
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(poster, todo))
+        list(pool.map(record, videos))
     square = {f['design'] for f in files if f['axes']['screen'] != 'round'}
     for f in files:
         if f['design'] not in square:
             del f['axes']['screen']
     keep = {f[k].removeprefix('/previews/kraken/') for f in files for k in ('poster', 'og') if k in f}
+    keep |= {f'video/{f["design"]}-{f["axes"]["layout"]}.mp4' for f in files if f['design'] in made}
     stale = [p for p in dest.rglob('*') if p.is_file() and p.relative_to(dest).as_posix() not in keep]
     for p in stale:
         p.unlink()
