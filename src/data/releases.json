@@ -84,5 +84,12 @@
    "en": "It turns slower: one orbit takes 20 seconds instead of 8.",
    "es": "Gira más despacio: una vuelta tarda 20 segundos en vez de 8."
   }
+ },
+ "v1.18.1": {
+  "date": "2027-01-01",
+  "note": {
+   "en": "The crest no longer runs into the gem, and its fins stand apart.",
+   "es": "La cresta ya no se mete en la gema y sus aletas no chocan."
+  }
  }
 }

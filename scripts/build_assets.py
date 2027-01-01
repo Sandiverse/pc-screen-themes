@@ -187,6 +187,9 @@ def scenes(layouts, dest):
         at = SCENE_AT.get(design, 4)
         for kind in kinds or ['']:
             name = f'{design}-{kind}' if kind else design
+            if not (KRAKEN_OUT / design / f'{name}.gif').is_file():
+                print(f'kraken {name}: not rendered, left out', flush=True)
+                continue
             look = kind or ('original' if kinds else '')   # as the page and its player call it
             shown = f'{design}-{look}' if look else design
             for layout in layouts:

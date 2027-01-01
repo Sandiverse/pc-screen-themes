@@ -34,7 +34,8 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
   `v1.15.0` adds square versions of the 13 full-screen designs, in two sizes (494 GIFs). `v1.16.0` adds 21 full-colour
   designs for round screens, each full screen and for CAM's three modes (84 GIFs). `v1.17.0` adds cats and dogs, in eight
   breeds each (64 GIFs); they replace the single cat of `v1.16.0`, which is no longer listed. `v1.18.0` adds a dragon in
-  five colours and the Grand Tourbillon in silver, and replaces the gold one with a slower version (28 GIFs of 20 s at 20 fps).
+  five colours and the Grand Tourbillon in silver, and replaces the gold one with a slower version (28 GIFs of 20 s at 20 fps). `v1.18.1`
+  fixes the dragon's five full-screen GIFs.
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.
