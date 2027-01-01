@@ -4,7 +4,7 @@ import CamMock from './CamMock.astro';
 import Live from './Live.astro';
 import CardStats from './CardStats.astro';
 import { href, t, type Lang } from '../i18n';
-import { layoutVariant, orientationVariant, screenOf, valuesOf, type Design, type Variant } from '../data/catalog';
+import { layoutVariant, lookOf, orientationVariant, screenOf, valuesOf, type Design, type Variant } from '../data/catalog';
 import type { Look } from '../lib/cards';
 import { camColor } from '../data/axes';
 import type { Device } from '../data/devices';
@@ -31,7 +31,7 @@ const alt = t(lang, first.live ? 'altGif' : 'altTheme', { name: design.name[lang
 // the design last got something new there
 const newest = (vs: Variant[]) => Math.max(...vs.map((v) => v.fresh));
 function look(screen: string): Look {
-  const mine = design.variants.filter((v) => screenOf(v) === screen);
+  const mine = design.variants.filter((v) => screenOf(v) === screen && v.axes.breed === first.axes.breed);
   const vs = mine.filter((v) => v.axes.layout === first.axes.layout);
   const pattern = (pick: (v: Variant) => string) => {
     const p = pick(vs[0]).replace(vs[0].axes.colour, '*');
@@ -49,14 +49,14 @@ const looks = follow && first.live ? JSON.stringify({ own: first.axes.colour, co
    data-fresh={home ? newest(design.variants) : undefined} data-looks={looks}>
   <div class:list={[device.shape, { tall: view === 'vertical' }]} data-screen={screen}>
     {first.live ? (
-      <Live src={first.live} poster={first.poster} label={preview} alt={alt} first={early} mode="hover" />
+      <Live src={first.live} poster={first.poster} label={preview} alt={alt} first={early} mode="hover" video={first.clip} />
     ) : (
       <>
         <img src={first.poster} alt={alt} width={view === 'vertical' ? 308 : 1280} height={view === 'vertical' ? 1280 : 308} loading={early ? 'eager' : 'lazy'} decoding="async" />
         <video data-card muted loop playsinline preload="none" aria-hidden="true"><source src={first.video} type="video/mp4" /></video>
       </>
     )}
-    {design.cam && first.axes.layout !== 'full' && <CamMock layout={first.axes.layout} color={camColor(colours.find((c) => c.value === first.axes.colour)?.info.swatches)} />}
+    {design.cam && first.axes.layout !== 'full' && <CamMock layout={first.axes.layout} color={camColor(lookOf(design, first).swatches)} />}
   </div>
   <div class="foot">
     <h3>{design.name[lang]}</h3>

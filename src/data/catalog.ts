@@ -19,6 +19,8 @@ export interface Variant {
   video?: string; // preview video (XYZ)
   live?: string; // live player URL (Kraken: /live/play.html?design=…&theme=…&cam=…[&screen=…])
   poster: string;
+  clip?: string; // a full-colour design's recording
+  thumb?: string; // a breed's small picture, for its button
   og?: string; // social-preview image (JPEG), on a design's featured file
   seconds?: number;
   versions: Version[]; // oldest first; the last one is the file itself
@@ -60,6 +62,8 @@ interface ManifestFile {
   video?: string;
   live?: string;
   poster: string;
+  clip?: string;
+  thumb?: string;
   og?: string;
   seconds?: number;
   history?: (Version & { sha256: string })[]; // copies in earlier releases, oldest first
@@ -81,10 +85,18 @@ const s = (id: string, colour: string, en: [string, string, string], es: [string
   ({ id, device: 'kraken', group: 'temp', scene: true, name: { en: en[0], es: es[0] }, blurbFull: { en: en[1], es: es[1] }, blurb: { en: en[2], es: es[2] },
     values: { colour: { original: { label: { en: 'Full colour', es: 'A todo color' }, swatches: [colour, '#ffffff'] } } } });
 
+// the same for the cats and dogs (scenes/gatos.js, perros.js), which come in breeds: main colour, name in English and Spanish
+const pets = (id: string, en: [string, string, string], es: [string, string, string], breeds: Record<string, [string, string, string]>): DesignDef =>
+  ({ ...s(id, '', en, es), values: { breed: Object.fromEntries(Object.entries(breeds).map(([b, [c, x, y]]) => [b, { label: { en: x, es: y }, swatches: [c, '#ffffff'] }])) } });
+
 const DEFS: DesignDef[] = [
   // ── AIO coolers (device 'kraken'), full colour ──
-  s('gato', '#f0a31c', ['Black Cat', 'A black cat fills the screen: it looks around, blinks and twitches its ears.', 'A black cat peeks out of a cardboard box that carries the temperatures, its tail hanging out.'],
-    ['Gato negro', 'Un gato negro llena la pantalla: mira a los lados, parpadea y mueve las orejas.', 'Un gato negro asoma de una caja de cartón que lleva las temperaturas, con la cola colgando.']),
+  pets('gatos', ['Cats', 'Eight cats that look around, blink slowly and twitch their ears, from an orange tabby to a white Persian.', 'Pick your cat: it peeks out of a cardboard box that carries the temperatures, its tail hanging out.'],
+    ['Gatos', 'Ocho gatos que miran a los lados, parpadean lento y mueven las orejas, del naranja atigrado al persa blanco.', 'Elige tu gato: asoma de una caja de cartón que lleva las temperaturas, con la cola colgando.'],
+    { naranja: ['#e07a1c', 'Orange tabby', 'Naranja atigrado'], negro: ['#3a3a44', 'Black', 'Negro'], siames: ['#5aa8f0', 'Siamese', 'Siamés'], esmoquin: ['#8fd05a', 'Tuxedo', 'Esmoquin'], calico: ['#e0912c', 'Calico', 'Calicó'], gris: ['#7f93ad', 'British blue', 'Británico azul'], persa: ['#efe6d8', 'White Persian', 'Persa blanco'], atigrado: ['#9a9488', 'Grey tabby', 'Gris atigrado'] }),
+  pets('perros', ['Dogs', 'Eight dogs that pant, tilt their heads and blink, from a Shiba Inu to a poodle.', 'Pick your dog: it leans on a wooden fence that carries the temperatures.'],
+    ['Perros', 'Ocho perros que jadean, ladean la cabeza y parpadean, del shiba inu al caniche.', 'Elige tu perro: se apoya en una valla de madera que lleva las temperaturas.'],
+    { shiba: ['#e08a2c', 'Shiba Inu', 'Shiba inu'], husky: ['#6fb6e8', 'Siberian Husky', 'Husky siberiano'], golden: ['#d9a84e', 'Golden Retriever', 'Golden retriever'], corgi: ['#e0832c', 'Corgi', 'Corgi'], beagle: ['#b8642c', 'Beagle', 'Beagle'], pug: ['#d8b88c', 'Pug', 'Pug'], dalmata: ['#e8e4de', 'Dalmatian', 'Dálmata'], caniche: ['#c98a54', 'Poodle', 'Caniche'] }),
   s('tren', '#ef7d62', ['Last Train', 'A seaside station after the rain: the train comes in, opens its doors on the wet platform and leaves.', 'The temperatures float in the evening sky over a seaside station, where the last train stops and leaves.'],
     ['Último tren', 'Una estación junto al mar después de la lluvia: el tren llega, abre las puertas sobre el andén mojado y se va.', 'Las temperaturas flotan en el cielo del atardecer sobre una estación junto al mar, donde para y se va el último tren.']),
   s('singularidad', '#ff9a3c', ['Black Hole', 'A black hole bends the light of the burning disk that turns around it.', 'A black hole seen from above: the temperatures sit in its shadow, with the burning disk around them.'],
@@ -234,7 +246,7 @@ function build(def: DesignDef): Design {
   const variants: Variant[] = files.map((f) => ({
     key: key(f),
     axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live, poster: f.poster,
-    og: f.og, seconds: f.seconds, versions: versionsOf(f), fresh: freshness(f),
+    clip: f.clip, thumb: f.thumb, og: f.og, seconds: f.seconds, versions: versionsOf(f), fresh: freshness(f),
   }));
   const axes = present.filter((a) => new Set(files.map((f) => f.axes[a])).size > 1);
   const featured = variants.find((v) => v.key === def.featured) ?? variants.find((v) => v.axes.colour === def.featured) ?? variants[0];
@@ -262,7 +274,7 @@ for (const d of DEFS) if (d.device === 'kraken' && FULL_BLURB[d.id]) {
 }
 
 // the coolers' own order mixes the two families, so the first rows show how different they are; the rest follow as listed
-const FIRST = ['gato', 'jarvis', 'tren', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
+const FIRST = ['gatos', 'jarvis', 'tren', 'perros', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
   'orbita', 'futbol', 'basquet', 'fogata', 'dividida', 'ventana', 'nieve', 'lluvia', 'cafe', 'rueda', 'tunel', 'circulo', 'arcade', 'turbina', 'reloj'];
 const place = (d: DesignDef) => (d.device === 'kraken' && FIRST.includes(d.id) ? FIRST.indexOf(d.id) : FIRST.length);
 DEFS.sort((a, b) => place(a) - place(b));
@@ -296,3 +308,9 @@ export function valuesOf(design: Design, axis: string): { value: string; info: A
 
 /** How many files each release holds, earlier versions included (news.ts). */
 export const filesIn = (release: string) => FILES.filter((f) => f.release === release || f.history?.some((h) => h.release === release)).length;
+
+/** What a variant is, apart from its layout: its colour, or its breed. */
+export const lookOf = (design: Design, v: Variant): AxisValue => {
+  const axis = v.axes.breed ? 'breed' : 'colour';
+  return axisValue(axis, v.axes[axis] ?? '', design.values);
+};

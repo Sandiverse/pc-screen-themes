@@ -45,11 +45,11 @@ export function dress(card: HTMLAnchorElement, screen: string, colour = '', camC
   const img = card.querySelector<HTMLImageElement>('[data-live-poster]');
   if (img && img.getAttribute('src') !== fill(look.poster)) img.src = fill(look.poster);
   card.querySelector<HTMLElement>('[data-cam-layer]')?.style.setProperty('--cam', (chosen && camColour) || cam || '');
-  const player = card.querySelector<HTMLIFrameElement>('iframe.live');
-  if (!player) return;
+  const player = card.querySelector<HTMLElement>('.live');   // its place, or the frame once someone wanted it
+  if (!player || player instanceof HTMLVideoElement) return;
   const q = new URLSearchParams(look.live.split('?')[1]);
   player.dataset.look = JSON.stringify({ theme: chosen ? colour : own, cam: q.get('cam'), screen: on });
   // not loaded yet: it will load like this; loading: followPlayers catches up; ready: change it
-  if (!player.getAttribute('src')) player.dataset.src = fill(look.live);
+  if (!(player instanceof HTMLIFrameElement)) player.dataset.src = fill(look.live);
   else if (player.dataset.ready) post(player);
 }

@@ -95,7 +95,7 @@ XYZ_W, XYZ_H = 1280, 308       # 2/3 of the strip's 1920x462 (vertical themes: 3
 # a square Kraken file's suffix is its screen (SCREENS in cam-layouts.js); posters are as big as the LCD at most
 KRAKEN_PX = {'round': 480, 'square': 480, 'mini': 240}
 # the second a full-colour design's poster is taken at, when 4 isn't its best moment
-SCENE_AT = {'tren': 6, 'basquet': 3.6, 'rueda': 3}
+SCENE_AT = {'tren': 6, 'basquet': 3.6, 'rueda': 3, 'gatos': 4.8, 'perros': .3}
 
 
 def ffmpeg(*args):
@@ -166,30 +166,50 @@ def sync_live():
 
 # ---------------------------------------------------------------- Kraken Elite 360
 
+def scene_kinds():
+    """Each scene's breeds, in order ([] for the designs without them), from the scene files themselves."""
+    return kraken_js("""(() => { const fs = require('fs'), vm = require('vm'), g = vm.createContext({ Scenes: {} }); g.window = g;
+      const run = f => vm.runInContext(fs.readFileSync('scenes/' + f, 'utf8'), g); run('lib/pets.js');
+      for (const f of fs.readdirSync('scenes')) if (f.endsWith('.js') && f !== 'engine.js') run(f);
+      return Object.fromEntries(Object.entries(g.Scenes).map(([k, s]) => [k, Object.keys(s.kinds || {})])); })()""")
+
+
 def scenes(layouts, dest):
     """The full-colour designs: out/<design>/<design>[-<layout>].gif for each scenes/<design>.js (Dual has the plain name).
-    They come in their own colours, so their colour axis has one value, 'original'. Returns their files, the posters to
+    They come in their own colours, so their colour axis has one value, 'original'; the ones with breeds have a breed axis
+    instead (<design>-<breed>[-<layout>].gif) and a small picture of each for its button. Returns their files, the posters to
     make and the recordings to encode."""
     files, posters, videos = [], [], []
-    for design in sorted(p.stem for p in (KRAKEN / 'scenes').glob('*.js') if p.stem != 'engine'):
+    for design, kinds in sorted(scene_kinds().items()):
         at = SCENE_AT.get(design, 4)
-        for layout in layouts:
-            stem = design if layout == 'dual' else f'{design}-{layout}'
-            gif, rec = KRAKEN_OUT / design / f'{stem}.gif', KRAKEN_OUT / design / f'preview-{stem}.mp4'
-            poster, video = dest / f'{stem}.avif', dest / 'video' / f'{design}-{layout}.mp4'
-            if not fresh([poster], [gif]):
-                posters.append((gif, poster, KRAKEN_PX['round'], at))
-            if not fresh([video], [rec]):
-                videos.append((gif, rec, video))
-            entry = dict(device='kraken', design=design, axes={'colour': 'original', 'layout': layout, 'screen': 'round'}, file=gif.name,
-                         live=f'/live/play-video.html?design={design}&cam={layout}' + (f'&at={at}' if at != 4 else ''),
-                         poster=f'/previews/kraken/{poster.name}', seconds=loop_of(gif))
-            if layout == 'dual':   # the page opens on it; its social picture is the full-screen version, which looks best alone
-                full, og = KRAKEN_OUT / design / f'{design}-full.gif', dest / 'og' / f'{design}.jpg'
-                if not fresh([og], [full]):
-                    posters.append((full, og, KRAKEN_PX['round'], at))
-                entry['og'] = f'/previews/kraken/og/{design}.jpg'
-            files.append(entry)
+        for kind in kinds or ['']:
+            name = f'{design}-{kind}' if kind else design
+            for layout in layouts:
+                stem = name if layout == 'dual' else f'{name}-{layout}'
+                gif, rec = KRAKEN_OUT / design / f'{stem}.gif', KRAKEN_OUT / design / f'preview-{stem}.mp4'
+                full = KRAKEN_OUT / design / f'{name}-full.gif'
+                poster, video = dest / f'{stem}.avif', dest / 'video' / f'{name}-{layout}.mp4'
+                if not fresh([poster], [gif]):
+                    posters.append((gif, poster, KRAKEN_PX['round'], at))
+                if not fresh([video], [rec]):
+                    videos.append((gif, rec, video))
+                axes = {'breed': kind} if kind else {'colour': 'original'}
+                entry = dict(device='kraken', design=design, axes={**axes, 'layout': layout, 'screen': 'round'}, file=gif.name,
+                             live=f'/live/play-video.html?design={design}' + (f'&theme={kind}' if kind else '') + f'&cam={layout}'
+                                  + (f'&at={at}' if at != 4 else ''),
+                             clip=f'/previews/kraken/video/{video.name}', poster=f'/previews/kraken/{poster.name}', seconds=loop_of(gif))
+                if kind:
+                    thumb = dest / 'thumb' / f'{name}.avif'
+                    thumb.parent.mkdir(parents=True, exist_ok=True)
+                    if layout == 'full' and not fresh([thumb], [full]):
+                        posters.append((full, thumb, 144, at))
+                    entry['thumb'] = f'/previews/kraken/thumb/{thumb.name}'
+                if layout == 'dual' and kind in ('', kinds[0] if kinds else ''):   # the page opens on it; its social picture is
+                    og = dest / 'og' / f'{design}.jpg'                             # the full-screen version, which looks best alone
+                    if not fresh([og], [full]):
+                        posters.append((full, og, KRAKEN_PX['round'], at))
+                    entry['og'] = f'/previews/kraken/og/{design}.jpg'
+                files.append(entry)
     return files, posters, videos
 
 
@@ -279,8 +299,7 @@ def kraken(layouts, colours):
     for f in files:
         if f['design'] not in square:
             del f['axes']['screen']
-    keep = {f[k].removeprefix('/previews/kraken/') for f in files for k in ('poster', 'og') if k in f}
-    keep |= {f'video/{f["design"]}-{f["axes"]["layout"]}.mp4' for f in files if f['design'] in made}
+    keep = {f[k].removeprefix('/previews/kraken/') for f in files for k in ('poster', 'og', 'clip', 'thumb') if k in f}
     stale = [p for p in dest.rglob('*') if p.is_file() and p.relative_to(dest).as_posix() not in keep]
     for p in stale:
         p.unlink()

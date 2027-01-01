@@ -10,8 +10,10 @@ export interface Stats {
 interface Mine { design?: string; vote: Vote; likes: number; at: number }
 
 let pending: Promise<Stats | undefined> | undefined;
+// after the page: the counts are the last thing anyone waits for
+const loaded = () => (document.readyState === 'complete' ? Promise.resolve() : new Promise<void>((ok) => addEventListener('load', () => ok(), { once: true })));
 export const loadStats = () =>
-  (pending ??= fetch('/api/stats/').then((r) => (r.ok ? (r.json() as Promise<Stats>) : undefined)).catch(() => undefined));
+  (pending ??= loaded().then(() => fetch('/api/stats/')).then((r) => (r.ok ? (r.json() as Promise<Stats>) : undefined)).catch(() => undefined));
 
 // This browser's own votes. Nothing is stored until someone votes; if storage is blocked, they last for the visit.
 const VOTER = 'pst-voter', VOTES = 'pst-votes';

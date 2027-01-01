@@ -16,13 +16,24 @@ export interface News {
 export const NEWS: News[] = [
   {
     date: '2027-01-01',
-    title: { en: '21 designs in full colour', es: '21 diseños a todo color' },
+    title: { en: 'Cats and dogs', es: 'Gatos y perros' },
     text: {
-      en: 'Not everything has to be neon: a black cat, a koi pond, a black hole, the last train, a tourbillon, a basketball hoop seen from above, pixel art… Each comes full screen and recomposed for CAM’s Dual, Single and Triple modes, so the temperatures have a place of their own. They are for round screens.',
-      es: 'No todo tiene que ser neón: un gato negro, un estanque koi, un agujero negro, el último tren, un tourbillon, un aro de básquet visto desde arriba, pixel art… Cada uno viene a pantalla completa y recompuesto para los modos Dual, Single y Triple de CAM, para que las temperaturas tengan su propio lugar. Son para pantallas redondas.',
+      en: 'Eight cats and eight dogs, drawn in 3D hair by hair. The cats look around and blink slowly; the dogs pant and tilt their heads. With temperatures, the cats peek out of a cardboard box and the dogs lean on a wooden fence. They are for round screens.',
+      es: 'Ocho gatos y ocho perros, hechos en 3D pelo por pelo. Los gatos miran a los lados y parpadean lento; los perros jadean y ladean la cabeza. Con temperaturas, los gatos asoman de una caja de cartón y los perros se apoyan en una valla de madera. Son para pantallas redondas.',
+    },
+    releases: ['v1.17.0'],
+    pictures: ['kraken/gatos#naranja.full', 'kraken/perros#shiba.full', 'kraken/gatos#siames.full', 'kraken/perros#husky.full', 'kraken/gatos#esmoquin.full'],
+    link: { to: 'kraken/gatos/', label: { en: 'Choose yours', es: 'Elige el tuyo' } },
+  },
+  {
+    date: '2027-01-01',
+    title: { en: '20 designs in full colour', es: '20 diseños a todo color' },
+    text: {
+      en: 'Not everything has to be neon: a koi pond, a black hole, the last train, a tourbillon, a basketball hoop seen from above, pixel art… Each comes full screen and recomposed for CAM’s Dual, Single and Triple modes, so the temperatures have a place of their own. They are for round screens.',
+      es: 'No todo tiene que ser neón: un estanque koi, un agujero negro, el último tren, un tourbillon, un aro de básquet visto desde arriba, pixel art… Cada uno viene a pantalla completa y recompuesto para los modos Dual, Single y Triple de CAM, para que las temperaturas tengan su propio lugar. Son para pantallas redondas.',
     },
     releases: ['v1.16.0'],
-    pictures: ['kraken/gato#original.full', 'kraken/tren#original.full', 'kraken/tourbillon#original.full', 'kraken/singularidad#original.full', 'kraken/koi#original.full'],
+    pictures: ['kraken/eclipse#original.full', 'kraken/tren#original.full', 'kraken/tourbillon#original.full', 'kraken/singularidad#original.full', 'kraken/koi#original.full'],
     link: { to: '#kraken-full', label: { en: 'See them all', es: 'Verlos todos' } },
   },
   {

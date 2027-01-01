@@ -74,6 +74,13 @@ export const AXES: Record<string, Axis> = {
     order: THEME_KEYS,
     values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
   },
+  // cats and dogs: each design says what its breeds are called (catalog.ts)
+  breed: {
+    id: 'breed',
+    label: { en: 'Breed', es: 'Raza' },
+    order: ['naranja', 'negro', 'siames', 'esmoquin', 'calico', 'gris', 'persa', 'atigrado', 'shiba', 'husky', 'golden', 'corgi', 'beagle', 'pug', 'dalmata', 'caniche'],
+    values: {},
+  },
   layout: {
     id: 'layout',
     label: { en: 'CAM mode', es: 'Modo de CAM' },
@@ -97,7 +104,7 @@ export const AXES: Record<string, Axis> = {
 
 export const AXIS_ORDER = Object.keys(AXES);
 /** How a variant's values are joined into its key, the address of the detail page (#morado.full), and how variants sort. */
-export const KEY_ORDER = ['colour', 'layout', 'orientation', 'screen'];
+export const KEY_ORDER = ['colour', 'breed', 'layout', 'orientation', 'screen'];
 
 /** A value's label/swatches, with a design's own overrides (e.g. XYZ colour schemes) taking precedence. */
 export function axisValue(axis: string, value: string, overrides?: Record<string, Record<string, AxisValue>>): AxisValue {

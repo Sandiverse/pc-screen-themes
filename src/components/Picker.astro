@@ -12,7 +12,7 @@ import Votes from './Votes.astro';
 import Versions, { type VersionItem } from './Versions.astro';
 import { TRIED_URL, downloadUrl, formatSize } from '../config';
 import { t, type Lang, type UiKey } from '../i18n';
-import { valuesOf, type Design } from '../data/catalog';
+import { lookOf, valuesOf, type Design } from '../data/catalog';
 import { RELEASES, assetName } from '../data/versions';
 import { AXES, axisValue, camColor } from '../data/axes';
 import { SCREENS, type Screen } from '../data/screens';
@@ -27,12 +27,13 @@ const { lang, design, device } = Astro.props;
 const first = design.featured;
 const live = !!first.live;
 const label = (v: typeof first, axis: string) => axisValue(axis, v.axes[axis] ?? '', design.values);
-const colourOf = (v: typeof first) => camColor(label(v, 'colour').swatches);
+const colourOf = (v: typeof first) => camColor(lookOf(design, v).swatches);
 const savedAs = (v: typeof first, n = v.versions.length) => assetName(v.file, n, v.versions.length);
 const client = design.variants.map((v) => ({
   key: v.key, axes: v.axes, video: v.video ?? '', live: v.live ?? '', poster: v.poster, file: v.file, name: savedAs(v), size: formatSize(v.bytes, lang),
-  url: downloadUrl(v.file), release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical', colour: label(v, 'colour').label[lang],
+  url: downloadUrl(v.file), release: v.release, cam: colourOf(v), tall: v.axes.orientation === 'vertical', colour: lookOf(design, v).label[lang],
 }));
+const thumbs = Object.fromEntries(design.variants.filter((v) => v.thumb).map((v) => [v.axes.breed, v.thumb!]));
 const day = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' });
 // the files that have older versions, for the download button's menu
 const versions: Record<string, VersionItem[]> = Object.fromEntries(design.variants.filter((v) => v.versions.length > 1).map((v) =>
@@ -81,13 +82,13 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
       return (
         <div class="row" role="group" aria-label={AXES[axis]?.label[lang] ?? axis} data-group={axis}>
           <span class="label">{AXES[axis]?.label[lang] ?? axis}{dots && <>: <b data-out="colour">{label(first, 'colour').label[lang]}</b></>}</span>
-          <div class={dots ? 'dots ten' : 'seg'}>
+          <div class={dots ? 'dots ten' : axis === 'breed' ? 'breeds' : 'seg'}>
             {all.map(({ value, info }, i) => {
               const pair = info.swatches?.length === 2 && all[i - 1]?.info.swatches?.length === 1;   // two-colour themes: a row of their own
               return (
                 <button type="button" class:list={[{ dot: dots, pair: dots && pair }]} data-axis={axis} data-value={value} aria-pressed={first.axes[axis] === value ? 'true' : 'false'}
                         aria-label={dots ? info.label[lang] : undefined} title={dots ? info.label[lang] : undefined}
-                        style={dots ? `--a:${info.swatches![0]};--b:${info.swatches!.at(-1)}` : undefined}>{dots ? <i /> : info.label[lang]}</button>
+                        style={dots ? `--a:${info.swatches![0]};--b:${info.swatches!.at(-1)}` : undefined}>{dots ? <i /> : axis === 'breed' ? <><img src={thumbs[value]} alt="" width="72" height="72" decoding="async" /><span>{info.label[lang]}</span></> : info.label[lang]}</button>
               );
             })}
           </div>
@@ -113,7 +114,7 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
           <span>
             {t(lang, device.download)}
             {/* which file exactly; phones have room for its colour only */}
-            <small><span class="file" data-out="file">{savedAs(first)}</span><span class="look" data-out="look">{label(first, 'colour').label[lang]}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes, lang)}</span></span></small>
+            <small><span class="file" data-out="file">{savedAs(first)}</span><span class="look" data-out="look">{lookOf(design, first).label[lang]}</span> <span class="size">· <span data-out="size">{formatSize(first.bytes, lang)}</span></span></small>
           </span>
         </a>
         {Object.keys(versions).length > 0 && <Versions lang={lang} file={first.file} files={versions} />}
@@ -325,6 +326,14 @@ const status = (s: Screen) => (s.tested ? `✓ ${s.tested[lang]}` : t(lang, 'unt
   .hint { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.86rem; }
   .dots { margin-left: -8px; max-width: 370px; }
   .unavailable { opacity: 0.45; }
+  /* breeds: a face is easier to choose than a name */
+  .breeds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; max-width: 27rem; }
+  .breeds button { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.55rem 0.2rem 0.5rem; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--panel-2); color: var(--muted); font: inherit; font-size: 0.78rem; line-height: 1.15; box-shadow: inset 0 0 0 1px var(--line); }
+  .breeds button:hover { box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text); }
+  .breeds button[aria-pressed='true'] { background: rgba(201, 162, 255, 0.16); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+  .breeds img { width: 54px; height: 54px; border-radius: 50%; }
+  .breeds span { min-height: 2.3em; display: grid; place-items: center; text-align: center; }
 
   .dock { max-width: 34rem; margin-top: 1.3rem; display: flex; flex-direction: column-reverse; }
   .get { position: relative; display: flex; }

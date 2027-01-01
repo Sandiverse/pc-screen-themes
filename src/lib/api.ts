@@ -15,7 +15,8 @@ export const FILES = new Map((manifest.files as Entry[]).map((f) => [f.file, {
   variant: {
     p_file: f.file, p_device: f.device, p_design: f.design,
     // a square version has a single layout, so the database's `layout` says which square it is instead
-    p_colour: f.axes.colour, p_layout: f.axes.screen && f.axes.screen !== 'round' ? f.axes.screen : f.axes.layout,
+    // ... and a breed goes where the colour does
+    p_colour: f.axes.colour ?? f.axes.breed, p_layout: f.axes.screen && f.axes.screen !== 'round' ? f.axes.screen : f.axes.layout,
     p_orientation: f.axes.orientation,
   },
 }]));

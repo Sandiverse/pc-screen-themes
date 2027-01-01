@@ -50,6 +50,8 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     {data.map((d) => <JsonLd data={d} />)}
     <meta name="theme-color" content="#07060c" />
     <Analytics />
+    {/* the pages someone is about to open start loading when the pointer reaches their link (Chrome, Edge) */}
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/download/*' } }, { not: { href_matches: '/api/*' } }] }, eagerness: 'moderate' }] })}></script>
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'skip')}</a>
@@ -87,6 +89,8 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <script>
       // The language switch: remember the choice for the next visit to the site's root (src/pages/index.astro)
       const switcher = document.querySelector<HTMLAnchorElement>('a.lang');
+      // and the part after #: the screen on the home page, the colour and CAM mode on a design's page
+      for (const e of ['pointerdown', 'focus', 'click']) switcher?.addEventListener(e, () => { switcher.hash = location.hash; });
       switcher?.addEventListener('click', () => {
         try { localStorage.setItem('pst-lang', switcher.hreflang); } catch { /* storage blocked */ }
       });
@@ -131,41 +135,68 @@ const abs = (p: string) => new URL(p, Astro.site).href;
         }
       }
 
-      // Live Kraken previews (Live.astro): fade each player in after its first frame. Hover players load on
-      // first hover (or when on screen, with touch) and get play/pause messages; until a player is ready,
-      // the latest wish waits and is sent with its ready message.
-      const wish = new Map<HTMLIFrameElement, boolean>();
-      const frames = () => [...document.querySelectorAll<HTMLIFrameElement>('iframe.live')];
+      // Live Kraken previews (Live.astro). A design's page has its player in the HTML; a card only has a place for one
+      // (span.live), and the player is made the first time it is wanted: on hover, or when on screen with touch. Dozens of
+      // empty frames kept the browser "loading". Full-colour designs are plain videos; the others, play.html in a frame,
+      // which gets its play/pause messages once it says it is ready.
+      interface Player { place: HTMLElement; el?: HTMLIFrameElement | HTMLVideoElement; play: boolean }
+      const players: Player[] = [...document.querySelectorAll<HTMLElement>('span.live')].map((place) => ({ place, play: false }));
       addEventListener('message', (e) => {
         if (e.origin !== location.origin || !e.data || e.data.ready !== true) return;
-        const f = frames().find((x) => x.contentWindow === e.source);
+        const f = [...document.querySelectorAll<HTMLIFrameElement>('iframe.live')].find((x) => x.contentWindow === e.source);
         if (!f) return;
         f.classList.add('on');
         f.dataset.ready = '1';
-        if (wish.has(f)) f.contentWindow!.postMessage({ play: wish.get(f) }, location.origin);
+        const p = players.find((x) => x.el === f);
+        if (p) f.contentWindow!.postMessage({ play: p.play }, location.origin);
       });
-      const want = (f: HTMLIFrameElement, play: boolean) => {
-        wish.set(f, play);
-        if (!f.getAttribute('src')) { if (play) f.src = f.dataset.src!; return; }
-        if (f.dataset.ready) f.contentWindow!.postMessage({ play }, location.origin);
+      const open = (p: Player) => {
+        const { src, video, at, label, look } = p.place.dataset;
+        const el = document.createElement(video ? 'video' : 'iframe');
+        el.className = 'live';
+        el.title = label!;
+        el.tabIndex = -1;
+        if (el instanceof HTMLVideoElement) {
+          Object.assign(el, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+          el.addEventListener('loadedmetadata', () => { el.currentTime = Math.min(Number(at), el.duration - 0.1); }, { once: true });   // where its picture was taken
+          el.addEventListener('seeked', () => { el.classList.add('on'); if (p.play) play(el); }, { once: true });
+          el.src = video!;
+        } else {
+          if (look) el.dataset.look = look;
+          el.src = src!;
+        }
+        p.el = el;
+        p.place.replaceWith(el);
+      };
+      const want = (p: Player, on: boolean) => {
+        p.play = on;
+        if (!p.el) { if (on) open(p); }
+        else if (p.el instanceof HTMLVideoElement) { if (on) play(p.el); else p.el.pause(); }
+        else if (p.el.dataset.ready) p.el.contentWindow!.postMessage({ play: on }, location.origin);
       };
       if (!reduce) {
-        const hoverFrames = frames().filter((f) => f.dataset.live === 'hover');
         if (hover) {
-          for (const f of hoverFrames) {
-            const card = f.closest<HTMLElement>('[data-card-root]') ?? f;
-            card.addEventListener('pointerenter', () => want(f, true));
-            card.addEventListener('pointerleave', () => want(f, false));
-            card.addEventListener('focusin', () => want(f, true));
-            card.addEventListener('focusout', () => want(f, false));
+          for (const p of players) {
+            const card = p.place.closest<HTMLElement>('[data-card-root]') ?? p.place;
+            card.addEventListener('pointerenter', () => want(p, true));
+            card.addEventListener('pointerleave', () => want(p, false));
+            card.addEventListener('focusin', () => want(p, true));
+            card.addEventListener('focusout', () => want(p, false));
           }
         } else {
           // only around the middle of the window: phones show two cards per row, and playing them all would be too much
           const io = new IntersectionObserver((entries) => {
-            for (const e of entries) want(e.target as HTMLIFrameElement, e.isIntersecting);
+            for (const e of entries) want(players.find((p) => p.place.parentElement === e.target || p.el?.parentElement === e.target)!, e.isIntersecting);
           }, { rootMargin: '-30% 0px -30% 0px', threshold: 0.3 });
-          // the page first: players are heavier than their pictures
-          const begin = () => setTimeout(() => hoverFrames.forEach((f) => io.observe(f)), 600);
+          // the page first: players are heavier than their pictures. The ones in a frame also make the browser say it is
+          // still loading, so they wait until the visitor starts to look around
+          const watch = (framed: boolean) => players.filter((p) => !p.place.dataset.video === framed).forEach((p) => io.observe(p.place.parentElement!));
+          const begin = () => setTimeout(() => {
+            watch(false);
+            for (const e of ['scroll', 'touchstart']) addEventListener(e, () => framed(), { once: true, passive: true });
+          }, 1200);
+          let started = false;
+          const framed = () => { if (!started) watch(started = true); };
           if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
         }
       }

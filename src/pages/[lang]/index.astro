@@ -31,7 +31,7 @@ const colours = AXES.colour.order.filter((c) => live.includes(c));
     // applies it, instead of showing the usual ones first. It doesn't wait for the database, and if that script fails
     // they appear anyway.
     (function () {
-      var restore = location.hash.length > 1;
+      var restore = location.hash.length > 1 && location.hash !== '#kraken-full';   // that one is the usual page
       try {
         restore = restore || (localStorage.getItem('pst-screen') || 'round') !== 'round' || (sessionStorage.getItem('view-round') || 'full') !== 'full'
           || !!sessionStorage.getItem('colour-kraken') || (sessionStorage.getItem('sort') || 'featured') !== 'featured';

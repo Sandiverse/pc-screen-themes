@@ -14,20 +14,20 @@
 <script>
 /* Player for the gallery's full-colour designs (scenes/): the same messages as play.html, but it plays a short recording,
  * because those scenes are too heavy to draw live on a phone.
- *   play-video.html?design=tren&cam=full[&at=6][&paused=1][&still=1]
+ *   play-video.html?design=tren&cam=full[&theme=naranja][&at=6][&paused=1][&still=1]
  * It starts at `at` seconds (default 4), the moment of the poster. The recordings are made by the gallery's build_assets.py.
- *   → { cam }               switch CAM layout (theme and screen are ignored: these designs have one of each)
+ *   → { cam, theme }        switch CAM layout, or breed in the designs that have them (theme; the others ignore it)
  *   → { play: true|false }  play or pause
  *   ← { ready: true }       once the first frame can be seen */
 (() => {
   const q = new URLSearchParams(location.search), word = (k, d) => (/^[a-z]+$/.test(q.get(k) || '') ? q.get(k) : d);
   const design = word('design', 'gato'), still = q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cam = word('cam', 'full'), playing = !still && !q.has('paused'), shown, turn = 0;
+  let cam = word('cam', 'full'), theme = word('theme', ''), playing = !still && !q.has('paused'), shown, turn = 0;
 
   // a new recording goes on top of the old one only when it can be seen, at the same moment of the loop
   const load = (at, done) => {
     const mine = ++turn, v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `../previews/kraken/video/${design}-${cam}.mp4` });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `../previews/kraken/video/${[design, theme, cam].filter(Boolean).join('-')}.mp4` });
     v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(at, Math.max(0, v.duration - 0.1)); }, { once: true });
     v.addEventListener('seeked', () => {
       if (mine !== turn) { v.remove(); return; }
@@ -43,7 +43,8 @@
     const m = e.data;
     if (e.origin !== location.origin || !m || typeof m !== 'object') return;
     if ('play' in m) { playing = !!m.play && !still; if (shown) playing ? shown.play().catch(() => {}) : shown.pause(); }
-    if (/^[a-z]+$/.test(m.cam || '') && m.cam !== cam) { cam = m.cam; load(shown ? shown.currentTime : 4); }
+    const next = { cam: /^[a-z]+$/.test(m.cam || '') ? m.cam : cam, theme: theme && /^[a-z]+$/.test(m.theme || '') ? m.theme : theme };
+    if (next.cam !== cam || next.theme !== theme) { ({ cam, theme } = next); load(shown ? shown.currentTime : 4); }
   });
 })();
 </script>
