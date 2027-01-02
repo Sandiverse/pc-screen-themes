@@ -29,7 +29,7 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
     <div class="dots" role="group" aria-label={t(lang, 'filterColour')} data-colours>
       <button type="button" class="dot mix" data-colour="" aria-pressed="true" aria-label={t(lang, 'filterMix')} title={t(lang, 'filterMix')}><i></i></button>
       {colours.map((c) => (
-        <button type="button" class="dot" data-colour={c} data-cam={camColor(info(c).swatches)} aria-pressed="false" aria-label={info(c).label[lang]}
+        <button type="button" class:list={['dot', { metal: info(c).metal }]} data-colour={c} data-cam={camColor(info(c).swatches)} aria-pressed="false" aria-label={info(c).label[lang]}
                 title={info(c).label[lang]} style={`--a:${info(c).swatches![0]};--b:${info(c).swatches!.at(-1)}`}><i></i></button>
       ))}
     </div>
@@ -93,13 +93,16 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
     pill.querySelector('span')!.textContent = names[screen];
     // the colours are the cooler designs' shared palette
     bar.classList.toggle('plain', screen === 'xyz');
-    for (const b of colourButtons) b.setAttribute('aria-pressed', String(b === button));
-    const chosen = button.dataset.colour!;
-    colourPill.querySelector('[data-name]')!.textContent = chosen ? button.title : colourPill.dataset.label!;
-    colourPill.querySelector('.dot')!.className = `dot ${chosen ? '' : 'mix'}`;
-    (colourPill.querySelector('.dot') as HTMLElement).style.cssText = button.style.cssText;
+    // gold and silver are finishes of a few round designs: away from there they aren't offered, and the choice waits
+    if (screen !== 'xyz') for (const b of colourButtons) b.hidden = !!b.dataset.colour && !cards.some((c) => c.dataset.looks && comesIn(c, screen, b.dataset.colour));
+    const now = button.hidden ? colourButtons[0] : button;
+    for (const b of colourButtons) b.setAttribute('aria-pressed', String(b === now));
+    const chosen = now.dataset.colour!;
+    colourPill.querySelector('[data-name]')!.textContent = chosen ? now.title : colourPill.dataset.label!;
+    colourPill.querySelector('.dot')!.className = now.className;
+    (colourPill.querySelector('.dot') as HTMLElement).style.cssText = now.style.cssText;
     // a cooler design shows if it comes for this screen and, when a colour is chosen, in that colour
-    if (screen !== 'xyz') for (const card of cards) if (card.dataset.looks) { card.hidden = !comesIn(card, screen, chosen); dress(card, screen, chosen, button.dataset.cam); }
+    if (screen !== 'xyz') for (const card of cards) if (card.dataset.looks) { card.hidden = !comesIn(card, screen, chosen); dress(card, screen, chosen, now.dataset.cam); }
   };
   const show = (to: string, toView?: string) => {
     screen = VIEWS[to] ? to : 'round';
@@ -215,9 +218,14 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
   .sort option { background: #171126; color: var(--text); }
   .filters:global(.plain) .dots, .filters:global(.plain) .colour-pill { display: none; }
   .palette { padding: 0.4rem 1.2rem 1.4rem; }
+  .palette :global(.dots) { grid-template-columns: repeat(6, minmax(0, 1fr)); }   /* two rows of single colours, two of pairs */
   .palette :global(.dot) { height: 44px; }
   .palette :global(.dot i) { width: 27px; height: 27px; }
-  @media (max-width: 1080px) {
+  @media (max-width: 1270px) {
+    .filters .dots { gap: 1px; }
+    .filters .dots .dot { width: 29px; }
+  }
+  @media (max-width: 1160px) {
     .filters .dots { display: none; }
     .colour-pill { display: inline-flex; }
   }

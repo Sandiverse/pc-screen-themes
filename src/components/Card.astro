@@ -43,6 +43,8 @@ function look(screen: string): Look {
 // only full-screen artwork exists for square screens
 const screens = (first.axes.layout ?? 'full') === 'full' ? valuesOf(design, 'screen').map((s) => s.value) : [];
 const looks = follow && first.live ? JSON.stringify({ own: first.axes.colour, colours: colours.map((c) => c.value),
+  filed: Object.fromEntries(colours.filter((c) => c.info.filter).map((c) => [c.info.filter, c.value])),
+  cams: design.values?.colour && Object.fromEntries(colours.map((c) => [c.value, camColor(c.info.swatches)])),
   looks: Object.fromEntries([...new Set(['round', ...screens])].map((s) => [s, look(s)])) }) : undefined;
 ---
 <a class="card" href={link} data-card-root data-design={home ? `${device.id}/${design.id}` : undefined}

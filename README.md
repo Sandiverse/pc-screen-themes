@@ -129,7 +129,8 @@ npm run assets -- --stage-only --release vX.Y.Z   # copy that release's files in
 - Full-colour Kraken designs (`<design>[-<layout>].gif`, `original` on the `colour` axis) are too heavy to draw live on a
   phone, so `public/live/play-video.html` plays a short recording from `public/previews/kraken/video/` and answers the same
   messages as `play.html`. In `catalog.ts` they are the `s(…)` entries (`scene: true`). The dragon and the tourbillon come in
-  several colours (`hues(…)` entries; their scene files say `axis: 'colour'`). A `breed` axis
+  several colours (`hues(…)` entries; their scene files say `axis: 'colour'`). A finish whose name isn't one of the
+  filter's colours says which one finds it (`jade` → `verde`, `oro` → `dorado`), or the home page's filter hides it. A `breed` axis
   (a button with a picture for each; the database keeps it in `colour`) is there for animals, though none is listed now.
 - Cards hold only a place for their player (`span.live`), made when it is first wanted: dozens of empty frames kept the
   browser loading for seconds. `vercel.json` lets browsers keep the previews for a day.

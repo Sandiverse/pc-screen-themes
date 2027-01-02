@@ -82,6 +82,7 @@ button { touch-action: manipulation; }
 .dot i { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); transition: transform 0.15s; }
 .dot:hover i { transform: scale(1.15); }
 .dot[aria-pressed='true'] i { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+.dot.metal i { background: linear-gradient(135deg, var(--a) 12%, var(--b) 42%, var(--a) 62%, var(--b) 100%); }
 .dot.mix i { background: conic-gradient(#ff1c24, #ffb000, #39ff14, #00ffff, #9400ff, #ff1ea0, #ff1c24); }
 .dots.ten { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }   /* single colours, then pairs: a row each */
 .ten .dot { width: 100%; height: 34px; }

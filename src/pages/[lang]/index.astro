@@ -7,7 +7,7 @@ import CoolerLinks from '../../components/CoolerLinks.astro';
 import Filters from '../../components/Filters.astro';
 import ScreenFinder from '../../components/ScreenFinder.astro';
 import ScreenPicker from '../../components/ScreenPicker.astro';
-import { designsOf, layoutVariant } from '../../data/catalog';
+import { designsOf, layoutVariant, valuesOf } from '../../data/catalog';
 import { AXES } from '../../data/axes';
 import { deviceById } from '../../data/devices';
 import { LANGS, t, type Lang } from '../../i18n';
@@ -21,9 +21,9 @@ const kraken = deviceById('kraken'), xyz = deviceById('xyz');
 const coolers = designsOf('kraken'), strips = designsOf('xyz');
 // full screen: the designs that are only that, and the ones made for CAM's numbers that also come without them
 const full = coolers.map((design) => ({ design, view: design.group === 'full' ? undefined : 'full' })).filter(({ design, view }) => !view || layoutVariant(design, view));
-// the colours every card can switch to (the cooler designs share one palette)
-const live = coolers.flatMap((d) => d.variants).map((v) => v.axes.colour);
-const colours = AXES.colour.order.filter((c) => c in AXES.colour.values && live.includes(c));   // a design's own finishes (silver, jade) aren't shared
+// the colours to choose from: the palette the cooler designs share, and the ones that find a design's own finishes (gold, silver)
+const live = coolers.flatMap((d) => valuesOf(d, 'colour').flatMap((c) => [c.value, c.info.filter]));
+const colours = AXES.colour.order.filter((c) => c in AXES.colour.values && live.includes(c));
 ---
 <Layout lang={lang} title={t(lang, 'metaTitle')} data={[{ '@type': 'WebSite', name: t(lang, 'siteName'), url: new URL('/', Astro.site).href, inLanguage: lang, description: t(lang, 'metaDescription') }]}>
   <script is:inline>

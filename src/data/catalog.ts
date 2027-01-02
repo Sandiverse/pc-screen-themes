@@ -88,9 +88,10 @@ const s = (id: string, colour: string, en: [string, string, string], es: [string
   ({ id, device: 'kraken', group: 'temp', scene: true, name: { en: en[0], es: es[0] }, blurbFull: { en: en[1], es: es[1] }, blurb: { en: en[2], es: es[2] },
     values: { colour: { original: { label: { en: 'Full colour', es: 'A todo color' }, swatches: [colour, '#ffffff'] } } } });
 
-// the same for the ones in several finishes (scenes with axis 'colour'): [dot's colours, name in English and Spanish]; the first one is shown
-const hues = (id: string, en: [string, string, string], es: [string, string, string], colours: Record<string, [string, string, string, string]>): DesignDef =>
-  ({ ...s(id, '', en, es), featured: Object.keys(colours)[0], values: { colour: Object.fromEntries(Object.entries(colours).map(([c, [a, b, x, y]]) => [c, { label: { en: x, es: y }, swatches: [a, b] }])) } });
+// the same for the ones in several finishes (scenes with axis 'colour'): [dot's colours, name in English and Spanish, and the
+// home page's colour that finds it, if it isn't its own name]; the first one is shown
+const hues = (id: string, en: [string, string, string], es: [string, string, string], colours: Record<string, [string, string, string, string, string?]>): DesignDef =>
+  ({ ...s(id, '', en, es), featured: Object.keys(colours)[0], values: { colour: Object.fromEntries(Object.entries(colours).map(([c, [a, b, x, y, filter]]) => [c, { label: { en: x, es: y }, swatches: [a, b], filter }])) } });
 
 const DEFS: DesignDef[] = [
   // ── AIO coolers (device 'kraken'), full colour ──
@@ -100,10 +101,10 @@ const DEFS: DesignDef[] = [
     ['Agujero negro', 'Un agujero negro curva la luz del disco ardiente que gira a su alrededor.', 'Un agujero negro visto desde arriba: las temperaturas quedan en su sombra, rodeadas por el disco ardiente.']),
   hues('dragon', ['Celestial Dragon', 'A sculpted dragon coils round the earth above a skeleton movement: every scale and fang is its own piece, and a tourbillon, a cut gem and the wheels turn slowly.', 'The dragon curls round the temperatures, its head above them and the earth held in the curve of its tail.'],
     ['Dragón celestial', 'Un dragón esculpido se enrosca en la Tierra sobre un movimiento calado: cada escama y colmillo es una pieza, y giran despacio un tourbillon, una gema tallada y los engranajes.', 'El dragón rodea las temperaturas, con la cabeza sobre ellas y la Tierra en la curva de la cola.'],
-    { rojo: ['#c8102a', '#f2c08a', 'Red and gold', 'Rojo y oro'], jade: ['#12984a', '#f2c08a', 'Green with a red crest', 'Verde con cresta roja'], azul: ['#1f49d8', '#f2c08a', 'Blue and gold', 'Azul y oro'], oro: ['#dca73a', '#fff0c8', 'Gold', 'Oro'], negro: ['#1b1c21', '#cfd4de', 'Black and steel', 'Negro y acero'] }),
+    { rojo: ['#c8102a', '#f2c08a', 'Red and gold', 'Rojo y oro'], jade: ['#12984a', '#f2c08a', 'Green with a red crest', 'Verde con cresta roja', 'verde'], azul: ['#1f49d8', '#f2c08a', 'Blue and gold', 'Azul y oro'], oro: ['#dca73a', '#fff0c8', 'Gold', 'Oro', 'dorado'], negro: ['#1b1c21', '#cfd4de', 'Black and steel', 'Negro y acero', 'plateado'] }),
   hues('tourbillon', ['Grand Tourbillon', 'Haute horlogerie in 3D: a three-axis tourbillon, an enamel globe, a faceted gem and a ruby planet orbit over a starry dial.', 'A tourbillon, a globe, a gem and a ruby planet orbit around the temperatures over a starry dial.'],
     ['Gran tourbillon', 'Alta relojería en 3D: un tourbillon de tres ejes, un globo esmaltado, una gema facetada y un planeta de rubí orbitan sobre un dial estrellado.', 'Un tourbillon, un globo, una gema y un planeta de rubí orbitan alrededor de las temperaturas sobre un dial estrellado.'],
-    { original: ['#e0905a', '#ffffff', 'Gold', 'Dorado'], plata: ['#b9c0cc', '#ffffff', 'Silver', 'Plateado'] }),
+    { original: ['#e0905a', '#ffffff', 'Gold', 'Dorado', 'dorado'], plata: ['#b9c0cc', '#ffffff', 'Silver', 'Plateado', 'plateado'] }),
   s('koi', '#2f8f86', ['Koi Pond', 'Three koi circle a clear pond, under ripples, lily pads and drifting petals.', 'Three koi swim around the temperatures in a clear pond, among lily pads and ripples.'],
     ['Estanque koi', 'Tres koi dan vueltas en un estanque claro, entre ondas, lirios y pétalos.', 'Tres koi nadan alrededor de las temperaturas en un estanque claro, entre lirios y ondas.']),
   s('eclipse', '#35b0b8', ['Eclipse Eye', 'The whole screen is an eye: its pupil is an eclipse, and when it wakes its petals open and turn.', 'The eye’s pupil grows into an eclipse that holds the temperatures, crowned by petals and moon phases.'],

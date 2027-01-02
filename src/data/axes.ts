@@ -8,6 +8,8 @@ import { SCREENS } from './screens';
 export interface AxisValue {
   label: Text;
   swatches?: string[]; // colour dots
+  metal?: boolean; // its dot shines, so gold isn't taken for amber or silver for white
+  filter?: string; // a design's own finish: the home page's colour that finds it (jade → verde)
 }
 
 export interface Axis {
@@ -71,8 +73,13 @@ export const AXES: Record<string, Axis> = {
   colour: {
     id: 'colour',
     label: { en: 'Colour', es: 'Color' },
-    order: [...THEME_KEYS, 'original', 'plata', 'jade', 'oro', 'negro'],
-    values: Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
+    order: [...THEME_KEYS.flatMap((k) => (k === 'blanco' ? [k, 'dorado', 'plateado'] : [k])), 'original', 'plata', 'jade', 'oro', 'negro'],
+    values: {
+      ...Object.fromEntries(THEME_KEYS.map((k) => [k, themeValue(k)])),
+      // only in the home page's filter: no file says so, the finishes do (`filter`)
+      dorado: { label: { en: 'Gold', es: 'Dorado' }, swatches: ['#c98a1e', '#ffe7a3'], metal: true },
+      plateado: { label: { en: 'Silver', es: 'Plateado' }, swatches: ['#8a93a3', '#ffffff'], metal: true },
+    },
   },
   // the stone in a design that has one. Every colour has its usual stone; the ones that come with others list them here
   gem: {
