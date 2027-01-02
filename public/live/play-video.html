@@ -14,7 +14,7 @@
 <script>
 /* Player for the gallery's full-colour designs (scenes/): the same messages as play.html, but it plays a short recording,
  * because those scenes are too heavy to draw live on a phone.
- *   play-video.html?design=tren&cam=full[&theme=naranja][&at=6][&paused=1][&still=1]
+ *   play-video.html?design=tren&cam=full[&theme=naranja][&at=6][&paused=1][&still=1][&m=<mark of the recordings, so an old one isn't reused>]
  * It starts at `at` seconds (default 4), the moment of the poster. The recordings are made by the gallery's build_assets.py.
  *   → { cam, theme }        switch CAM layout, or the version in the designs that have several (theme: a breed, a colour, a colour and
  *                           its gem such as negro-rubi; the others ignore it)
@@ -22,13 +22,13 @@
  *   ← { ready: true }       once the first frame can be seen */
 (() => {
   const q = new URLSearchParams(location.search), plain = /^[a-z]+(-[a-z]+)*$/, word = (k, d) => (plain.test(q.get(k) || '') ? q.get(k) : d);
-  const design = word('design', 'gato'), still = q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mark = /^[0-9a-f]+$/.test(q.get('m') || '') ? `?v=${q.get('m')}` : '', design = word('design', 'gato'), still = q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cam = word('cam', 'full'), theme = word('theme', ''), playing = !still && !q.has('paused'), shown, turn = 0;
 
   // a new recording goes on top of the old one only when it can be seen, at the same moment of the loop
   const load = (at, done) => {
     const mine = ++turn, v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `../previews/kraken/video/${[design, theme, cam].filter(Boolean).join('-')}.mp4` });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `../previews/kraken/video/${[design, theme, cam].filter(Boolean).join('-')}.mp4${mark}` });
     v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(at, Math.max(0, v.duration - 0.1)); }, { once: true });
     v.addEventListener('seeked', () => {
       if (mine !== turn) { v.remove(); return; }

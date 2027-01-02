@@ -225,6 +225,14 @@ const DEFS: DesignDef[] = [
 
 const FILES = (manifest.files as ManifestFile[]);
 
+/** A mark of a design's files (FNV-1a of their SHA-256). Its previews are asked for with it: browsers keep them for a month, and
+ *  would go on showing the ones from before a fix. */
+const markOf = (files: ManifestFile[]) => {
+  let h = 0x811c9dc5;
+  for (const c of files.map((f) => f.sha256).sort().join()) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, '0');
+};
+
 function freshness(f: ManifestFile): number {
   const tags = [...(f.history ?? []), f].map((v) => v.release.slice(1).split('.').map(Number));
   const news = tags.filter(([, , patch]) => !patch);
@@ -244,10 +252,11 @@ function build(def: DesignDef): Design {
     for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i];
     return 0;
   });
+  const mark = markOf(files), seen = <T extends string | undefined>(address: T) => (address && `${address}?v=${mark}`) as T;
   const variants: Variant[] = files.map((f) => ({
     key: key(f), usual: usualGem(f),
-    axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: f.video, live: f.live && `${f.live}&v=${manifest.player}`, poster: f.poster,
-    clip: f.clip, thumb: f.thumb, og: f.og, seconds: f.seconds, fps: f.fps, versions: versionsOf(f), fresh: freshness(f),
+    axes: f.axes, file: f.file, bytes: f.bytes, release: f.release, video: seen(f.video), live: f.live && `${f.live}&v=${manifest.player}&m=${mark}`, poster: seen(f.poster),
+    clip: seen(f.clip), thumb: seen(f.thumb), og: f.og, seconds: f.seconds, fps: f.fps, versions: versionsOf(f), fresh: freshness(f),
   }));
   const axes = present.filter((a) => new Set(files.map((f) => f.axes[a])).size > 1);
   const featured = variants.find((v) => v.key === def.featured) ?? variants.find((v) => v.axes.colour === def.featured) ?? variants[0];

@@ -38,7 +38,7 @@ function look(screen: string): Look {
     if (vs.some((v) => pick(v) !== p.replace('*', v.axes.colour))) throw new Error(`${design.id}: ${screen} files don't follow ${p}`);
     return p;
   };
-  return { key: pattern((v) => v.key), poster: pattern((v) => v.poster), live: pattern((v) => v.live!), fresh: newest(view || screen !== 'round' ? vs : mine) };
+  return { key: pattern((v) => v.key), poster: pattern((v) => v.poster), live: pattern((v) => v.live!), clip: vs[0].clip && pattern((v) => v.clip!), fresh: newest(view || screen !== 'round' ? vs : mine) };
 }
 // only full-screen artwork exists for square screens
 const screens = (first.axes.layout ?? 'full') === 'full' ? valuesOf(design, 'screen').map((s) => s.value) : [];

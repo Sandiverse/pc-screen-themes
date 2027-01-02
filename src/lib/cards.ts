@@ -1,7 +1,7 @@
 // Browser: dresses a card in one screen and colour: its frame, poster, live preview and link (Card.astro writes data-looks).
 
 /** What a card looks like on one screen. '*' stands for the colour in every address. */
-export interface Look { key: string; poster: string; live: string; fresh: number }
+export interface Look { key: string; poster: string; live: string; clip?: string; fresh: number }   // clip: a full-colour design's recording
 
 interface Card { href: string; own: string; colours: string[]; looks: Record<string, Look>; cam?: string }
 const known = new WeakMap<HTMLAnchorElement, Card>();
@@ -46,10 +46,20 @@ export function dress(card: HTMLAnchorElement, screen: string, colour = '', camC
   if (img && img.getAttribute('src') !== fill(look.poster)) img.src = fill(look.poster);
   card.querySelector<HTMLElement>('[data-cam-layer]')?.style.setProperty('--cam', (chosen && camColour) || cam || '');
   const player = card.querySelector<HTMLElement>('.live');   // its place, or the frame once someone wanted it
-  if (!player || player instanceof HTMLVideoElement) return;
+  if (!player) return;
+  const clip = look.clip && fill(look.clip);
+  if (player instanceof HTMLVideoElement) {   // another colour is another recording: its picture shows until it can be seen
+    if (!clip || player.getAttribute('src') === clip) return;
+    const moving = !player.paused;
+    player.classList.remove('on');
+    player.addEventListener('loadedmetadata', () => { player.currentTime = Math.min(Number(player.dataset.at), player.duration - 0.1); }, { once: true });
+    player.addEventListener('seeked', () => { player.classList.add('on'); if (moving) player.play().catch(() => {}); }, { once: true });
+    player.src = clip;
+    return;
+  }
   const q = new URLSearchParams(look.live.split('?')[1]);
   player.dataset.look = JSON.stringify({ theme: chosen ? colour : own, cam: q.get('cam'), screen: on });
   // not loaded yet: it will load like this; loading: followPlayers catches up; ready: change it
-  if (!(player instanceof HTMLIFrameElement)) player.dataset.src = fill(look.live);
+  if (!(player instanceof HTMLIFrameElement)) { player.dataset.src = fill(look.live); if (clip) player.dataset.video = clip; }
   else if (player.dataset.ready) post(player);
 }

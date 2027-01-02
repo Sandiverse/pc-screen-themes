@@ -279,7 +279,7 @@
    "blanco-cyan"
   ]
  },
- "player": "0cda249f",
+ "player": "50e9b6b6",
  "files": [
   {
    "device": "kraken",
@@ -621,9 +621,16 @@
    "seconds": 20.0,
    "fps": 20,
    "og": "/previews/kraken/og/dragon.jpg",
-   "bytes": 17807113,
-   "sha256": "096d90df4feb74e7ea030cc550184f8e1c80e42391e2d39056e1011c73dd2fe5",
-   "release": "v1.18.0"
+   "bytes": 17561335,
+   "sha256": "7c8c57d41f96cc6f215d8011788f1523a9add141e92a9fd820a2db07a85e7b2e",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 17807113,
+     "sha256": "096d90df4feb74e7ea030cc550184f8e1c80e42391e2d39056e1011c73dd2fe5"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -639,9 +646,16 @@
    "poster": "/previews/kraken/dragon-rojo-single.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 22067106,
-   "sha256": "12984da9316f87a59682897489b52d67594713a07b3c7137836af0ed7ff30bd7",
-   "release": "v1.18.0"
+   "bytes": 21859987,
+   "sha256": "6a6fa18a535e599d0392c2a551baa7ca0aa4363f59567ab78757bcfaf07c877e",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 22067106,
+     "sha256": "12984da9316f87a59682897489b52d67594713a07b3c7137836af0ed7ff30bd7"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -657,9 +671,16 @@
    "poster": "/previews/kraken/dragon-rojo-triple.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 16946071,
-   "sha256": "05c11701c603956bef1ed251913858619d171a6f8200fab7065b0f9fcf23c3b2",
-   "release": "v1.18.0"
+   "bytes": 16786317,
+   "sha256": "2760b2ac19706e547336f3dffc52571b52da9a1146b4728227f496710c1acb65",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 16946071,
+     "sha256": "05c11701c603956bef1ed251913858619d171a6f8200fab7065b0f9fcf23c3b2"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -700,9 +721,16 @@
    "poster": "/previews/kraken/dragon-oro.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 19343600,
-   "sha256": "164592f6bf44641c52e0bf21faf65bafdc454d05e5d3f66f36779eee712904ae",
-   "release": "v1.18.0"
+   "bytes": 19077707,
+   "sha256": "e9a5efcd37988949470a92c6c3edf045baf520e58ceed1d52c2880f757c3625e",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 19343600,
+     "sha256": "164592f6bf44641c52e0bf21faf65bafdc454d05e5d3f66f36779eee712904ae"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -718,9 +746,16 @@
    "poster": "/previews/kraken/dragon-oro-single.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 23141442,
-   "sha256": "5e3bb01c95a07844b42148456106c98e64caf9ddb14dca812d39dcfe0e4e9117",
-   "release": "v1.18.0"
+   "bytes": 23514075,
+   "sha256": "244dec6f6d89167af2a897eca509a3f795e055cf8ebccaf55953ebc3cf639a50",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 23141442,
+     "sha256": "5e3bb01c95a07844b42148456106c98e64caf9ddb14dca812d39dcfe0e4e9117"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -736,9 +771,16 @@
    "poster": "/previews/kraken/dragon-oro-triple.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 18865685,
-   "sha256": "92e421d9491a13f2537b5139caa66a45ae283e03c1017bcca1b67db02ad2b70b",
-   "release": "v1.18.0"
+   "bytes": 18863253,
+   "sha256": "3ce4f2a1c9c29444ffd52cae7d24e52459617d0ba0a336c5b2a587148d026004",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 18865685,
+     "sha256": "92e421d9491a13f2537b5139caa66a45ae283e03c1017bcca1b67db02ad2b70b"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -779,9 +821,16 @@
    "poster": "/previews/kraken/dragon-jade.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 17629332,
-   "sha256": "6d0858a7ed61b8f569215c2055972d0adbca0cc9f279df1b66c0f50b5d552c72",
-   "release": "v1.18.0"
+   "bytes": 17221586,
+   "sha256": "0db69c10ababc1c6f999252353b68918854fd254fdcb6295f8b1593b45fbe565",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 17629332,
+     "sha256": "6d0858a7ed61b8f569215c2055972d0adbca0cc9f279df1b66c0f50b5d552c72"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -797,9 +846,16 @@
    "poster": "/previews/kraken/dragon-jade-single.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 21196365,
-   "sha256": "3a565d98d492df4738b40fdb53979ecb4d3685079c906530f3d2888b4891f286",
-   "release": "v1.18.0"
+   "bytes": 21184498,
+   "sha256": "985d594dd0236360fc7bfb2ca9d5b175f8ffaf144ecc14e7bcd05e05a7cdbde2",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 21196365,
+     "sha256": "3a565d98d492df4738b40fdb53979ecb4d3685079c906530f3d2888b4891f286"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -815,9 +871,16 @@
    "poster": "/previews/kraken/dragon-jade-triple.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 17261541,
-   "sha256": "aa10cdd0e0e1e2b0c6748b2ad91f2ca84e61ce63555f6037984382415b6d08c8",
-   "release": "v1.18.0"
+   "bytes": 16945291,
+   "sha256": "a94215a9f67806a496e2e3aa30e785653410e7e513eda61ca496c7c5a240d283",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 17261541,
+     "sha256": "aa10cdd0e0e1e2b0c6748b2ad91f2ca84e61ce63555f6037984382415b6d08c8"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -858,9 +921,16 @@
    "poster": "/previews/kraken/dragon-negro.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 19674391,
-   "sha256": "15ce94563d3eb0937cfe1521fbd18cdc8c4b50affdd08033e4cebbeb10d1fcf6",
-   "release": "v1.18.0"
+   "bytes": 19493079,
+   "sha256": "405b1ed7eaa620fa0ae3c573ef5fe543a7154cb28309a385ddcbbc957a663d77",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 19674391,
+     "sha256": "15ce94563d3eb0937cfe1521fbd18cdc8c4b50affdd08033e4cebbeb10d1fcf6"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -876,9 +946,16 @@
    "poster": "/previews/kraken/dragon-negro-single.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 25265597,
-   "sha256": "82919fdb54271d31c69f84fc572e498073287ca87ed08beef5c74f8d38dbdd11",
-   "release": "v1.18.0"
+   "bytes": 25059409,
+   "sha256": "6b4d1a316cb4458040119537dfd24810d7d225d71958b938ec3d09984aa35b36",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 25265597,
+     "sha256": "82919fdb54271d31c69f84fc572e498073287ca87ed08beef5c74f8d38dbdd11"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -894,9 +971,16 @@
    "poster": "/previews/kraken/dragon-negro-triple.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 20333188,
-   "sha256": "1fc6af9676965ad110cda8d62cf58edc2b5e7e2dc0961b90e7f6f5b4640d2a3c",
-   "release": "v1.18.0"
+   "bytes": 20228208,
+   "sha256": "06c33c2b243366c7d36f635fde9d750f9580722b74ccd5551bc79572331ee84e",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 20333188,
+     "sha256": "1fc6af9676965ad110cda8d62cf58edc2b5e7e2dc0961b90e7f6f5b4640d2a3c"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -937,9 +1021,16 @@
    "poster": "/previews/kraken/dragon-azul.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 18289111,
-   "sha256": "a37190ea81f4f765c41a465ebf4e0a63f7e27e530a03b659250bba421caf714d",
-   "release": "v1.18.0"
+   "bytes": 18052175,
+   "sha256": "7bf4461e61193bee00624feb14ef4879ef96172e709096fb40e7339965950c7a",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 18289111,
+     "sha256": "a37190ea81f4f765c41a465ebf4e0a63f7e27e530a03b659250bba421caf714d"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -955,9 +1046,16 @@
    "poster": "/previews/kraken/dragon-azul-single.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 22768634,
-   "sha256": "d75fed877436d9152c52110e80f39a65e721f95c17781794111fd2f441d68c66",
-   "release": "v1.18.0"
+   "bytes": 22899596,
+   "sha256": "3c511aba28f915083f24e928e3260b80cec5c62caf0a90995f8d843e180bf996",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 22768634,
+     "sha256": "d75fed877436d9152c52110e80f39a65e721f95c17781794111fd2f441d68c66"
+    }
+   ]
   },
   {
    "device": "kraken",
@@ -973,9 +1071,16 @@
    "poster": "/previews/kraken/dragon-azul-triple.avif",
    "seconds": 20.0,
    "fps": 20,
-   "bytes": 18499612,
-   "sha256": "ada3f7fe9b3cb73da4c0423f20a0cca7fdfcee4179a7c45e4b0e02ecc7bd702a",
-   "release": "v1.18.0"
+   "bytes": 18348726,
+   "sha256": "650fa47365863be3ecf12b0d26dd48222f2ed56ee2864ce5f9586bef572b7ab9",
+   "release": "v1.20.1",
+   "history": [
+    {
+     "release": "v1.18.0",
+     "bytes": 18499612,
+     "sha256": "ada3f7fe9b3cb73da4c0423f20a0cca7fdfcee4179a7c45e4b0e02ecc7bd702a"
+    }
+   ]
   },
   {
    "device": "kraken",

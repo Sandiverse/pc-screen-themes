@@ -36,7 +36,8 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
   breeds each (64 GIFs); neither they nor the single cat of `v1.16.0` are listed any more. `v1.18.0` adds a dragon in
   five colours and the Grand Tourbillon in silver, and replaces the gold one with a slower version (28 GIFs of 20 s at 20 fps). `v1.18.1`
   fixes the dragon's five full-screen GIFs. `v1.19.0` adds more gems: five for the black dragon and four for each
-  tourbillon (52 GIFs). `v1.20.0` brings the same gems to the other four dragons (80 GIFs).
+  tourbillon (52 GIFs). `v1.20.0` brings the same gems to the other four dragons (80 GIFs). `v1.20.1` brings the
+  dragons' original gems up to date with the others in Dual, Single and Triple (15 GIFs).
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.

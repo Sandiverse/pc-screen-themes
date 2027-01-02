@@ -158,6 +158,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
         el.tabIndex = -1;
         if (el instanceof HTMLVideoElement) {
           Object.assign(el, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+          el.dataset.at = at;   // cards.ts needs it to change the colour
           el.addEventListener('loadedmetadata', () => { el.currentTime = Math.min(Number(at), el.duration - 0.1); }, { once: true });   // where its picture was taken
           el.addEventListener('seeked', () => { el.classList.add('on'); if (p.play) play(el); }, { once: true });
           el.src = video!;
