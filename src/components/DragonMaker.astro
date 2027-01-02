@@ -17,7 +17,7 @@ const ready = READY.filter((r) => readyFile(r, 'strip', 'full') in files);
 const first = ['dragon', 'accent', 'sky', 'metal', 'screws'], gems = ['ball', 'jewels', ...GAUGES];
 const title: Record<string, UiKey> = { dragon: 'pickDragon', accent: 'pickAccent', sky: 'pickSky', metal: 'pickMetal', screws: 'pickScrews', jewels: 'pickJewels', ball: 'pickBall', CPU: 'pickCPU', GPU: 'pickGPU', RAM: 'pickRAM' };
 const look = (part: string) => (part === 'sky' ? 'sky' : part === 'dragon' ? '' : ['accent', 'metal', 'screws'].includes(part) ? 'metal' : 'gem');
-const KEYS: UiKey[] = ['makeLoading', 'makeFailed', 'makeFailedHere', 'makePlay', 'makeStop', 'makeGif', 'makeVmax', 'makeDownload', 'makeTime', 'makeTimeFast', 'makeMinutes', 'makeWorking', 'makeLeft', 'makeLeftLess', 'makeDone', 'makeBroken', 'makeNoVideo', 'makeLinkCopied', 'makeSaved', 'makeOpen', 'makeDelete', 'makeLink', 'pickScrews', 'pickScrewsRound'];
+const KEYS: UiKey[] = ['makeLoading', 'makeFailed', 'makeFailedHere', 'makeNoGpu', 'makePlay', 'makeStop', 'makeGif', 'makeVmax', 'makeDownload', 'makeTime', 'makeTimeFast', 'makeMinutes', 'makeWorking', 'makeLeft', 'makeLeftLess', 'makeDone', 'makeBroken', 'makeNoVideo', 'makeLinkCopied', 'makeSaved', 'makeOpen', 'makeDelete', 'makeLink', 'pickScrews', 'pickScrewsRound'];
 const words = Object.fromEntries(KEYS.map((k) => [k, t(lang, k)]));
 ---
 <div class="maker" data-maker data-mark={MARK} data-files={JSON.stringify(files)} data-words={JSON.stringify(words)}>
@@ -152,7 +152,8 @@ const words = Object.fromEntries(KEYS.map((k) => [k, t(lang, k)]));
   addEventListener('message', (e) => {
     if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
     if (e.data.ready) { ready = true; frame.classList.add('on'); wait.hidden = true; tell(); later(); }
-    if (e.data.error) { waitText.textContent = /no WebGL 2/.test(e.data.error) ? W.makeFailed : say('makeFailedHere', { why: String(e.data.error).slice(0, 90) }); wait.classList.add('bad'); cannot = true; draw(true); }
+    if (e.data.error) { waitText.textContent = /no WebGL 2/.test(e.data.error) ? W.makeFailed : /no graphics/.test(e.data.error) ? W.makeNoGpu : say('makeFailedHere', { why: String(e.data.error).slice(0, 90) }); wait.classList.add('bad'); cannot = true; draw(true); }
+    if (e.data.skipped && !working) { awake(false); later(); }
     if (e.data.frame && !working) { awake(false); measured[now.screen] = e.data.frame * (now.screen === 'strip' ? STRIP : ROUND); time(); }
   });
 

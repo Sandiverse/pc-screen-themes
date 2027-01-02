@@ -14,6 +14,7 @@ const lang = Astro.params.lang as Lang;
   <div class="wrap page">
     <h1>{t(lang, 'makeTitle')}</h1>
     <p class="muted">{t(lang, 'makeText')}</p>
+    <p class="speed">{t(lang, 'makeSpeed')}</p>
     <DragonMaker lang={lang} />
   </div>
 </Layout>
@@ -22,4 +23,6 @@ const lang = Astro.params.lang as Lang;
   .page { padding-top: 1.7rem; }
   h1 { font-size: clamp(1.25rem, 2.5vw, 1.85rem); font-weight: 900; text-transform: uppercase; }
   .page > p { margin: 0.45rem 0 0; max-width: 48rem; }
+  .page > .speed { margin-top: 0.8rem; padding: 0.15rem 0 0.15rem 0.9rem; border-left: 3px solid var(--accent); color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 760px) { .page > p { font-size: 0.95rem; line-height: 1.5; } .page > .speed { font-size: 0.85rem; } }
 </style>

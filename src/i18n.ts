@@ -59,6 +59,7 @@ export const ui = {
   // make your own dragon (pages/[lang]/create.astro)
   makeTitle: { en: 'Make your dragon', es: 'Crea tu dragón' },
   makeText: { en: 'Choose the dragon, the background, the metal and every gem. Download a ready-made one, or make your own: free, for your cooler or for the strip.', es: 'Elige el dragón, el fondo, el metal y cada gema. Descarga uno ya listo o crea el tuyo: gratis, para tu cooler o para la pantalla alargada.' },
+  makeSpeed: { en: 'It’s drawn live on your device. On a phone or a modest computer, the preview can be slow or jerky, and making a file can take several minutes. The finished file always runs smoothly.', es: 'Se dibuja en vivo en tu dispositivo. En un teléfono o una computadora modesta, la vista previa puede ir lenta o a tirones, y crear un archivo puede tardar varios minutos. El archivo final siempre va fluido.' },
   metaMake: { en: 'Design your own animated dragon for the NZXT Kraken’s round screen or the XYZ VIEW PRO MSD901: scales, metal, gems and sky. Free GIF or .vmax theme, made in your browser.', es: 'Diseña tu propio dragón animado para la pantalla redonda del NZXT Kraken o la XYZ VIEW PRO MSD901: escamas, metal, gemas y cielo. GIF o tema .vmax gratis, hecho en tu navegador.' },
   makeCard: { en: 'You choose the dragon, the background, the metal and every gem.', es: 'Tú eliges el dragón, el fondo, el metal y cada gema.' },
   makeMore: { en: 'More colours, backgrounds and gems: make your own', es: 'Más colores, fondos y gemas: crea el tuyo' },
@@ -68,6 +69,7 @@ export const ui = {
   makeLoading: { en: 'Sculpting the dragon…', es: 'Esculpiendo el dragón…' },
   makeFailed: { en: 'The dragon couldn’t be drawn here. It needs a browser with WebGL 2; you can still download the ready-made ones.', es: 'No se pudo dibujar el dragón aquí. Hace falta un navegador con WebGL 2; las combinaciones listas sí las puedes descargar.' },
   makeFailedHere: { en: 'The dragon couldn’t be drawn on this device ({why}). You can still download the ready-made ones.', es: 'No se pudo dibujar el dragón en este dispositivo ({why}). Las combinaciones listas sí las puedes descargar.' },
+  makeNoGpu: { en: 'This computer has no graphics to draw it with, and the dragon would take far too long. You can still download the ready-made ones.', es: 'Este equipo no tiene gráficos con los que dibujarlo y el dragón tardaría demasiado. Las combinaciones listas sí las puedes descargar.' },
   makePlay: { en: 'See it move', es: 'Ver en movimiento' },
   makeStop: { en: 'Stop', es: 'Detener' },
   makeNumbers: { en: 'Sample numbers', es: 'Números de ejemplo' },
