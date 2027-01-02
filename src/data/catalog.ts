@@ -285,7 +285,8 @@ for (const d of DEFS) if (d.device === 'kraken' && FULL_BLURB[d.id]) {
 }
 
 // the coolers' own order mixes the two families, so the first rows show how different they are; the rest follow as listed
-const FIRST = ['dragon', 'jarvis', 'tren', 'singularidad', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
+// (before them all goes the card to make one's own dragon, DragonCard.astro)
+const FIRST = ['jarvis', 'tren', 'singularidad', 'dragon', 'tourbillon', 'synthwave', 'koi', 'eclipse', 'ola', 'reactor', 'pixel', 'bloques', 'kitsune', 'vinilo',
   'orbita', 'futbol', 'basquet', 'fogata', 'dividida', 'ventana', 'nieve', 'lluvia', 'cafe', 'rueda', 'tunel', 'circulo', 'arcade', 'turbina', 'reloj'];
 const place = (d: DesignDef) => (d.device === 'kraken' && FIRST.includes(d.id) ? FIRST.indexOf(d.id) : FIRST.length);
 DEFS.sort((a, b) => place(a) - place(b));

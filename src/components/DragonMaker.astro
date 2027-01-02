@@ -1,0 +1,345 @@
+---
+// Make your dragon: a live picture of it, the fixed combinations (ready to download), its choices, and the button that makes
+// the file here in the visitor's browser. The dragon is drawn by public/live/dragon/ (from the workspace, minified by
+// scripts/dragon.mjs) inside two frames: view.html, the picture, and make.html, which only exists while it makes a file.
+// What is chosen is in the address after # (lib/dragon.ts), and in this browser for the next visit.
+import { AXES } from '../data/axes';
+import manifest from '../data/manifest.json';
+import { CAMS, GAUGES, MARK, READY, SETS, readyFile } from '../lib/dragon';
+import { href, t, type Lang, type UiKey } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const n = lang === 'es' ? 1 : 0;
+// the fixed combinations' files that are published, with the release that holds each: without them the buttons make the file instead
+const files = Object.fromEntries((manifest.files as { file: string; release: string; design: string; bytes: number }[]).filter((f) => f.design === 'celestial').map((f) => [f.file, [f.release, Math.round(f.bytes / 1048576)]]));
+const ready = READY.filter((r) => readyFile(r, 'strip', 'full') in files);
+const first = ['dragon', 'accent', 'sky', 'metal', 'screws'], gems = ['ball', 'jewels', ...GAUGES];
+const title: Record<string, UiKey> = { dragon: 'pickDragon', accent: 'pickAccent', sky: 'pickSky', metal: 'pickMetal', screws: 'pickScrews', jewels: 'pickJewels', ball: 'pickBall', CPU: 'pickCPU', GPU: 'pickGPU', RAM: 'pickRAM' };
+const look = (part: string) => (part === 'sky' ? 'sky' : part === 'dragon' ? '' : ['accent', 'metal', 'screws'].includes(part) ? 'metal' : 'gem');
+const KEYS: UiKey[] = ['makeLoading', 'makeFailed', 'makePlay', 'makeStop', 'makeGif', 'makeVmax', 'makeDownload', 'makeTime', 'makeTimeFast', 'makeMinutes', 'makeWorking', 'makeLeft', 'makeLeftLess', 'makeDone', 'makeBroken', 'makeNoVideo', 'makeLinkCopied', 'makeSaved', 'makeOpen', 'makeDelete', 'makeLink', 'pickScrews', 'pickScrewsRound'];
+const words = Object.fromEntries(KEYS.map((k) => [k, t(lang, k)]));
+---
+<div class="maker" data-maker data-mark={MARK} data-files={JSON.stringify(files)} data-words={JSON.stringify(words)}>
+  <div class="bar">
+    <div class="seg" role="group" aria-label={AXES.screen.label[lang]}>
+      <button type="button" data-screen="round" aria-pressed="true">{t(lang, 'makeRound')}</button>
+      <button type="button" data-screen="strip" aria-pressed="false">{t(lang, 'makeStrip')}</button>
+    </div>
+    <div class="seg" role="group" aria-label={AXES.layout.label[lang]} data-cams>
+      {CAMS.map((c) => <button type="button" data-cam={c} aria-pressed={c === 'full' ? 'true' : 'false'}>{AXES.layout.values[c].label[lang]}</button>)}
+    </div>
+  </div>
+
+  {/* the dragon stays in view while its colours are chosen: beside them when it is round, over them when it is long or the screen is small */}
+  <div class="desk" data-desk>
+  <div class="view">
+  <div class="hold"><div class="stage lcd" data-stage>
+    <div class="wait" data-wait role="status"><img alt="" src="/live/dragon/wait/round-full.webp" /><span>{t(lang, 'makeLoading')}</span></div>
+  </div></div>
+  <div class="under">
+    <button type="button" class="icon big" data-random>{t(lang, 'makeSurprise')}</button>
+    <button type="button" class="icon big" data-play aria-pressed="false">{t(lang, 'makePlay')}</button>
+    <button type="button" class="icon big" data-mock aria-pressed="true" hidden>{t(lang, 'makeNumbers')}</button>
+    <button type="button" class="icon big" data-link>{t(lang, 'makeLink')}</button>
+  </div>
+  </div>
+
+  <div class="side">
+
+  {ready.length > 0 && (
+    <section class="ready">
+      <h2>{t(lang, 'makeReady')}</h2>
+      <p class="muted">{t(lang, 'makeReadyText')}</p>
+      <ul>
+        {ready.map((r) => (
+          <li>
+            <button type="button" data-ready={r.key} aria-pressed="false">
+              <img data-pic="round" src={`/previews/dragon/${r.key}-round.webp?v=${MARK}`} alt="" width="200" height="200" loading="lazy" />
+              <img data-pic="strip" src={`/previews/dragon/${r.key}-strip.webp?v=${MARK}`} alt="" width="560" height="135" loading="lazy" hidden />
+              <span>{r.name[n]}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="panels">
+    {[first, gems].map((parts, i) => (
+      <section class="panel">
+        {i === 1 && <h2>{t(lang, 'makeGems')}</h2>}
+        {parts.map((part) => (
+          <div class="pick" role="radiogroup" aria-labelledby={`pick-${part}`} data-pick={part} data-strip={GAUGES.includes(part) ? '' : undefined}>
+            <p id={`pick-${part}`}><span>{t(lang, title[part])}</span>: <b></b></p>
+            <div class="choices">
+              {Object.entries(SETS[part]).map(([v, c]) => (
+                <button type="button" role="radio" aria-checked="false" tabindex="-1" class:list={['choice', look(part)]} data-v={v} data-like={c.dot.length ? undefined : v} aria-label={c.name[n]} title={c.name[n]}
+                        style={c.dot.length ? `--a:${c.dot[0]};--b:${c.dot.at(-1)}` : undefined}><i></i></button>
+              ))}
+            </div>
+          </div>
+        ))}
+        {i === 1 && <button type="button" class="icon" data-same data-strip="">{t(lang, 'makeSame')}</button>}
+      </section>
+    ))}
+    <section class="panel file">
+      <h2>{t(lang, 'makeFile')}</h2>
+      <label class="name" data-name-row>{t(lang, 'makeName')}<input data-name maxlength="40" pattern="[A-Za-z][A-Za-z0-9]*" autocomplete="off" spellcheck="false" aria-describedby="name-hint" /><small id="name-hint">{t(lang, 'makeNameHint')}</small></label>
+      <a class="btn go" data-get hidden href="#" rel="nofollow"><span>{t(lang, 'makeDownload')}</span><small></small></a>
+      <p class="muted" data-is-ready hidden>{t(lang, 'makeIsReady')}</p>
+      <button type="button" class="btn go" data-make><span></span></button>
+      <p class="muted" data-where>{t(lang, 'makeWhere')} <span data-time></span></p>
+      {ready.length > 0 && <p class="muted" data-slow hidden>{t(lang, 'makeSlow')}</p>}
+      <p class="muted" data-phone hidden>{t(lang, 'makePhone')}</p>
+      <div class="work" data-work hidden>
+        <p role="status"><b data-percent></b> <span data-left></span></p>
+        <div class="bar-track"><i data-bar></i></div>
+        <p class="muted">{t(lang, 'makeKeep')}</p>
+        <button type="button" class="icon" data-cancel>{t(lang, 'makeCancel')}</button>
+      </div>
+      <p class="said" data-said role="status" hidden></p>
+      <p data-after hidden><a data-again href="#">{t(lang, 'makeAgain')}</a> · <a href={href(lang, 'install')}>{t(lang, 'navInstall')}</a></p>
+      <button type="button" class="icon" data-save>{t(lang, 'makeSave')}</button>
+    </section>
+  </div>
+  </div>
+  </div>
+
+  <section class="mine">
+    <h2>{t(lang, 'makeMine')}</h2>
+    <p class="muted" data-none>{t(lang, 'makeMineNone')}</p>
+    <p class="muted" data-some hidden>{t(lang, 'makeMineText')}</p>
+    <ul data-mine></ul>
+  </section>
+</div>
+
+<script>
+  import { GAUGES, PARTS, READY, SETS, USUAL, code, decode, nested, readyFile, readyOf, tidy, type Dragon, type ScreenKind } from '../lib/dragon';
+  import { recordDownload } from '../lib/stats';
+  import { toast } from '../lib/toast';
+  import { recallScreen } from '../lib/visit';
+
+  const root = document.querySelector<HTMLElement>('[data-maker]')!, $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!, all = <T extends HTMLElement = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+  const W: Record<string, string> = JSON.parse(root.dataset.words!), FILES: Record<string, [release: string, mb: number]> = JSON.parse(root.dataset.files!), HOME = '/live/dragon/', say = (k: string, v: Record<string, string | number> = {}) => W[k].replace(/\{(\w+)\}/g, (_, x) => String(v[x]));
+  const keep = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }, kept = <T,>(k: string, or: T): T => { try { return (JSON.parse(localStorage.getItem(k) ?? 'null') as T) ?? or; } catch { return or; } };
+  // a phone draws it with fewer lights, and doesn't make files: it would take it far too long
+  const phone = matchMedia('(pointer: coarse) and (hover: none)').matches && Math.min(screen.width, screen.height) < 820;
+
+  // ── what is chosen ──
+  const from = decode(location.hash), last = decode(kept('pst-dragon', ''));
+  // “#round.dual” alone, as the home page's cards say it: that screen, with the colours of the last time
+  if (from && last && !/-/.test(location.hash)) from.o = last.o;
+  let now: Dragon = from ?? last ?? { screen: recallScreen() === 'xyz' ? 'strip' : 'round', cam: 'full', o: { ...USUAL } };
+  let play = false, mock = true, cannot = false, frame: HTMLIFrameElement | undefined, ready = false, soon = 0, named = false, measured: Record<string, number> = kept('pst-dragon-ms', {});
+
+  // Something has to be moving on the page, or the browser hears late that the card has finished each picture, and a file takes
+  // twice as long: a patch nobody sees, in a corner, while it measures or makes one
+  const patch = document.createElement('i'); patch.className = 'awake'; const awake = (on: boolean) => { if (on) root.append(patch); else patch.remove(); };
+
+  // ── the picture ──
+  const stage = $('[data-stage]'), wait = $('[data-wait]'), waitPic = wait.querySelector('img')!, waitText = wait.querySelector('span')!;
+  const shots = () => kept<Record<string, { c: string; url: string }>>('pst-dragon-shots', {}), place = () => (now.screen === 'strip' ? 'strip' : `round-${now.cam}`);
+  const tell = () => { if (ready) frame!.contentWindow!.postMessage({ options: nested(now.o), play, mock }, location.origin); };
+  /** What the picture shows, small, for the next visit and for “my dragons”. */
+  const shot = (w: number, quality: number) => { const c = frame?.contentDocument?.getElementById('c') as HTMLCanvasElement | null; if (!ready || !c) return ''; const s = document.createElement('canvas'); s.width = w; s.height = Math.round(w * c.height / c.width); const x = s.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); return s.toDataURL('image/webp', quality); };
+  const later = () => { clearTimeout(soon); soon = window.setTimeout(() => { if (!ready || play) return; const k = shots(); k[place()] = { c: code(now), url: shot(now.screen === 'strip' ? 1280 : 560, 0.82) }; keep('pst-dragon-shots', k); if (!working && !measured[now.screen] && !phone) { awake(true); frame!.contentWindow!.postMessage('measure', location.origin); } }, 1300); };
+  function open() {   // another screen or another CAM mode is another sculpture
+    ready = false; frame?.remove(); stage.className = `stage ${now.screen === 'strip' ? 'strip' : 'lcd'}`; wait.hidden = false; wait.classList.remove('bad'); waitText.textContent = W.makeLoading;
+    const k = shots()[place()], usual = code({ ...now, o: USUAL }); waitPic.src = k?.url || `${HOME}wait/${place()}.webp`; waitPic.classList.toggle('stone', (k?.c ?? usual) !== code(now));
+    frame = document.createElement('iframe'); frame.title = document.title; frame.tabIndex = -1; frame.src = `${HOME}view.html?v=${root.dataset.mark}&screen=${now.screen}&cam=${now.cam}${phone ? '&light=1' : ''}&o=${encodeURIComponent(JSON.stringify(nested(now.o)))}`; stage.append(frame);
+  }
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
+    if (e.data.ready) { ready = true; frame.classList.add('on'); wait.hidden = true; tell(); later(); }
+    if (e.data.error) { waitText.textContent = W.makeFailed; wait.classList.add('bad'); cannot = true; draw(true); }
+    if (e.data.frame && !working) { awake(false); measured[now.screen] = e.data.frame * (now.screen === 'strip' ? STRIP : ROUND); time(); }
+  });
+
+  // ── the choices ──
+  const STRIP = 1.95, ROUND = 1.2;   // how much longer a picture of the file takes than one of the preview
+  const name = $<HTMLInputElement>('[data-name]'), dots = (part: string, v: string) => SETS[part][v].dot[0];
+  const fileName = () => { const r = readyOf(now), cap = (s: string) => s.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(''); let h = 7; for (const c of code(now)) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return r ? r.title : `Dragon${cap(SETS.dragon[now.o.dragon].name[0].split(',')[0])}${cap(SETS.sky[now.o.sky].name[0])}${(h % 1296).toString(36).toUpperCase().padStart(2, '0')}`; };   // the last two tell apart those that only differ in a gem: the app refuses a second theme with the same name
+  const frames = () => (now.screen === 'strip' ? 600 : 400), minutes = (ms: number) => say('makeMinutes', { n: Math.max(1, Math.round(ms / 60000)) });
+  function time() { const ms = measured[now.screen] ? measured[now.screen] * frames() : 0; $('[data-time]').textContent = ms ? (ms < 55000 ? W.makeTimeFast : say('makeTime', { n: minutes(ms) })) : ''; const slow = root.querySelector<HTMLElement>('[data-slow]'); if (slow) slow.hidden = ms < 6 * 60000 || !!working || !!file(); }
+  /** The ready file of what is chosen, if there is one. */
+  const file = () => { const r = readyOf(now), f = r && readyFile(r, now.screen, now.cam); return f && FILES[f] ? f : undefined; };
+  function draw(first = false) {
+    const strip = now.screen === 'strip';
+    for (const b of all('[data-screen]')) b.setAttribute('aria-pressed', String(b.dataset.screen === now.screen));
+    for (const b of all('[data-cam]')) b.setAttribute('aria-pressed', String(b.dataset.cam === now.cam));
+    $('[data-cams]').hidden = strip; $('[data-desk]').classList.toggle('long', strip); for (const e of all('[data-strip]')) e.hidden = !strip;
+    for (const box of all('[data-pick]')) { const v = now.o[box.dataset.pick!]; box.querySelector('b')!.textContent = box.querySelector<HTMLElement>(`[data-v="${v}"]`)!.title; for (const b of box.querySelectorAll<HTMLElement>('[data-v]')) { b.setAttribute('aria-checked', String(b.dataset.v === v)); b.tabIndex = b.dataset.v === v ? 0 : -1; } }
+    for (const b of all('[data-like]')) b.style.setProperty('--a', b.dataset.like === 'borde' ? dots('metal', now.o.metal) : dots('ball', now.o.ball));
+    $('#pick-screws span').textContent = strip ? W.pickScrews : W.pickScrewsRound;
+    $('[data-play]').setAttribute('aria-pressed', String(play)); $('[data-play]').textContent = play ? W.makeStop : W.makePlay;
+    $('[data-mock]').hidden = !strip && now.cam === 'full'; $('[data-mock]').setAttribute('aria-pressed', String(mock));
+    const mine = readyOf(now), f = file(), can = !cannot && (strip ? 'VideoEncoder' in window : true);
+    for (const b of all('[data-ready]')) b.setAttribute('aria-pressed', String(b.dataset.ready === mine?.key)); for (const i of all('[data-pic]')) i.hidden = i.dataset.pic !== now.screen;
+    const get = $<HTMLAnchorElement>('[data-get]'); get.hidden = $('[data-is-ready]').hidden = !f; if (f) { get.href = `/download/${f}`; get.querySelector('small')!.textContent = `${f} · ${FILES[f][1]} MB`; }
+    $('[data-make]').hidden = $('[data-name-row]').hidden = $('[data-where]').hidden = !!f || phone || !can || !!working; $('[data-make] span').textContent = strip ? W.makeVmax : W.makeGif;
+    $('[data-phone]').hidden = !!f || !phone; $('[data-work]').hidden = !working; if (!f && !phone && !can && !cannot) said(W.makeNoVideo, true); else if (!working && !finished) said('');
+    if (!named) name.value = fileName(); time();
+    keep('pst-dragon', code(now)); if (!first || location.hash) history.replaceState(null, '', '#' + code(now));
+  }
+  const said = (text: string, bad = false) => { const p = $('[data-said]'); p.hidden = !text; p.textContent = text; p.classList.toggle('bad', bad); };
+  const change = (o: Record<string, string>) => { now = { ...now, o: { ...now.o, ...o } }; if (!working) { finished = false; $('[data-after]').hidden = true; } draw(); tell(); later(); };
+  const go = (to: Partial<Dragon>) => { const old = place(); now = { ...now, ...to }; if (!working) { finished = false; $('[data-after]').hidden = true; } draw(); if (place() !== old) open(); else { tell(); later(); } };
+
+  for (const b of all('[data-screen]')) b.addEventListener('click', () => go({ screen: b.dataset.screen as ScreenKind }));
+  for (const b of all('[data-cam]')) b.addEventListener('click', () => go({ cam: b.dataset.cam! }));
+  for (const b of all('[data-ready]')) b.addEventListener('click', () => change(READY.find((r) => r.key === b.dataset.ready)!.o));
+  for (const box of all('[data-pick]')) {
+    const part = box.dataset.pick!;
+    box.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-v]'); if (b) change({ [part]: b.dataset.v! }); });
+    box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = [...box.querySelectorAll<HTMLElement>('[data-v]')], to = l[(l.findIndex((b) => b.dataset.v === now.o[part]) + d + l.length) % l.length]; change({ [part]: to.dataset.v! }); to.focus(); });
+  }
+  $('[data-same]').addEventListener('click', () => change(Object.fromEntries(GAUGES.map((g) => [g, now.o.CPU]))));
+  $('[data-random]').addEventListener('click', () => change(tidy(Object.fromEntries(PARTS.map((p) => { const k = Object.keys(SETS[p]); return [p, k[Math.floor(Math.random() * k.length)]]; })))));
+  $('[data-play]').addEventListener('click', () => { play = !play; draw(); tell(); if (!play) later(); });
+  $('[data-mock]').addEventListener('click', () => { mock = !mock; draw(); tell(); later(); });
+  name.addEventListener('input', () => { named = !!name.value; });
+  addEventListener('hashchange', () => { const to = decode(location.hash); if (to && code(to) !== code(now)) go(to); });
+  const copy = async (c: string) => { const url = `${location.origin}${location.pathname}#${c}`; if (navigator.share && phone) { try { await navigator.share({ title: document.title, url }); } catch { /* closed without sharing */ } return; } try { await navigator.clipboard.writeText(url); toast(W.makeLinkCopied); } catch { prompt(W.makeLink, url); } };
+  $('[data-link]').addEventListener('click', () => copy(code(now)));
+  $('[data-get]').addEventListener('click', () => { const f = file()!; recordDownload(f, FILES[f][0]); });
+
+  // ── making the file, in a frame of its own ──
+  let working: HTMLIFrameElement | undefined, finished = false, making: Dragon = now, picture = '', url = '', lock: { release(): void } | undefined;
+  const leave = (e: BeforeUnloadEvent) => e.preventDefault();
+  const end = () => { awake(false); working?.remove(); working = undefined; removeEventListener('beforeunload', leave); lock?.release(); lock = undefined; };
+  $('[data-make]').addEventListener('click', async () => {
+    if (!name.checkValidity() || !name.value || /^916/.test(name.value)) { name.value = fileName(); named = false; }
+    if (play) { play = false; tell(); }
+    making = structuredClone(now); picture = shot(now.screen === 'strip' ? 480 : 200, 0.8); finished = false; $('[data-after]').hidden = true; said('');
+    working = document.createElement('iframe'); working.className = 'workshop'; working.title = ''; working.tabIndex = -1; working.setAttribute('aria-hidden', 'true');
+    working.src = `${HOME}make.html?v=${root.dataset.mark}&screen=${now.screen}&cam=${now.cam}&name=${encodeURIComponent(name.value)}&o=${encodeURIComponent(JSON.stringify(nested(now.o)))}`; root.append(working); awake(true);
+    $('[data-percent]').textContent = say('makeWorking', { p: 0 }); $('[data-left]').textContent = ''; $('[data-bar]').style.transform = 'scaleX(0)'; addEventListener('beforeunload', leave); draw();
+    try { lock = await (navigator as unknown as { wakeLock?: { request(t: string): Promise<{ release(): void }> } }).wakeLock?.request('screen'); } catch { /* it only keeps the screen from sleeping */ }
+  });
+  $('[data-cancel]').addEventListener('click', () => { end(); draw(); });
+  addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !working || e.source !== working.contentWindow) return;
+    const m = e.data as { progress?: number; left?: number | null; file?: Blob; name?: string; frame?: number; error?: string; code?: string };
+    if (m.progress !== undefined) { $('[data-percent]').textContent = say('makeWorking', { p: Math.floor(m.progress * 100) }); $('[data-bar]').style.transform = `scaleX(${m.progress})`; $('[data-left]').textContent = m.left == null ? '' : '· ' + (m.left < 50 ? W.makeLeftLess : say('makeLeft', { n: minutes(m.left * 1000) })); }
+    if (m.file) {
+      if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob([m.file], { type: m.file.type })); const a = $<HTMLAnchorElement>('[data-again]'); a.href = url; a.download = m.name!; measured[making.screen] = m.frame!; keep('pst-dragon-ms', measured);
+      end(); finished = true; draw(); said(say('makeDone', { file: m.name! })); $('[data-after]').hidden = false; a.click(); save(making, m.name!.replace(/(-(full|single|triple))?\.\w+$/, ''), picture);
+    }
+    if (m.error) { end(); draw(); said(m.code === 'novideo' ? W.makeNoVideo : W.makeBroken, true); console.error(m.error); }
+  });
+
+  // ── my dragons: how to make each one again, never the files ──
+  interface Mine { c: string; name: string; pic: string }
+  const list = () => kept<Mine[]>('pst-dragons', []).filter((d) => decode(d.c));
+  function save(d: Dragon, as: string, pic = shot(d.screen === 'strip' ? 480 : 200, 0.8)) { const c = code(d), rest = list(), old = rest.find((x) => x.c === c); keep('pst-dragons', [{ c, name: as, pic: pic || old?.pic || '' }, ...rest.filter((x) => x.c !== c)].slice(0, 30)); mine(); }
+  function mine() {
+    const l = list(), ul = $('[data-mine]'); $('[data-none]').hidden = l.length > 0; $('[data-some]').hidden = !l.length;
+    ul.replaceChildren(...l.map((d) => { const strip = d.c.startsWith('strip'), li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('img'), s = document.createElement('span'), link = document.createElement('button'), x = document.createElement('button'); li.className = strip ? 'long' : '';
+      b.type = link.type = x.type = 'button'; b.className = 'open'; i.src = d.pic || `${HOME}wait/${strip ? 'strip' : 'round-full'}.webp`; i.alt = ''; s.textContent = d.name; b.setAttribute('aria-label', say('makeOpen', { name: d.name })); b.append(i, s); b.onclick = () => { go(decode(d.c)!); stage.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+      link.className = x.className = 'link'; link.textContent = W.makeLink; link.onclick = () => copy(d.c); x.textContent = '×'; x.title = say('makeDelete', { name: d.name }); x.setAttribute('aria-label', x.title); x.onclick = () => { keep('pst-dragons', list().filter((y) => y.c !== d.c)); mine(); }; const foot = document.createElement('div'); foot.append(link, x); li.append(b, foot); return li; }));
+  }
+  $('[data-save]').addEventListener('click', () => { save(now, named ? name.value : fileName()); toast(W.makeSaved); });
+
+  draw(true); mine(); open();
+</script>
+
+<style>
+  .maker { padding-bottom: 1rem; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem 1.2rem; margin: 1.1rem 0 1.3rem; }
+  .desk { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 2.2rem; align-items: start; }
+  .desk:global(.long) { display: block; }
+  .view { position: sticky; top: 72px; }
+  .long .view { display: contents; }
+  .long .hold { position: sticky; top: 58px; z-index: 20; margin-inline: -8px; padding: 14px 8px 12px; background: linear-gradient(var(--bg) 90%, transparent); }
+  .stage { position: relative; margin-inline: auto; }
+  .stage.lcd { width: calc(100% - 20px); margin-top: 10px; }
+  .stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 0.3s; color-scheme: normal; }
+  .stage :global(iframe.on) { opacity: 1; }
+  .maker > :global(.workshop) { position: absolute; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+  /* in the page's own colour and behind everything. Smaller than about 30 px, the browser ignores it */
+  .maker > :global(.awake) { position: fixed; z-index: -1; right: 0; bottom: 0; width: 60px; height: 60px; background: var(--bg); opacity: 0.2; pointer-events: none; animation: awake 1s linear infinite alternate; }
+  @keyframes awake { to { opacity: 1; } }
+  /* while it loads: the last dragon that was here, or a stone one if its colours were others. What moves does so by
+     transform, which keeps going while the page is busy sculpting */
+  .wait { position: absolute; inset: 0; display: grid; place-content: end center; padding: 0 1rem 8%; text-align: center; }
+  .wait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wait img:global(.stone) { filter: grayscale(1) brightness(0.62); }
+  .wait span { position: relative; display: block; max-width: 24rem; padding: 0.5rem 1.1rem 0.75rem; border-radius: 12px; background: rgba(10, 8, 18, 0.88); font-size: 0.92rem; overflow: hidden; animation: late 0.25s 0.7s both; }
+  .wait span::after { content: ''; position: absolute; left: 0; bottom: 0; width: 45%; height: 3px; background: var(--accent); animation: run 1.3s ease-in-out infinite alternate; }
+  .wait:global(.bad) span { animation: none; }
+  .wait:global(.bad) span::after { display: none; }
+  @keyframes late { from { opacity: 0; } }
+  @keyframes run { to { transform: translateX(123%); } }
+  .under { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.3rem 0 0; }
+  .big { min-height: 42px; padding: 0 1rem; color: var(--text); font-size: 0.92rem; }
+  .big[aria-pressed='true'] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .long .ready { margin-top: 1.5rem; }
+  .mine { margin-top: 2.4rem; }
+  .ready p, .mine p { margin: 0.35rem 0 0.9rem; font-size: 0.94rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  .ready ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+  .ready button { display: grid; gap: 0.4rem; justify-items: center; align-content: start; width: 100%; height: 100%; padding: 0.55rem 0.4rem 0.5rem; border: 0; border-radius: 12px; cursor: pointer; background: var(--panel-2); color: var(--text); font-size: 0.85rem; line-height: 1.2; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.15s; }
+  .ready button:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .ready button[aria-pressed='true'] { background: rgba(201, 162, 255, 0.16); box-shadow: inset 0 0 0 2px var(--accent); }
+  .ready img[data-pic='round'] { width: 76px; height: 76px; border-radius: 50%; }
+  .ready img[data-pic='strip'] { width: 100%; height: auto; border-radius: 6px; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; margin-top: 1.5rem; }
+  .long .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panel { display: grid; gap: 1rem; min-width: 0; padding: 1.1rem 1.2rem 1.2rem; border-radius: var(--radius); background: linear-gradient(180deg, var(--panel-2), var(--panel)); box-shadow: inset 0 0 0 1px var(--line); }
+  .pick p { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.94rem; line-height: 1.35; }
+  .pick b { color: var(--text); font-weight: 600; }
+  .choices { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -7px; }
+  .choice { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .choice i { width: 25px; height: 25px; border-radius: 50%; background: var(--a); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); transition: transform 0.12s; }
+  .choice:hover i { transform: scale(1.13); }
+  .choice.sky i { background: linear-gradient(var(--a), var(--b)); }
+  .choice.metal i { background: linear-gradient(135deg, var(--a) 12%, color-mix(in srgb, var(--a) 30%, #fff) 42%, var(--a) 62%, color-mix(in srgb, var(--a) 45%, #fff)); }
+  .choice.gem i { background: conic-gradient(from 20deg, color-mix(in srgb, var(--a) 55%, #fff), var(--a) 16%, color-mix(in srgb, var(--a) 62%, #000) 33%, var(--a) 50%, color-mix(in srgb, var(--a) 60%, #fff) 66%, color-mix(in srgb, var(--a) 72%, #000) 83%, color-mix(in srgb, var(--a) 55%, #fff)); }
+  .choice[data-like] i { border-radius: 7px; }   /* goes with another choice: it isn't one more colour */
+  .choice[aria-checked='true'] i { box-shadow: 0 0 0 3px var(--panel-2), 0 0 0 5px var(--accent); }
+  [data-same], [data-save], [data-cancel] { justify-self: start; }
+  .desk:global(:not(.long)) .file { grid-column: 1 / -1; }
+  .file p { margin: 0; font-size: 0.94rem; line-height: 1.5; }
+  .name { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.94rem; }
+  .name input { width: 100%; padding: 0.65rem 0.8rem; border: 0; border-radius: 10px; background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .name input:invalid { box-shadow: inset 0 0 0 1.5px #ff9aa8; }
+  .name small { font-size: 0.85rem; }
+  .go { flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 56px; width: 100%; text-align: center; }
+  .go small { overflow-wrap: anywhere; }
+  .work { display: grid; gap: 0.7rem; }
+  .bar-track { height: 8px; border-radius: 9px; background: #262040; overflow: hidden; }
+  .bar-track i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .said { font-weight: 600; overflow-wrap: anywhere; }
+  .said:global(.bad) { color: #ff9aa8; font-weight: 400; }
+  .mine ul { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .mine :global(li) { min-width: 0; padding: 0.7rem; border-radius: 12px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .mine :global(li.long) { grid-column: span 2; }
+  .mine :global(.open) { display: grid; gap: 0.5rem; justify-items: center; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font-size: 0.88rem; line-height: 1.25; cursor: pointer; overflow-wrap: anywhere; }
+  .mine :global(img) { width: 110px; border-radius: 50%; }
+  .mine :global(.long img) { width: 100%; border-radius: 6px; }
+  .mine :global(li > div) { display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem; font-size: 0.86rem; }
+  .mine :global(li > div .link:last-child) { min-width: 32px; min-height: 32px; font-size: 1.2rem; text-decoration: none; }
+  @media (max-width: 1080px) {
+    .long .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .long .file { grid-column: 1 / -1; }
+  }
+  @media (max-width: 960px) {
+    .desk { display: block; }
+    .view { display: contents; }
+    .hold { position: sticky; top: 58px; z-index: 20; margin-inline: -8px; padding: 6px 8px 14px; background: linear-gradient(var(--bg) 92%, transparent); }
+    .stage.lcd { width: min(250px, 62vw); }
+    .ready { margin-top: 1.5rem; }
+  }
+  @media (max-width: 760px) {
+    .panels, .long .panels { grid-template-columns: minmax(0, 1fr); }
+    .bar { margin: 0.9rem 0 0.4rem; } .bar .seg { width: 100%; } .bar .seg button { flex: 1; padding: 0 0.4rem; }
+    .under { gap: 0.45rem; margin-top: 0.7rem; } .big { padding: 0 0.75rem; font-size: 0.88rem; }
+    .ready ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; } .long .ready ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ready button { padding: 0.45rem 0.2rem; font-size: 0.78rem; } .long .ready button { padding: 0.45rem; } .ready img[data-pic='round'] { width: 64px; height: 64px; }
+    .choice { width: 44px; height: 44px; }
+    .mine ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .wait span::after { animation: none; width: 100%; } }
+</style>

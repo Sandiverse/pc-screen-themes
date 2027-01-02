@@ -39,6 +39,11 @@ const entries = NEWS.map((n) => ({
                 {n.pictures.map((p) => <a href={p.to} aria-label={p.name} title={p.name}><span class={p.shape} data-screen={p.screen}><img src={p.poster} alt="" width={p.shape === 'lcd' ? 480 : 1280} height={p.shape === 'lcd' ? 480 : 308} loading="lazy" decoding="async" /></span></a>)}
               </div>
             )}
+            {n.images && (
+              <div class="strips">
+                {n.images.map((p) => <a href={href(lang) + p.to} aria-label={n.title[lang]}><span class="strip"><img src={p.src} alt="" width="560" height="135" loading="lazy" decoding="async" /></span></a>)}
+              </div>
+            )}
             {n.link && <p><a href={href(lang) + n.link.to}>{n.link.label[lang]} →</a></p>}
           </div>
         </li>

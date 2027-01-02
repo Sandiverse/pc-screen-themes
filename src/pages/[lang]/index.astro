@@ -3,6 +3,7 @@
 // Filters.astro shows the one that goes with the choice.
 import Layout from '../../layouts/Layout.astro';
 import Card from '../../components/Card.astro';
+import DragonCard from '../../components/DragonCard.astro';
 import CoolerLinks from '../../components/CoolerLinks.astro';
 import Filters from '../../components/Filters.astro';
 import ScreenFinder from '../../components/ScreenFinder.astro';
@@ -51,9 +52,9 @@ const colours = AXES.colour.order.filter((c) => c in AXES.colour.values && live.
   </div>
   <Filters lang={lang} colours={colours} />
   <div class="wrap cards">
-    <div class="grid lcds" data-panel="full">{full.map(({ design, view }, i) => <Card lang={lang} design={design} device={kraken} view={view} first={i < 4} home />)}</div>
-    <div class="grid lcds" data-panel="temp" hidden>{coolers.filter((d) => d.group === 'temp').map((d) => <Card lang={lang} design={d} device={kraken} home />)}</div>
-    <div class="grid strips" data-panel="horizontal" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} home />)}</div>
+    <div class="grid lcds" data-panel="full"><DragonCard lang={lang} kind="round" first />{full.map(({ design, view }, i) => <Card lang={lang} design={design} device={kraken} view={view} first={i < 4} home />)}</div>
+    <div class="grid lcds" data-panel="temp" hidden><DragonCard lang={lang} kind="dual" />{coolers.filter((d) => d.group === 'temp').map((d) => <Card lang={lang} design={d} device={kraken} home />)}</div>
+    <div class="grid strips" data-panel="horizontal" hidden><DragonCard lang={lang} kind="strip" />{strips.map((d) => <Card lang={lang} design={d} device={xyz} home />)}</div>
     <div class="grid talls" data-panel="vertical" hidden>{strips.map((d) => <Card lang={lang} design={d} device={xyz} view="vertical" home />)}</div>
   </div>
   <div class="wrap"><CoolerLinks lang={lang} tiles /></div>

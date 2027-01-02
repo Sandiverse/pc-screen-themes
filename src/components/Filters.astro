@@ -88,6 +88,7 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
       for (const b of s.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v));
     }
     for (const x of tiles) x.checked = x.value === screen;
+    for (const w of document.querySelectorAll<HTMLElement>('[data-wide]')) w.hidden = screen === 'square' || screen === 'mini';   // the dragon isn't made for square screens
     for (const m of document.querySelectorAll<HTMLElement>('[data-models]')) m.hidden = m.dataset.models !== screen;
     pill.querySelector('i')!.className = `shape ${screen}`;
     pill.querySelector('span')!.textContent = names[screen];
@@ -145,7 +146,8 @@ const names = Object.fromEntries(ALL_SCREENS.map((s) => [s.id, s.name[lang]]));
       const sorted = [...list];
       if (by === 'new') sorted.sort((a, b) => Number(b.dataset.fresh) - Number(a.dataset.fresh));
       if (by === 'popular') sorted.sort((a, b) => (rank.get(a.dataset.design!) ?? 999) - (rank.get(b.dataset.design!) ?? 999));
-      if (sorted.some((c, i) => c !== grid.children[i])) grid.append(...sorted);
+      const shown = [...grid.querySelectorAll(':scope > [data-design]')];   // not the dragon's card, which stays first
+      if (sorted.some((c, i) => c !== shown[i])) grid.append(...sorted);
     }
   };
   const keepRank = () => { if (by === 'popular' && rank.size) remember('rank', JSON.stringify(Object.fromEntries(rank))); };

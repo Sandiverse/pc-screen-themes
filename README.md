@@ -19,6 +19,16 @@ npm run build      # what Vercel serves, in .vercel/output/
 Node 22.23 or newer (Astro 7). Copy `.env.example` to `.env` for the votes and counts; without it the site works and hides them.
 `astro preview` doesn't work with the Vercel adapter: use `npm run dev`.
 
+## Make your dragon
+
+`/create/` (`src/components/DragonMaker.astro`) lets a visitor choose every part of the dragon, for round coolers or the XYZ strip, and makes the
+file in their own browser: nothing is uploaded and no server takes part. How long it takes depends on their graphics card, which the page measures first.
+
+- `public/live/dragon/` is the dragon itself, minified; `npm run assets` writes it from the workspace (`scripts/dragon.mjs`), so don't edit it here.
+  `view.html` draws the preview and `make.html` makes the file, each in its own frame.
+- `src/data/dragon.json` has the choices and the twelve fixed combinations, whose files are in the releases (design `celestial` in the manifest).
+- A dragon is a short code in the address (`#strip.negro-cobre-lava-…`, `src/lib/dragon.ts`). *My dragons* keeps those codes in the visitor's browser.
+
 ## Downloads and versions
 
 The site only hosts light previews (`public/previews/`) and the live player (`public/live/`). The downloads (GIFs and `.vmax`) are assets of
@@ -37,7 +47,8 @@ from GitHub to the visitor and doesn't use Vercel's bandwidth.
   five colours and the Grand Tourbillon in silver, and replaces the gold one with a slower version (28 GIFs of 20 s at 20 fps). `v1.18.1`
   fixes the dragon's five full-screen GIFs. `v1.19.0` adds more gems: five for the black dragon and four for each
   tourbillon (52 GIFs). `v1.20.0` brings the same gems to the other four dragons (80 GIFs). `v1.20.1` brings the
-  dragons' original gems up to date with the others in Dual, Single and Triple (15 GIFs).
+  dragons' original gems up to date with the others in Dual, Single and Triple (15 GIFs). `v1.21.0` adds the twelve
+  ready-made combinations of the dragon maker: 12 `.vmax` themes and 48 GIFs.
 - A later release only holds what changed. If one theme is updated, `v1.1.0` contains just that file, its button
   points to `v1.1.0`, and the others keep pointing to `v1.0.0`. Older copies stay downloadable in their releases.
 - Version numbers: minor (`v1.1.0`) for new or reworked themes, patch (`v1.0.1`) for fixes.

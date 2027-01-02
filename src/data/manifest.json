@@ -35773,6 +35773,882 @@
    "bytes": 8293133,
    "sha256": "a7cf544b2d046ad6f57b0ce06235f74adbb95116176ccec59fec4894b2299ad9",
    "release": "v1.12.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "total"
+   },
+   "file": "DragonAllBlack.vmax",
+   "poster": "/previews/dragon/total-strip.webp",
+   "seconds": 20,
+   "bytes": 32679930,
+   "sha256": "e7be3698b61fc7533c162770e6a19900bbe77796402397fda691982b40527032",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "total",
+    "layout": "full"
+   },
+   "file": "dragon-total-full.gif",
+   "poster": "/previews/dragon/total-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 30824478,
+   "sha256": "5dc7e11b224ff4243bfe482d778f83bdf580d84591ebf82333ab278fda042f6a",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "total",
+    "layout": "dual"
+   },
+   "file": "dragon-total.gif",
+   "poster": "/previews/dragon/total-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18947395,
+   "sha256": "508e3816a3ea38c09e942109b43952d7c3723a826d5a303ab309154f818aa7cd",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "total",
+    "layout": "single"
+   },
+   "file": "dragon-total-single.gif",
+   "poster": "/previews/dragon/total-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 23674801,
+   "sha256": "6010e330810a1d12d90d16cc26d2019edf7a9331238306493d78830b2eb0e029",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "total",
+    "layout": "triple"
+   },
+   "file": "dragon-total-triple.gif",
+   "poster": "/previews/dragon/total-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 19159793,
+   "sha256": "39f951f4f85815bcba7c56f25fd92084f54a9a1bdb5822ccc0f035b7b4a731ac",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "titanio"
+   },
+   "file": "DragonNightTitanium.vmax",
+   "poster": "/previews/dragon/titanio-strip.webp",
+   "seconds": 20,
+   "bytes": 33359128,
+   "sha256": "8b9924b65ac716160269e38944a66904600c335e29b97fcdba59f2e8b3a0cf59",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "titanio",
+    "layout": "full"
+   },
+   "file": "dragon-titanio-full.gif",
+   "poster": "/previews/dragon/titanio-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 29476249,
+   "sha256": "79e5da442bea16bb17a90901cccd4e85310bb70a4cb2dac247d7e9a785225d6c",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "titanio",
+    "layout": "dual"
+   },
+   "file": "dragon-titanio.gif",
+   "poster": "/previews/dragon/titanio-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18171291,
+   "sha256": "e8e356a66bd15f9cd5a544b391222e1716e5f9d0b011c49b66c1c46d4084fb2b",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "titanio",
+    "layout": "single"
+   },
+   "file": "dragon-titanio-single.gif",
+   "poster": "/previews/dragon/titanio-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 22891842,
+   "sha256": "6dda162be6305fa75f7e14b3bb49ae21b072905f668b966b007657a98831f4a3",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "titanio",
+    "layout": "triple"
+   },
+   "file": "dragon-titanio-triple.gif",
+   "poster": "/previews/dragon/titanio-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18157554,
+   "sha256": "111950a2fb6e407ed91e98d2ff0846dec901ae3b812c7bfbbc50f60f854e1d61",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "nebulosa"
+   },
+   "file": "DragonNebula.vmax",
+   "poster": "/previews/dragon/nebulosa-strip.webp",
+   "seconds": 20,
+   "bytes": 35544841,
+   "sha256": "313bda5315134ccdd943a020ada165da2bd5e7f210f974b5ee0fbd1ccb5614e2",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "nebulosa",
+    "layout": "full"
+   },
+   "file": "dragon-nebulosa-full.gif",
+   "poster": "/previews/dragon/nebulosa-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 29830890,
+   "sha256": "889d28762348e08b35a00f68bc8c29c612d1d10ad02ca52538a2ff3667df22a5",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "nebulosa",
+    "layout": "dual"
+   },
+   "file": "dragon-nebulosa.gif",
+   "poster": "/previews/dragon/nebulosa-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18056272,
+   "sha256": "1aa52622cd363b0e30e9255b52c790c14ffab49a35d1b407d445a9d0aa4f0282",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "nebulosa",
+    "layout": "single"
+   },
+   "file": "dragon-nebulosa-single.gif",
+   "poster": "/previews/dragon/nebulosa-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 23306610,
+   "sha256": "60f28ac14c06730581e594f6a306ea07089bfa28ce8c4fcec7b92cc95dd2fed2",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "nebulosa",
+    "layout": "triple"
+   },
+   "file": "dragon-nebulosa-triple.gif",
+   "poster": "/previews/dragon/nebulosa-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18004918,
+   "sha256": "b49c6cb9e566c3157899b9092d24b2c3a4c53efee1653ac024e496ed8bc98577",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "aurora"
+   },
+   "file": "DragonAurora.vmax",
+   "poster": "/previews/dragon/aurora-strip.webp",
+   "seconds": 20,
+   "bytes": 35107248,
+   "sha256": "4f5f3de1f9f7e6e123b23d7a54566bbfbcd7fa9d2bfb4fc7229c9f67c9823056",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "aurora",
+    "layout": "full"
+   },
+   "file": "dragon-aurora-full.gif",
+   "poster": "/previews/dragon/aurora-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 28522447,
+   "sha256": "ebd8be4ea4ce0b56e2fb8028b45959c84580a63fd709ba9f9022908587a9ba37",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "aurora",
+    "layout": "dual"
+   },
+   "file": "dragon-aurora.gif",
+   "poster": "/previews/dragon/aurora-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17052469,
+   "sha256": "1ef05c94fc2ff4984728b729a4ece74bc2ecc4f7f626223e252ff630a0760a04",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "aurora",
+    "layout": "single"
+   },
+   "file": "dragon-aurora-single.gif",
+   "poster": "/previews/dragon/aurora-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 21112988,
+   "sha256": "2fd74b6e53ff72f40f42945f49249a76eecf7b35626ffe0095c0e0543dfdf8d7",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "aurora",
+    "layout": "triple"
+   },
+   "file": "dragon-aurora-triple.gif",
+   "poster": "/previews/dragon/aurora-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 16707705,
+   "sha256": "1f1400562920790eb7d78587a12787c050b782f60ef3850120c0a3ac3525a8d1",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "carbono"
+   },
+   "file": "DragonVioletCarbon.vmax",
+   "poster": "/previews/dragon/carbono-strip.webp",
+   "seconds": 20,
+   "bytes": 33192360,
+   "sha256": "05e928cbaf4d3b5a4f0a0eb8b436f9809d22554c9c8543b7df2c14b5d77d80c9",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "carbono",
+    "layout": "full"
+   },
+   "file": "dragon-carbono-full.gif",
+   "poster": "/previews/dragon/carbono-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 29377441,
+   "sha256": "d6a33c61405036804248f68880abf36e1d1abd83428b3884ff3d0441e37656eb",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "carbono",
+    "layout": "dual"
+   },
+   "file": "dragon-carbono.gif",
+   "poster": "/previews/dragon/carbono-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17999655,
+   "sha256": "6f61c8d05bb8c9bc681e32b40d1f2d1875300689d8c0b5f975e69fdfa79082a0",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "carbono",
+    "layout": "single"
+   },
+   "file": "dragon-carbono-single.gif",
+   "poster": "/previews/dragon/carbono-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 22505921,
+   "sha256": "a3685850d331da2a28b7cd4dccd5c6ddb9870d819d4b35676b87524303a7df4b",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "carbono",
+    "layout": "triple"
+   },
+   "file": "dragon-carbono-triple.gif",
+   "poster": "/previews/dragon/carbono-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18147001,
+   "sha256": "048648aa218dc22a96970cd2833585759806fe5982f816d97a2f7d3e952dca63",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "filo"
+   },
+   "file": "DragonGoldenEdge.vmax",
+   "poster": "/previews/dragon/filo-strip.webp",
+   "seconds": 20,
+   "bytes": 34814402,
+   "sha256": "2d02c3a8957bfd0d77c26ff0b3e9e9f1c0b2fe0c16564f02aeb8ea6306eee8c9",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "filo",
+    "layout": "full"
+   },
+   "file": "dragon-filo-full.gif",
+   "poster": "/previews/dragon/filo-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 28377864,
+   "sha256": "742b48f97f75f29ccefad18504c014a25f9e1dd21adce8106f5ee2e0c23f258c",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "filo",
+    "layout": "dual"
+   },
+   "file": "dragon-filo.gif",
+   "poster": "/previews/dragon/filo-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17308180,
+   "sha256": "e160f9d67dfdd05d84ddce51bf2c3f16fef77e638c1fdcb398334c592627f898",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "filo",
+    "layout": "single"
+   },
+   "file": "dragon-filo-single.gif",
+   "poster": "/previews/dragon/filo-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 21453081,
+   "sha256": "94baea538330e954249d315424088b2274c3ab58d79feb068b2a421d716e939b",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "filo",
+    "layout": "triple"
+   },
+   "file": "dragon-filo-triple.gif",
+   "poster": "/previews/dragon/filo-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17207133,
+   "sha256": "a0f7f990b35838df76ba7d4af17bf8988a534815b888d6b47f9b7bba2c3d8413",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "ocaso"
+   },
+   "file": "DragonSunset.vmax",
+   "poster": "/previews/dragon/ocaso-strip.webp",
+   "seconds": 20,
+   "bytes": 31339092,
+   "sha256": "ecf7aeaf5afd905f50ea1b255c6f21105f1f9e31b788871bd2b02367e21da71e",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "ocaso",
+    "layout": "full"
+   },
+   "file": "dragon-ocaso-full.gif",
+   "poster": "/previews/dragon/ocaso-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 26865458,
+   "sha256": "c06bbf5d8494c25668076a90bfe133f87b9cefc9d8f21e0ba76bb58ff507685c",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "ocaso",
+    "layout": "dual"
+   },
+   "file": "dragon-ocaso.gif",
+   "poster": "/previews/dragon/ocaso-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17056308,
+   "sha256": "5f3378968a028594934d1db194e7c95892a5887e9a72e2bb00c1f3810c4553e1",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "ocaso",
+    "layout": "single"
+   },
+   "file": "dragon-ocaso-single.gif",
+   "poster": "/previews/dragon/ocaso-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 20067345,
+   "sha256": "1a560dd68425c0cf00d525da630459721efd414f0745d73ba3f9caa9e14470c6",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "ocaso",
+    "layout": "triple"
+   },
+   "file": "dragon-ocaso-triple.gif",
+   "poster": "/previews/dragon/ocaso-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 16228805,
+   "sha256": "6e89fe75c59eef8e1fe2d9b72532568a5f0f90252906bb47ff0733bd41d0dc68",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "galaxia"
+   },
+   "file": "DragonMilkyWay.vmax",
+   "poster": "/previews/dragon/galaxia-strip.webp",
+   "seconds": 20,
+   "bytes": 31357356,
+   "sha256": "9f22bf8330994ca1784ff9a2205e1f3f3fef7a132fb1e3ebd97f4b20d367e1c4",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "galaxia",
+    "layout": "full"
+   },
+   "file": "dragon-galaxia-full.gif",
+   "poster": "/previews/dragon/galaxia-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 27562979,
+   "sha256": "703837fad4cc2c9b2012d16483324cd476f5a0dfc668c88db3d096a92f5f0c21",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "galaxia",
+    "layout": "dual"
+   },
+   "file": "dragon-galaxia.gif",
+   "poster": "/previews/dragon/galaxia-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17371397,
+   "sha256": "5384b4f55386f56bf0b68710bfecbaa777c252615c10547e3379d19931f065b2",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "galaxia",
+    "layout": "single"
+   },
+   "file": "dragon-galaxia-single.gif",
+   "poster": "/previews/dragon/galaxia-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 20793614,
+   "sha256": "9d085578cd6ae9d4551a48cb9c7d28b0ce70dd5dc4092d5edc73a5e0d217e884",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "galaxia",
+    "layout": "triple"
+   },
+   "file": "dragon-galaxia-triple.gif",
+   "poster": "/previews/dragon/galaxia-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17040997,
+   "sha256": "95c69d7959897e5107a24e4e6079c85132bafd6990ea8784185129d382f6040b",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "marmol"
+   },
+   "file": "DragonMarbleAndGold.vmax",
+   "poster": "/previews/dragon/marmol-strip.webp",
+   "seconds": 20,
+   "bytes": 34744336,
+   "sha256": "d8a1f3e8fcf3c3c62d4fbfb4fb992c046bfd33141687227282291883dc690d2c",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "marmol",
+    "layout": "full"
+   },
+   "file": "dragon-marmol-full.gif",
+   "poster": "/previews/dragon/marmol-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 30379140,
+   "sha256": "a680099c4df153480dcd124b384e989e2199bed2e93a3a5deb47a04177abdf92",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "marmol",
+    "layout": "dual"
+   },
+   "file": "dragon-marmol.gif",
+   "poster": "/previews/dragon/marmol-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18970056,
+   "sha256": "35ff0dc0f242a6904b8bd94d90f804e01ce70887e5d570a8153a75c7fbe2f38a",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "marmol",
+    "layout": "single"
+   },
+   "file": "dragon-marmol-single.gif",
+   "poster": "/previews/dragon/marmol-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 23491376,
+   "sha256": "be525227528c10244c92b8b2a2b5b10ecf200e03fa46cffbbfbdb75ae7ccd80d",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "marmol",
+    "layout": "triple"
+   },
+   "file": "dragon-marmol-triple.gif",
+   "poster": "/previews/dragon/marmol-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18570531,
+   "sha256": "5a1fa4b70de3272c9d3ec0cd16341d309362f8e1ad747d817ba1a887b9a79252",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "olas"
+   },
+   "file": "DragonGoldenWaves.vmax",
+   "poster": "/previews/dragon/olas-strip.webp",
+   "seconds": 20,
+   "bytes": 37580671,
+   "sha256": "3fbf3736aa99b039188d2ada9a824538b715f8f46a7efa81d828dd90190e882a",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "olas",
+    "layout": "full"
+   },
+   "file": "dragon-olas-full.gif",
+   "poster": "/previews/dragon/olas-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 30379688,
+   "sha256": "f45410e0d85636ab725bebfd57cd9da2085df735ae09fabe8a056fab0e63e39f",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "olas",
+    "layout": "dual"
+   },
+   "file": "dragon-olas.gif",
+   "poster": "/previews/dragon/olas-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 17621129,
+   "sha256": "8e4dfed443ee23a91db10d6d8f0a1b3bf4c9058bb6ed03c6c823321d9d810835",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "olas",
+    "layout": "single"
+   },
+   "file": "dragon-olas-single.gif",
+   "poster": "/previews/dragon/olas-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 21772032,
+   "sha256": "ce716e7bef08661d276964e1d8fc9e037ac6f1afcfbcba80df438218f3b2a7fd",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "olas",
+    "layout": "triple"
+   },
+   "file": "dragon-olas-triple.gif",
+   "poster": "/previews/dragon/olas-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 16977577,
+   "sha256": "07e2afd9c08c25ffced945e99d52e124d2de3c8de86407dee74f34a0c8b1d977",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "volcan"
+   },
+   "file": "DragonVolcano.vmax",
+   "poster": "/previews/dragon/volcan-strip.webp",
+   "seconds": 20,
+   "bytes": 34762881,
+   "sha256": "dbaead3b706ce70e6d118a3aefbedf5a21f557f0b4d8eb80f77dcf92461f0dc0",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "volcan",
+    "layout": "full"
+   },
+   "file": "dragon-volcan-full.gif",
+   "poster": "/previews/dragon/volcan-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 31249246,
+   "sha256": "9a133facf379a87d2f8696bc8efc46a5a279c3ccf2c5677b9eabeea6d662070c",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "volcan",
+    "layout": "dual"
+   },
+   "file": "dragon-volcan.gif",
+   "poster": "/previews/dragon/volcan-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18992648,
+   "sha256": "8f8c60cd9d63130de3875cfe77068d207858399416bcb78f1f8e9c5641a08075",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "volcan",
+    "layout": "single"
+   },
+   "file": "dragon-volcan-single.gif",
+   "poster": "/previews/dragon/volcan-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 23707855,
+   "sha256": "3d673f19ce58a498e6c29a3ad7f2c831b6fe044876bae670813b5b4ecc6ec7b8",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "volcan",
+    "layout": "triple"
+   },
+   "file": "dragon-volcan-triple.gif",
+   "poster": "/previews/dragon/volcan-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 19141060,
+   "sha256": "d5777fa911f63488a142da4e08dde4ddb1acf4ae45e7c862b04745553c346e53",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "xyz",
+   "design": "celestial",
+   "axes": {
+    "colour": "damasco"
+   },
+   "file": "DragonDamascus.vmax",
+   "poster": "/previews/dragon/damasco-strip.webp",
+   "seconds": 20,
+   "bytes": 35629448,
+   "sha256": "97066fa55a9a0409b3e151cb9e96a4528ba289f57e49695eab6e134e85174e1b",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "damasco",
+    "layout": "full"
+   },
+   "file": "dragon-damasco-full.gif",
+   "poster": "/previews/dragon/damasco-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 31202880,
+   "sha256": "8e6acca5d2939de15a6fc56551aebb6daf06fdcdead506c42b8ff169fb5e5597",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "damasco",
+    "layout": "dual"
+   },
+   "file": "dragon-damasco.gif",
+   "poster": "/previews/dragon/damasco-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18651732,
+   "sha256": "ddcbd3d4accbb2d229c09e8db0b161dc163e6c04120bfc55add6c33faad854e6",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "damasco",
+    "layout": "single"
+   },
+   "file": "dragon-damasco-single.gif",
+   "poster": "/previews/dragon/damasco-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 23713883,
+   "sha256": "7f15f66742f962890770bfd174a8da2e371d96bc49c3b4f8e68b5b92391ede85",
+   "release": "v1.21.0"
+  },
+  {
+   "device": "kraken",
+   "design": "celestial",
+   "axes": {
+    "colour": "damasco",
+    "layout": "triple"
+   },
+   "file": "dragon-damasco-triple.gif",
+   "poster": "/previews/dragon/damasco-round.webp",
+   "seconds": 20,
+   "fps": 20,
+   "bytes": 18763299,
+   "sha256": "0e16ae0ca4805dadf7eef85bbeb849e2b8265d347f3494df744e7323c156751d",
+   "release": "v1.21.0"
   }
  ]
 }

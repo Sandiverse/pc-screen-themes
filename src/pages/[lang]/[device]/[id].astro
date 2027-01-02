@@ -66,6 +66,7 @@ const screenName = (id: string) => t(lang, 'back', { screen: ALL_SCREENS.find((s
       <h1>{name}</h1>
       <p class="lead" data-for-full={hasFull ? 'no' : undefined}>{design.blurb[lang]}</p>
       {hasFull && <p class="lead" data-for-full="yes" hidden>{(design.blurbFull ?? design.blurb)[lang]}</p>}
+      {design.id === 'dragon' && <p class="lead"><a href={`${href(lang, 'create')}#round.full`}>{t(lang, 'makeMore')}</a></p>}
     </Picker>
 
     <div class="info">

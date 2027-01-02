@@ -3,6 +3,7 @@
   python -I scripts/build_assets.py [--release vX.Y.Z] [--stage]   previews + src/data/manifest.json
   python -I scripts/build_assets.py --retag [--release vX.Y.Z]     manifest release tags only, no previews
   python -I scripts/build_assets.py --stage-only --release vX.Y.Z  copy that release's files into release/
+  python -I scripts/build_assets.py --live                         only public/live/ and src/data/dragon.json
 
 The manifest is device-agnostic: `files` lists every download with its device, design and variant `axes`
 (e.g. {"colour": "morado-verde", "layout": "single"}), `cam` carries NZXT CAM's overlay geometry, read
@@ -26,6 +27,10 @@ Previews are rebuilt only when missing or older than their sources.
   is the play.html URL for it.
   The full-colour designs (aio-coolers/scenes/) are too heavy to draw live on a phone: play-video.html plays a short
   recording of each instead (previews/kraken/video/), with the same messages as play.html.
+  Make your dragon (/create/): the page runs the dragon itself, for both screens, and makes the files in the visitor's
+  browser. scripts/dragon.mjs writes its code to public/live/dragon/, minified, and src/data/dragon.json has its
+  colours, names and fixed combinations. Those combinations' files (configurador/combinaciones.mjs) are in the manifest
+  as the design 'celestial', which has no page of its own; /create/ offers them.
   XYZ VIEW PRO MSD901: the theme's back.mp4 with its own sample values composited on top (the values layer
   comes from the generator: main() runs in preview mode with overlay_values() also drawing on a transparent
   canvas; nothing under themes/ or dist/ is written).
@@ -56,6 +61,7 @@ LIVE = GALLERY / 'public' / 'live'
 LIVE_FILES = ['play.html', 'palette.js', 'glow.js', 'cam-layouts.js', 'neon.js', 'designs.js', 'designs-temp.js',
               'jarvis.js', 'fonts.css', 'play-video.html']
 MANIFEST = GALLERY / 'src' / 'data' / 'manifest.json'
+DRAGON = MANIFEST.with_name('dragon.json')
 RELEASES = MANIFEST.with_name('releases.json')
 FEATURED = GALLERY / 'src' / 'data' / 'featured.json'   # design -> the variant cards open on (catalog.ts reads it too)
 RELEASE = GALLERY / 'release'
@@ -148,7 +154,7 @@ def palette():
 
 
 def sync_live():
-    """public/live/ = exactly the engine files play.html needs, copied when they differ."""
+    """public/live/ = exactly the engine files play.html needs (and dragon/, which scripts/dragon.mjs writes), copied when they differ."""
     want = {f: KRAKEN / f for f in LIVE_FILES}
     want.update({f'fonts/{p.name}': p for p in (KRAKEN / 'fonts').glob('*.woff2')})
     copied = 0
@@ -159,7 +165,7 @@ def sync_live():
             shutil.copy2(src, dst)
             copied += 1
     for f in [p for p in LIVE.rglob('*') if p.is_file()]:
-        if f.relative_to(LIVE).as_posix() not in want:
+        if f.relative_to(LIVE).as_posix() not in want and 'dragon' not in f.relative_to(LIVE).parts:
             f.unlink()
     print(f'live player: {len(want)} files, {copied} updated', flush=True)
 
@@ -167,6 +173,84 @@ def sync_live():
 def live_version():
     """A mark of what is in public/live/. Players are asked for with it (catalog.ts), so no browser plays one it kept from before."""
     return hashlib.sha256(b''.join((KRAKEN / f).read_bytes() for f in LIVE_FILES)).hexdigest()[:8]
+
+
+# ---------------------------------------------------------------- make your dragon
+
+def dragon_data():
+    """src/data/dragon.json: the choices of /create/ with their names (en, es) and dots, the usual ones, and the fixed combinations."""
+    data = kraken_js("""(() => { const P = require('./scenes/lib/dragon-palette.js'), pick = s => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, { name: v.name, dot: [].concat(v.dot || []) }]));
+      return { sets: { dragon: pick(P.DRAGONS), accent: pick(P.ACCENTS), sky: pick(P.SKIES), metal: pick(P.METALS), screws: pick(P.SCREWS), jewels: pick(P.JEWELS), gem: pick(P.GEMS) }, usual: P.tidy(),
+        ready: Object.fromEntries(Object.entries(P.PRESETS).map(([k, v]) => [k, { name: v.name, file: v.file, o: P.tidy(v.o) }])) }; })()""")
+    subprocess.run(['node', str(GALLERY / 'scripts' / 'dragon.mjs')], check=True)
+    data['mark'] = hashlib.sha256(b''.join(f.read_bytes() for f in sorted((LIVE / 'dragon').rglob('*')) if f.is_file())).hexdigest()[:8]
+    text = json.dumps(data, indent=1, ensure_ascii=False) + '\n'
+    if not DRAGON.is_file() or DRAGON.read_text(encoding='utf-8') != text:
+        DRAGON.write_text(text, encoding='utf-8')
+    return data
+
+
+def dragon_ready():
+    """The fixed combinations: Dragon<Name>.vmax for the strip, dragon-<key>[-<cam>].gif for round coolers. Small pictures of each
+    for /create/, and the moving ones of the home page's card: five combinations in one loop."""
+    dest, files = PUBLIC / 'dragon', []
+    dest.mkdir(parents=True, exist_ok=True)
+    data, layouts = dragon_data(), ['full', 'dual', 'single', 'triple']
+    for key, c in data['ready'].items():
+        vmax, demo = XYZ / 'dist' / f"{c['file']}.vmax", XYZ / 'dist' / c['file'] / 'demo.png'
+        gifs = {cam: KRAKEN_OUT / 'dragon' / (f'dragon-{key}.gif' if cam == 'dual' else f'dragon-{key}-{cam}.gif') for cam in layouts}
+        if not vmax.is_file() or not all(g.is_file() for g in gifs.values()):
+            print(f'dragon {key}: not made yet, left out', flush=True)
+            continue
+        small, disc = dest / f'{key}-strip.webp', dest / f'{key}-round.webp'
+        if not fresh([small], [demo]):
+            webp(Image.open(demo).convert('RGB'), small, (560, 135))
+        if not fresh([disc], [gifs['full']]):
+            webp(frame_at(gifs['full'], 2), disc, (200, 200))
+        files.append(dict(device='xyz', design='celestial', axes={'colour': key}, file=vmax.name, poster=f'/previews/dragon/{small.name}', seconds=20))
+        files += [dict(device='kraken', design='celestial', axes={'colour': key, 'layout': cam}, file=g.name, poster=f'/previews/dragon/{disc.name}', seconds=20, fps=20) for cam, g in gifs.items()]
+    if len(files) == 5 * len(data['ready']):
+        dragon_loops(dest, data)
+    print(f'dragon: {len(files)} ready-made files', flush=True)
+    return files
+
+
+SHOWN = ['volcan', 'galaxia', 'olas', 'carbono', 'aurora']   # the home page's card turns from one into the next
+
+
+def dragon_loops(dest, data):
+    """strip.mp4, round.mp4 and dual.mp4: four seconds of each of SHOWN, at the same moment of the loop, melting into the next."""
+    for name, size, source in (('strip', '1280:308', None), ('round', '448:448', '-full'), ('dual', '448:448', '')):
+        src = [XYZ / 'dist' / data['ready'][k]['file'] / 'back.mp4' if name == 'strip' else KRAKEN_OUT / 'dragon' / f'dragon-{k}{source}.gif' for k in SHOWN]
+        out, still = dest / f'{name}.mp4', dest / f'{name}.webp'
+        if fresh([out, still], src):
+            continue
+        fps, cut, args, graph = (30 if name == 'strip' else 20), .6, [], []
+        for i, f in enumerate(src):   # a little more than its four seconds, which the next one covers; the last one melts into the first's beginning
+            args += ['-stream_loop', '1', '-ss', str(4 * i), '-t', str(4 + cut), '-i', str(f)]   # round again: the last one runs past its end
+            if name == 'strip':
+                args += ['-i', str(XYZ / 'dist' / f"{data['ready'][SHOWN[i]]['file']}-values.png")]
+                graph.append(f'[{2 * i}:v]scale=in_color_matrix=bt709,format=rgb24[b{i}];[b{i}][{2 * i + 1}:v]overlay=0:0:format=rgb,setpts=PTS-STARTPTS,fps={fps}[v{i}]')
+            else:
+                graph.append(f'[{i}:v]format=rgb24,setpts=PTS-STARTPTS,fps={fps}[v{i}]')
+        n = len(src)
+        graph.append(f'[v0]split[a0][z]')
+        last = 'a0'
+        for i in range(1, n):
+            graph.append(f'[{last}][v{i}]xfade=transition=fade:duration={cut}:offset={4 * i}[x{i}]')
+            last = f'x{i}'
+        # the end: the last one melts into the first again, and the loop starts after that melt
+        graph.append(f'[z]trim=0:{cut},setpts=PTS-STARTPTS,fps={fps}[y];[{last}][y]xfade=transition=fade:duration={cut}:offset={4 * n}[w];[w]trim={cut}:{4 * n + cut},setpts=PTS-STARTPTS,fps={fps},scale={size}:flags=lanczos:out_color_matrix=bt709,format=yuv420p[o]')
+        ffmpeg(*args, '-filter_complex', ';'.join(graph), '-map', '[o]', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '28' if name == 'strip' else '31', '-g', '600', '-an', '-movflags', '+faststart',
+               '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(out))
+        w, h = map(int, size.split(':'))
+        webp(frame_at(out, 0), still, (w, h))
+        if name == 'strip':   # the picture shown where the page is shared: the strip over a wide card
+            card = Image.new('RGB', (1200, 630), (12, 9, 22))
+            for i, k in enumerate(['volcan', 'galaxia']):
+                card.paste(Image.open(XYZ / 'dist' / data['ready'][k]['file'] / 'demo.png').convert('RGB').resize((1160, 279), Image.LANCZOS), (20, 24 + i * 303))
+            card.save(dest / 'og.jpg', 'JPEG', quality=88)
+        print(f'dragon {name}.mp4: {out.stat().st_size / 1048576:.1f} MB', flush=True)
 
 
 # ---------------------------------------------------------------- Kraken Elite 360
@@ -432,9 +516,9 @@ def xyz():
     return files
 
 
-ADAPTERS = {'kraken': lambda ctx: kraken(ctx['cam'], ctx['palette']['order']), 'xyz': lambda ctx: xyz()}
+ADAPTERS = {'kraken': lambda ctx: kraken(ctx['cam'], ctx['palette']['order']), 'xyz': lambda ctx: xyz(), 'dragon': lambda ctx: dragon_ready()}
 # a Kraken file's folder is the renderer's design (jarvis-temp), which its player address names
-SOURCES = {'kraken': lambda e: KRAKEN_OUT / re.search(r'design=([\w-]+)', e['live'])[1] / e['file'],
+SOURCES = {'kraken': lambda e: KRAKEN_OUT / 'dragon' / e['file'] if e['design'] == 'celestial' else KRAKEN_OUT / re.search(r'design=([\w-]+)', e['live'])[1] / e['file'],
            'xyz': lambda e: XYZ / 'dist' / e['file']}
 
 
@@ -535,6 +619,10 @@ def main():
         if not release:
             raise SystemExit('--stage-only needs --release vX.Y.Z')
         stage(json.loads(MANIFEST.read_text(encoding='utf-8'))['files'], release)
+        return
+    if '--live' in argv:
+        sync_live()
+        dragon_data()
         return
     ctx = {'cam': cam_layouts(), 'palette': palette()}
     if '--retag' in argv:

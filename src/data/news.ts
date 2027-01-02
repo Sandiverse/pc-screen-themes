@@ -10,10 +10,22 @@ export interface News {
   text: Text;
   releases?: string[];
   pictures?: string[];
+  images?: { src: string; to: string }[]; // strips that aren't a design's: any picture, and the address it leads to
   link?: { to: string; label: Text }; // address after the language
 }
 
 export const NEWS: News[] = [
+  {
+    date: '2027-01-02',
+    title: { en: 'Make your own dragon', es: 'Crea tu propio dragón' },
+    text: {
+      en: 'The dragon now comes to the XYZ VIEW PRO MSD901 too, winding between the CPU, GPU and RAM gauges. And on both screens you choose how it looks: the dragon, the edges of its scales, the background, the metal, the screws and every gem. Twelve combinations are ready to download; any other is made in your own browser, without uploading anything.',
+      es: 'El dragón llega también a la XYZ VIEW PRO MSD901, enroscado entre los medidores de CPU, GPU y RAM. Y en las dos pantallas tú eliges cómo es: el dragón, el filo de sus escamas, el fondo, el metal, los tornillos y cada gema. Hay doce combinaciones listas para descargar; cualquier otra se crea en tu propio navegador, sin subir nada.',
+    },
+    releases: ['v1.21.0'],
+    images: ['volcan', 'galaxia', 'olas', 'aurora'].map((k) => ({ src: `/previews/dragon/${k}-strip.webp`, to: 'create/#strip' })),
+    link: { to: 'create/', label: { en: 'Make your dragon', es: 'Crear tu dragón' } },
+  },
   {
     date: '2027-01-01',
     title: { en: 'Choose the gem', es: 'Elige la gema' },

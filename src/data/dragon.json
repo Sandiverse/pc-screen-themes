@@ -1,0 +1,925 @@
+{
+ "sets": {
+  "dragon": {
+   "rojo": {
+    "name": [
+     "Red",
+     "Rojo"
+    ],
+    "dot": [
+     "#c8102a"
+    ]
+   },
+   "jade": {
+    "name": [
+     "Green, red crest",
+     "Verde con cresta roja"
+    ],
+    "dot": [
+     "#12984a"
+    ]
+   },
+   "azul": {
+    "name": [
+     "Blue",
+     "Azul"
+    ],
+    "dot": [
+     "#1f49d8"
+    ]
+   },
+   "morado": {
+    "name": [
+     "Purple",
+     "Morado"
+    ],
+    "dot": [
+     "#7a25d0"
+    ]
+   },
+   "negro": {
+    "name": [
+     "Black",
+     "Negro"
+    ],
+    "dot": [
+     "#1b1c21"
+    ]
+   },
+   "blanco": {
+    "name": [
+     "Pearl white",
+     "Blanco perla"
+    ],
+    "dot": [
+     "#eceaf2"
+    ]
+   },
+   "turquesa": {
+    "name": [
+     "Turquoise",
+     "Turquesa"
+    ],
+    "dot": [
+     "#12a5a8"
+    ]
+   },
+   "fuego": {
+    "name": [
+     "Fire orange",
+     "Naranja fuego"
+    ],
+    "dot": [
+     "#f0600c"
+    ]
+   },
+   "oro": {
+    "name": [
+     "Solid gold",
+     "Oro macizo"
+    ],
+    "dot": [
+     "#dca73a"
+    ]
+   },
+   "plata": {
+    "name": [
+     "Solid silver",
+     "Plata maciza"
+    ],
+    "dot": [
+     "#b9c0cc"
+    ]
+   }
+  },
+  "accent": {
+   "dorado": {
+    "name": [
+     "Gold",
+     "Dorado"
+    ],
+    "dot": [
+     "#e0905a"
+    ]
+   },
+   "plateado": {
+    "name": [
+     "Silver",
+     "Plateado"
+    ],
+    "dot": [
+     "#c3c9d4"
+    ]
+   },
+   "negro": {
+    "name": [
+     "Dark steel",
+     "Acero oscuro"
+    ],
+    "dot": [
+     "#4a4d57"
+    ]
+   },
+   "cobre": {
+    "name": [
+     "Copper",
+     "Cobre"
+    ],
+    "dot": [
+     "#b5532d"
+    ]
+   },
+   "titanio": {
+    "name": [
+     "Blue titanium",
+     "Titanio azul"
+    ],
+    "dot": [
+     "#2f6fd6"
+    ]
+   },
+   "rojo": {
+    "name": [
+     "Red",
+     "Rojo"
+    ],
+    "dot": [
+     "#d3132b"
+    ]
+   },
+   "verde": {
+    "name": [
+     "Green",
+     "Verde"
+    ],
+    "dot": [
+     "#16a75c"
+    ]
+   },
+   "violeta": {
+    "name": [
+     "Violet titanium",
+     "Titanio violeta"
+    ],
+    "dot": [
+     "#8a46e8"
+    ]
+   }
+  },
+  "sky": {
+   "noche": {
+    "name": [
+     "Night blue",
+     "Azul noche"
+    ],
+    "dot": [
+     "#1a3fae",
+     "#1a3fae"
+    ]
+   },
+   "negro": {
+    "name": [
+     "Black",
+     "Negro"
+    ],
+    "dot": [
+     "#1a1b20",
+     "#1a1b20"
+    ]
+   },
+   "ocaso": {
+    "name": [
+     "Sunset",
+     "Atardecer"
+    ],
+    "dot": [
+     "#5a1f86",
+     "#f0813a"
+    ]
+   },
+   "amanecer": {
+    "name": [
+     "Dawn",
+     "Amanecer"
+    ],
+    "dot": [
+     "#2b55b8",
+     "#f0a3a8"
+    ]
+   },
+   "aurora": {
+    "name": [
+     "Aurora",
+     "Aurora"
+    ],
+    "dot": [
+     "#0b2350",
+     "#2fe08a"
+    ]
+   },
+   "nebulosa": {
+    "name": [
+     "Nebula",
+     "Nebulosa"
+    ],
+    "dot": [
+     "#2a1160",
+     "#d0409c"
+    ]
+   },
+   "carmesi": {
+    "name": [
+     "Crimson",
+     "Carmesí"
+    ],
+    "dot": [
+     "#7d0d1f",
+     "#7d0d1f"
+    ]
+   },
+   "esmeralda": {
+    "name": [
+     "Deep green",
+     "Verde profundo"
+    ],
+    "dot": [
+     "#0b5a40",
+     "#0b5a40"
+    ]
+   },
+   "carbono": {
+    "name": [
+     "Carbon fibre",
+     "Fibra de carbono"
+    ],
+    "dot": [
+     "#2b2d34",
+     "#101116"
+    ]
+   },
+   "galaxia": {
+    "name": [
+     "Milky Way",
+     "Vía Láctea"
+    ],
+    "dot": [
+     "#0a0e22",
+     "#a9a0d8"
+    ]
+   },
+   "marmol": {
+    "name": [
+     "Black marble",
+     "Mármol negro y oro"
+    ],
+    "dot": [
+     "#15151a",
+     "#d9a441"
+    ]
+   },
+   "olas": {
+    "name": [
+     "Golden waves",
+     "Olas doradas"
+    ],
+    "dot": [
+     "#3a0610",
+     "#e0a34a"
+    ]
+   },
+   "lava": {
+    "name": [
+     "Lava",
+     "Lava"
+    ],
+    "dot": [
+     "#160806",
+     "#ff6a14"
+    ]
+   },
+   "damasco": {
+    "name": [
+     "Damascus steel",
+     "Acero de Damasco"
+    ],
+    "dot": [
+     "#2c2f36",
+     "#9aa2b0"
+    ]
+   }
+  },
+  "metal": {
+   "dorado": {
+    "name": [
+     "Gold",
+     "Dorado"
+    ],
+    "dot": [
+     "#e0905a"
+    ]
+   },
+   "plateado": {
+    "name": [
+     "Silver",
+     "Plateado"
+    ],
+    "dot": [
+     "#c3c9d4"
+    ]
+   },
+   "negro": {
+    "name": [
+     "Black steel",
+     "Acero negro"
+    ],
+    "dot": [
+     "#33353c"
+    ]
+   },
+   "cobre": {
+    "name": [
+     "Copper",
+     "Cobre"
+    ],
+    "dot": [
+     "#b5532d"
+    ]
+   },
+   "titanio": {
+    "name": [
+     "Blue titanium",
+     "Titanio azul"
+    ],
+    "dot": [
+     "#2f6fd6"
+    ]
+   },
+   "violeta": {
+    "name": [
+     "Violet titanium",
+     "Titanio violeta"
+    ],
+    "dot": [
+     "#8a46e8"
+    ]
+   },
+   "carbono": {
+    "name": [
+     "Carbon fibre",
+     "Fibra de carbono"
+    ],
+    "dot": [
+     "#23252b"
+    ]
+   }
+  },
+  "screws": {
+   "borde": {
+    "name": [
+     "Like the case",
+     "Como el borde"
+    ],
+    "dot": []
+   },
+   "dorado": {
+    "name": [
+     "Gold",
+     "Dorado"
+    ],
+    "dot": [
+     "#e0905a"
+    ]
+   },
+   "plateado": {
+    "name": [
+     "Silver",
+     "Plateado"
+    ],
+    "dot": [
+     "#c3c9d4"
+    ]
+   },
+   "negro": {
+    "name": [
+     "Dark steel",
+     "Acero oscuro"
+    ],
+    "dot": [
+     "#4a4d57"
+    ]
+   },
+   "cobre": {
+    "name": [
+     "Copper",
+     "Cobre"
+    ],
+    "dot": [
+     "#b5532d"
+    ]
+   },
+   "titanio": {
+    "name": [
+     "Blue titanium",
+     "Titanio azul"
+    ],
+    "dot": [
+     "#2f6fd6"
+    ]
+   },
+   "rojo": {
+    "name": [
+     "Red",
+     "Rojo"
+    ],
+    "dot": [
+     "#d3132b"
+    ]
+   },
+   "verde": {
+    "name": [
+     "Green",
+     "Verde"
+    ],
+    "dot": [
+     "#16a75c"
+    ]
+   },
+   "violeta": {
+    "name": [
+     "Violet titanium",
+     "Titanio violeta"
+    ],
+    "dot": [
+     "#8a46e8"
+    ]
+   }
+  },
+  "jewels": {
+   "piedra": {
+    "name": [
+     "Like the dragon's stone",
+     "Como la piedra del dragón"
+    ],
+    "dot": []
+   },
+   "borde": {
+    "name": [
+     "Like the case",
+     "Como el borde"
+    ],
+    "dot": []
+   },
+   "rubi": {
+    "name": [
+     "Ruby",
+     "Rubí"
+    ],
+    "dot": [
+     "#e0193c"
+    ]
+   },
+   "zafiro": {
+    "name": [
+     "Sapphire",
+     "Zafiro"
+    ],
+    "dot": [
+     "#2563eb"
+    ]
+   },
+   "esmeralda": {
+    "name": [
+     "Emerald",
+     "Esmeralda"
+    ],
+    "dot": [
+     "#0fa85a"
+    ]
+   },
+   "amatista": {
+    "name": [
+     "Amethyst",
+     "Amatista"
+    ],
+    "dot": [
+     "#9333ea"
+    ]
+   },
+   "topacio": {
+    "name": [
+     "Yellow diamond",
+     "Diamante amarillo"
+    ],
+    "dot": [
+     "#f5d21b"
+    ]
+   },
+   "diamante": {
+    "name": [
+     "Diamond",
+     "Diamante"
+    ],
+    "dot": [
+     "#eef3fa"
+    ]
+   },
+   "aguamarina": {
+    "name": [
+     "Aquamarine",
+     "Aguamarina"
+    ],
+    "dot": [
+     "#22c7d6"
+    ]
+   },
+   "rosa": {
+    "name": [
+     "Pink sapphire",
+     "Zafiro rosa"
+    ],
+    "dot": [
+     "#ff4f9a"
+    ]
+   },
+   "fuego": {
+    "name": [
+     "Fire opal",
+     "Ópalo de fuego"
+    ],
+    "dot": [
+     "#ff6a13"
+    ]
+   },
+   "negra": {
+    "name": [
+     "Black diamond",
+     "Diamante negro"
+    ],
+    "dot": [
+     "#2b2d35"
+    ]
+   }
+  },
+  "gem": {
+   "rubi": {
+    "name": [
+     "Ruby",
+     "Rubí"
+    ],
+    "dot": [
+     "#e0193c"
+    ]
+   },
+   "zafiro": {
+    "name": [
+     "Sapphire",
+     "Zafiro"
+    ],
+    "dot": [
+     "#2563eb"
+    ]
+   },
+   "esmeralda": {
+    "name": [
+     "Emerald",
+     "Esmeralda"
+    ],
+    "dot": [
+     "#0fa85a"
+    ]
+   },
+   "amatista": {
+    "name": [
+     "Amethyst",
+     "Amatista"
+    ],
+    "dot": [
+     "#9333ea"
+    ]
+   },
+   "topacio": {
+    "name": [
+     "Yellow diamond",
+     "Diamante amarillo"
+    ],
+    "dot": [
+     "#f5d21b"
+    ]
+   },
+   "diamante": {
+    "name": [
+     "Diamond",
+     "Diamante"
+    ],
+    "dot": [
+     "#eef3fa"
+    ]
+   },
+   "aguamarina": {
+    "name": [
+     "Aquamarine",
+     "Aguamarina"
+    ],
+    "dot": [
+     "#22c7d6"
+    ]
+   },
+   "rosa": {
+    "name": [
+     "Pink sapphire",
+     "Zafiro rosa"
+    ],
+    "dot": [
+     "#ff4f9a"
+    ]
+   },
+   "fuego": {
+    "name": [
+     "Fire opal",
+     "Ópalo de fuego"
+    ],
+    "dot": [
+     "#ff6a13"
+    ]
+   },
+   "negra": {
+    "name": [
+     "Black diamond",
+     "Diamante negro"
+    ],
+    "dot": [
+     "#2b2d35"
+    ]
+   }
+  }
+ },
+ "usual": {
+  "dragon": "rojo",
+  "accent": "dorado",
+  "metal": "dorado",
+  "screws": "borde",
+  "jewels": "piedra",
+  "sky": "noche",
+  "ball": "topacio",
+  "gems": {
+   "CPU": "rubi",
+   "GPU": "esmeralda",
+   "RAM": "amatista"
+  }
+ },
+ "ready": {
+  "total": {
+   "name": [
+    "All black",
+    "Negro total"
+   ],
+   "file": "DragonAllBlack",
+   "o": {
+    "dragon": "negro",
+    "accent": "negro",
+    "metal": "negro",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "negro",
+    "ball": "topacio",
+    "gems": {
+     "CPU": "rubi",
+     "GPU": "esmeralda",
+     "RAM": "amatista"
+    }
+   }
+  },
+  "titanio": {
+   "name": [
+    "Night titanium",
+    "Titanio nocturno"
+   ],
+   "file": "DragonNightTitanium",
+   "o": {
+    "dragon": "negro",
+    "accent": "titanio",
+    "metal": "titanio",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "negro",
+    "ball": "zafiro",
+    "gems": {
+     "CPU": "zafiro",
+     "GPU": "diamante",
+     "RAM": "zafiro"
+    }
+   }
+  },
+  "nebulosa": {
+   "name": [
+    "Nebula",
+    "Nebulosa"
+   ],
+   "file": "DragonNebula",
+   "o": {
+    "dragon": "morado",
+    "accent": "plateado",
+    "metal": "plateado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "nebulosa",
+    "ball": "amatista",
+    "gems": {
+     "CPU": "amatista",
+     "GPU": "zafiro",
+     "RAM": "amatista"
+    }
+   }
+  },
+  "aurora": {
+   "name": [
+    "Aurora",
+    "Aurora"
+   ],
+   "file": "DragonAurora",
+   "o": {
+    "dragon": "jade",
+    "accent": "dorado",
+    "metal": "dorado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "aurora",
+    "ball": "esmeralda",
+    "gems": {
+     "CPU": "rubi",
+     "GPU": "esmeralda",
+     "RAM": "topacio"
+    }
+   }
+  },
+  "carbono": {
+   "name": [
+    "Violet carbon",
+    "Carbono violeta"
+   ],
+   "file": "DragonVioletCarbon",
+   "o": {
+    "dragon": "negro",
+    "accent": "violeta",
+    "metal": "carbono",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "nebulosa",
+    "ball": "amatista",
+    "gems": {
+     "CPU": "amatista",
+     "GPU": "diamante",
+     "RAM": "amatista"
+    }
+   }
+  },
+  "filo": {
+   "name": [
+    "Golden edge",
+    "Filo dorado"
+   ],
+   "file": "DragonGoldenEdge",
+   "o": {
+    "dragon": "negro",
+    "accent": "dorado",
+    "metal": "titanio",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "negro",
+    "ball": "topacio",
+    "gems": {
+     "CPU": "topacio",
+     "GPU": "zafiro",
+     "RAM": "topacio"
+    }
+   }
+  },
+  "ocaso": {
+   "name": [
+    "Sunset",
+    "Atardecer"
+   ],
+   "file": "DragonSunset",
+   "o": {
+    "dragon": "blanco",
+    "accent": "dorado",
+    "metal": "plateado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "ocaso",
+    "ball": "zafiro",
+    "gems": {
+     "CPU": "zafiro",
+     "GPU": "zafiro",
+     "RAM": "zafiro"
+    }
+   }
+  },
+  "galaxia": {
+   "name": [
+    "Milky Way",
+    "Vía Láctea"
+   ],
+   "file": "DragonMilkyWay",
+   "o": {
+    "dragon": "blanco",
+    "accent": "dorado",
+    "metal": "plateado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "galaxia",
+    "ball": "aguamarina",
+    "gems": {
+     "CPU": "aguamarina",
+     "GPU": "rosa",
+     "RAM": "aguamarina"
+    }
+   }
+  },
+  "marmol": {
+   "name": [
+    "Marble and gold",
+    "Mármol y oro"
+   ],
+   "file": "DragonMarbleAndGold",
+   "o": {
+    "dragon": "negro",
+    "accent": "dorado",
+    "metal": "dorado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "marmol",
+    "ball": "topacio",
+    "gems": {
+     "CPU": "topacio",
+     "GPU": "topacio",
+     "RAM": "topacio"
+    }
+   }
+  },
+  "olas": {
+   "name": [
+    "Golden waves",
+    "Olas doradas"
+   ],
+   "file": "DragonGoldenWaves",
+   "o": {
+    "dragon": "rojo",
+    "accent": "dorado",
+    "metal": "dorado",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "olas",
+    "ball": "diamante",
+    "gems": {
+     "CPU": "rubi",
+     "GPU": "topacio",
+     "RAM": "rubi"
+    }
+   }
+  },
+  "volcan": {
+   "name": [
+    "Volcano",
+    "Volcán"
+   ],
+   "file": "DragonVolcano",
+   "o": {
+    "dragon": "negro",
+    "accent": "cobre",
+    "metal": "negro",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "lava",
+    "ball": "fuego",
+    "gems": {
+     "CPU": "fuego",
+     "GPU": "rubi",
+     "RAM": "fuego"
+    }
+   }
+  },
+  "damasco": {
+   "name": [
+    "Damascus",
+    "Damasco"
+   ],
+   "file": "DragonDamascus",
+   "o": {
+    "dragon": "turquesa",
+    "accent": "cobre",
+    "metal": "cobre",
+    "screws": "borde",
+    "jewels": "piedra",
+    "sky": "damasco",
+    "ball": "negra",
+    "gems": {
+     "CPU": "negra",
+     "GPU": "aguamarina",
+     "RAM": "fuego"
+    }
+   }
+  }
+ },
+ "mark": "de288a9f"
+}

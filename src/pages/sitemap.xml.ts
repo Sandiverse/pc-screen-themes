@@ -12,6 +12,7 @@ const latest = NEWS[0].date;
 const pages: { path: string; date?: string; images?: string[] }[] = [
   { path: '', date: latest },
   ...COOLER_PAGES.map((c) => ({ path: c.id, date: c.updated })),
+  { path: 'create', date: latest, images: ['/previews/dragon/strip.webp', '/previews/dragon/round.webp'] },
   { path: 'news', date: latest },
   { path: 'install' },
   ...DESIGNS.map((d) => ({ path: `${d.device}/${d.id}`, date: changed(d), images: [d.featured.og ?? d.featured.poster] })),
