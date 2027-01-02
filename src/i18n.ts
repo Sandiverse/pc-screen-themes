@@ -67,6 +67,7 @@ export const ui = {
   makeStrip: { en: 'Strip · XYZ', es: 'Alargada · XYZ' },
   makeLoading: { en: 'Sculpting the dragon…', es: 'Esculpiendo el dragón…' },
   makeFailed: { en: 'The dragon couldn’t be drawn here. It needs a browser with WebGL 2; you can still download the ready-made ones.', es: 'No se pudo dibujar el dragón aquí. Hace falta un navegador con WebGL 2; las combinaciones listas sí las puedes descargar.' },
+  makeFailedHere: { en: 'The dragon couldn’t be drawn on this device ({why}). You can still download the ready-made ones.', es: 'No se pudo dibujar el dragón en este dispositivo ({why}). Las combinaciones listas sí las puedes descargar.' },
   makePlay: { en: 'See it move', es: 'Ver en movimiento' },
   makeStop: { en: 'Stop', es: 'Detener' },
   makeNumbers: { en: 'Sample numbers', es: 'Números de ejemplo' },
